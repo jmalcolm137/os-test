@@ -1,0 +1,113 @@
+os-test is a set of test suites for POSIX operating systems designed to make it
+easy to compare differences between operating systems and to find operating
+system bugs. It consists of test suites that focus on different operating system
+areas.
+
+os-test has been tested on DragonFly, FreeBSD, Haiku, Hurd, Linux, Minix,
+NetBSD, OpenBSD, and Sortix.
+
+## Usage ##
+
+os-test uses makefiles and is compatible with both GNU and BSD make by having
+a GNUmakefile for GNU make and a BSDmakefile for BSD make. GNU make will
+automatically prefer GNUmakefile, and there is a symlink Makefile -> BSDmakefile
+for BSD makes that don't look for BSDmakefile.
+
+These makefile targets are available:
+
+* `all` (default) - compile all the testcases in every suite.
+
+* `test` - compile all the testcases in every suite, if not already done,
+   and then sequentially run the testcases if they haven't already been run.
+
+* `clean` - delete all the compiled testcases and test outcomes.
+
+* `clean-test` - deletes all the test outcomes.
+
+* `html` or `os-test.html` - compile and run the tests as needed and then
+  generate an `os-test.html` report of the tests outcomes compared with the
+  test expectations.
+
+Every test foo in suite bar is a file called bar/foo.c, which is compiled to
+bar/foo, and the test outcome is stored in bar/foo.out. The test expectations
+are the files bar.expect/foo.*, where the special expectations
+bar.expect/foo.unknown.* contains known test outcomes that is not currently
+known whether are good or bad.
+
+Every suite has a `README` file in its subdirectory. You should read this file
+before running the suite to understand the consequences of running the suite.
+The list of suites is stored in `misc/suites.list`.
+
+## Running on multiple operating systems ###
+
+os-test can run tests on multiple operating systems automatically. Each file in
+the `os' directory is an executable script that is run inside a fresh checkout
+of os-test in `out/os-name`. The script is expected to copy the current
+directory onto the target operating system, compile and run the tests, and then
+copy back the test outcomes to the current directory.
+
+Operating systems can be conveniently disabled or enabled by placing the actual
+script in the `os-available` directory, and then making a symlink to the actual
+script in the `os` directory: `ln -s ../os-available/foo foo`.
+
+The distributed testing is handled using makefiles: GNUmakefile.os for GNU
+make and BSDmakefile.os for BSD make where Makefile.os is a symbolic link
+Makefile.os -> BSDmakefile.os. Use the makefiles by running
+`make -f GNUmakefile.os` or `make -f BSDmakefile.os` depending on your system.
+
+These makefile targets are available:
+
+* `all` (default) - run the tests on every operating system and store the
+  outcomes in the `out` directory, even if they have already been run.
+
+* `os-name` - run the tests on that operating system, even if they have already
+  been run.
+
+* `clean` - delete the `out` directory.
+
+* `os-name-clean` - clean the tests of that operating system by deleting the
+  `out/os-name` directory.
+
+* `html` or `os-test.html` - run the tests on every operating system and
+  generate an `os-test.html` report of the tests outcomes compared with the
+  test expectations.
+
+The `os-available` directory contains a `local` operating system that simply
+runs the testcases on the local operating system.
+
+The `os-available` directory contains a `in-template` script fragment that makes
+it easy to write a OS script that doesn't run the testcases, but just copies
+existing test outcomes from a directory. You can use it by making an executable
+`os/foo` file with the following contents:
+
+    #!/bin/sh
+    directory=somewhere
+    . "$(dirname -- "$(which -- "$0")")/../os-available/in-template"
+
+The `ssh-available` directory contains a `ssh-template` script fragment that
+makes it easy to write a OS script that uses ssh to copy the files to a remote
+system, run the testcases, and copy the the test outcomes back to the local
+system. You can use it by making an executable `os/foo` file with the following
+contents:
+
+    #!/bin/sh
+    host=192.0.2.01
+    directory=/path/to/place/os-test
+    . "$(dirname -- "$(which -- "$0")")/../os-available/ssh-template"
+
+## HTML Reports ###
+
+The HTML reports are produced using the `misc/html.sh` script which looks for
+test outcomes and then produces a html report. Optionally, it accepts the
+option --os-list, which makes it look for test outcomes in the out/ directory
+and then produce a matrix of test outcomes for every operating system.
+
+The options are as follows:
+
+* `--disable-footer` - Don't include a header html postface.
+* `--disable-header` - Don't include a default html preface.
+* `--enable-legend` - Include a legend of outcome colors.
+* `--enable-suites-overview` - Include a list of the suites in the report.
+* `--os-list=operating system list` - Look for test outcomes for these
+  operating systems in `out/`.
+* `--suite-list=suite list` - Include these suites in the report.

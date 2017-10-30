@@ -1,0 +1,23 @@
+TEST_SOURCES := $(wildcard *.c)
+TESTS := $(TEST_SOURCES:.c=)
+OS := $(shell uname -s)
+
+CFLAGS += -Wall -Wextra
+ifeq ($(OS),Haiku)
+  LDFLAGS += -lnetwork
+endif
+
+.PHONY: all
+all: $(TESTS)
+
+.PHONY: test
+test: $(TESTS)
+	set +e; for test in $(TESTS); do if [ ! -e "$$test.out" ]; then ./$$test > $$test.out 2>&1; CODE=$$?; if [ ! -s $$test.out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $$test.out; fi; fi; done; true
+
+.PHONY: clean
+clean: clean-test
+	rm -f $(TESTS)
+
+.PHONY: clean-test
+clean-test:
+	rm -f $(TESTS:=.out)

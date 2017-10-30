@@ -1,0 +1,14 @@
+if [ -z "$host" ] || [ -z "$directory" ]; then
+  cat << \EOF
+usage:
+#!/bin/sh
+host=$HOST
+directory=$DIRECTORY
+. "$(dirname -- "$(which -- "$0")")/../os-available/ssh-template"
+EOF
+  exit 1
+fi
+ssh $host "rm -rf -- \"$directory\" && mkdir -p -- \"$directory\""
+tar -c -f - . | ssh $host "cd \"$directory\" && tar -x -f -"
+ssh $host "cd \"$directory\" && make clean && make test"
+ssh $host "cd \"$directory\" && tar -c -f - ." | tar -x -f -

@@ -1,0 +1,5 @@
+*
+!.gitignore
+!local
+!in-template
+!ssh-template

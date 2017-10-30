@@ -1,0 +1,25 @@
+TEST_SOURCES != ls | grep -E '\.c$$'
+TESTS := $(TEST_SOURCES:.c=)
+OS := $(shell uname -s)
+
+CFLAGS += -Wall -Wextra
+.if ${OS} == Haiku
+  LDFLAGS += -lnetwork
+.endif
+
+.PHONY: all
+all: $(TESTS)
+
+.PHONY: test
+test: $(TESTS)
+.for TEST in $(TESTS)
+	set +e; if [ ! -e $(TEST).out ]; then ./$(TEST) > $(TEST).out 2>&1; CODE=$$?; if [ ! -s $(TEST).out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $(TEST).out; fi; fi; true
+.endfor
+
+.PHONY: clean
+clean: clean-test
+	rm -f $(TESTS)
+
+.PHONY: clean-test
+clean-test:
+	rm -f $(TESTS:=.out)

@@ -1,0 +1,2 @@
+#!/bin/sh
+${MAKE-make} clean && ${MAKE-make} test
