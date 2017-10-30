@@ -1,0 +1,51 @@
+This suite tests the UDP stack.
+
+Open questions:
+
+* What should happen if you bind happen to the broadcast address
+  255.255.255.255? It is an explicitly forbidden source address. Should it fail
+  with EADDRNOTAVAIL, or some other error, or succeed (and in which case, what
+  does it mean?).
+* What should happen if you connect to the any address 0.0.0.0?
+* Should it be possible to shutdown a socket without having connected it?
+* Should reading on a socket shutdown for read return 0 or should it fail with
+  EWOULDBLOCK?
+* Should writing to socket shutdown for write send SIGPIPE in addition to
+  failing with ESPIPE?
+* After shutdown for read, should data already received be avalilable for read?
+  Some systems deliver already received asyncronous errors after shutdown, yet
+  don't deliver already received data after shutdown.
+* After shutdown for read, should data be received? Should POLLIN be set if data
+  is received yet recv of it would return 0.
+* Should POLLOUT be set after shutdown for write? Should POLLHUP be set?
+* Should POLLIN be set after shutdown for write if there's already received
+  data?
+* If an asynchronous socket error is pending, which of POLLIN, POLLOUT, POLLERR
+  should be set?
+* Should asynchronous socket errors be delivered on connect?
+* What should happen if you connect to an address on the loopback interface and
+  then reconnect to the public internet? What happens to the locally bound
+  address? Is the socket rebound? Or does the connect fail because there's no
+  longer a valid route from the loopback interface to the public internet.
+* If a socket is connected, can you supply a destination address to sendto?
+  What if the destination address is the current remote address?
+* What is the local socket name after connect to loopback and then unconnect?
+* How does unconnecting work? Can you pass a `sa_family_t` set to `AF_UNSPEC` to
+  connect, or do you need to wrap it in a `struct sockaddr`, or a
+  `struct sockaddr_in`?
+* What happens if you bind after unconnect?
+* If a socket is shutdown for read, should recv return any data received after
+  the shutdown.
+* If you receive on freshly made socket, what address should getsockname return?
+
+Running this suite has the following side effects:
+
+* Datagrams containing just the byte 'x' are sent to 8.8.8.8:53 (Google DNS)
+  because I needed a legitimate address that would not send back any ICMP
+  connection refused address. Please configure this address in udp/udp.h using
+  `BLACKHOLE_HOST` and `BLACKHOLE_PORT` to a site of your choice.
+* Datagrams containing just the byte 'x' are sent to port 65534 and port 65535
+  on the loopback address 127.0.0.1.
+* This suite requires port 65535 on the loopback address 127.0.0.1 to be unused.
+* UDP sockets will be bound to the loopback interface and on the interface
+  leading to the public internet.
