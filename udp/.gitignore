@@ -1,0 +1,7 @@
+*
+!BSDmakefile
+!GNUmakefile
+!Makefile
+!*.c
+!*.h
+!.gitignore
