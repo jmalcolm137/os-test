@@ -25,7 +25,7 @@ int main(void)
 	foo.sin_family = AF_INET;
 	foo.sin_addr.s_addr = htobe32(INADDR_ANY);
 	foo.sin_port = htobe16(0);
-	if ( bind(fd, (const struct sockaddr*) &sin, sizeof(sin)) < 0 )
+	if ( bind(fd, (const struct sockaddr*) &foo, sizeof(foo)) < 0 )
 		err(1, "bind");
 	struct sockaddr_in local;
 	socklen_t locallen = sizeof(local);
