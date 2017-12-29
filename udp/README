@@ -43,6 +43,9 @@ Open questions:
 * If a socket is shutdown for read, should recv return any data received after
   the shutdown.
 * If you receive on freshly made socket, what address should getsockname return?
+* Can you bind to the any address in the loopback network? (bind-loopback-other)
+* Can you bind to the broadcast address in the loopback network?
+  (bind-loopback-broadcast)
 
 Running this suite has the following side effects:
 
