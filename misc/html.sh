@@ -105,15 +105,22 @@ table.big-comparison {
 	background-color: #EEEEEE;
 	margin-left: auto;
 	margin-right: auto;
+	font-size: 90%;
 }
 
 table.big-comparison tr th {
-	padding: 0.5em;
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
 	text-align: center;
 }
 
 table.big-comparison tr td {
-	padding: 0.5em;
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
 	text-align: center;
 }
 
