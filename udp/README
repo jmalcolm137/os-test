@@ -6,6 +6,8 @@ Open questions:
   255.255.255.255? It is an explicitly forbidden source address. Should it fail
   with EADDRNOTAVAIL, or some other error, or succeed (and in which case, what
   does it mean?).
+* What should happen if you bind to the first address in the lan subnet?
+  (bind-lan-subnet-first)
 * What should happen if you connect to the any address 0.0.0.0?
 * What should happen if you send to the any address 0.0.0.0?
   (sendto-any-so-error)
