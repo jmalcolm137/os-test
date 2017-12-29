@@ -36,6 +36,10 @@ Open questions:
   connect, or do you need to wrap it in a `struct sockaddr`, or a
   `struct sockaddr_in`?
 * What happens if you bind after unconnect?
+* Does unconnect on a freshly made socket bind the socket?
+  (unconnect-getsockname)
+* Can you unconnect a socket that hasn't been connected yet?
+  (unconnect-getsockname)
 * If a socket is shutdown for read, should recv return any data received after
   the shutdown.
 * If you receive on freshly made socket, what address should getsockname return?

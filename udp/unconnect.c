@@ -11,6 +11,6 @@ int main(void)
 	memset(&sin, 0, sizeof(sin));
 	sin.sa_family = AF_UNSPEC;
 	if ( connect(fd, (const struct sockaddr*) &sin, sizeof(sin)) < 0 )
-		err(1, "second connect");
+		err(1, "unconnect");
 	return 0;
 }
