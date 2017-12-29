@@ -60,6 +60,7 @@ const char* strerrno(int errnum)
 	case EINVAL: return "EINVAL";
 	case EISCONN: return "EISCONN";
 	case EMSGSIZE: return "EMSGSIZE";
+	case ENETDOWN: return "ENETDOWN";
 	case ENETRESET: return "ENETRESET";
 	case ENETUNREACH: return "ENETUNREACH";
 	case ENOBUFS: return "ENOBUFS";
