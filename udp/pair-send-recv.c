@@ -1,6 +1,6 @@
 /* Create two loopback address sockets connected to each other, send a datagram
-   from the second socket to the first socket, and then test receiving a datgram
-   on the first socket. */
+   from the second socket to the first socket, and then test receiving a
+   datagram on the first socket. */
 
 #include "udp.h"
 

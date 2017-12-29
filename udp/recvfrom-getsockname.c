@@ -1,4 +1,4 @@
-/* Receieve a datagram on a freshly made socket and then test the local
+/* Receive a datagram on a freshly made socket and then test the local
    address. */
 
 #include "udp.h"
