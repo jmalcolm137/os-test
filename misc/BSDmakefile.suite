@@ -2,9 +2,14 @@ TEST_SOURCES != ls | grep -E '\.c$$'
 TESTS := $(TEST_SOURCES:.c=)
 OS := $(shell uname -s)
 
-CFLAGS += -Wall -Wextra
+.if ${OS} != SunOS
+  CFLAGS += -Wall -Wextra
+.endif
 .if ${OS} == Haiku
   LDFLAGS += -lnetwork
+.endif
+.if ${OS} == SunOS
+  LDFLAGS += -lsocket
 .endif
 
 .PHONY: all

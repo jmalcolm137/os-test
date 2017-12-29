@@ -2,9 +2,14 @@ TEST_SOURCES := $(wildcard *.c)
 TESTS := $(TEST_SOURCES:.c=)
 OS := $(shell uname -s)
 
-CFLAGS += -Wall -Wextra
+ifneq ($(OS),SunOS)
+  CFLAGS += -Wall -Wextra
+endif
 ifeq ($(OS),Haiku)
   LDFLAGS += -lnetwork
+endif
+ifeq ($(OS),SunOS)
+  LDFLAGS += -lsocket
 endif
 
 .PHONY: all
