@@ -13,11 +13,11 @@ int main(void)
 	sin.sin_addr.s_addr = htobe32(INADDR_BROADCAST);
 	sin.sin_port = htobe16(0);
 	if ( bind(fd, (const struct sockaddr*) &sin, sizeof(sin)) < 0 )
-		err(1, "connect");
+		err(1, "bind");
 	struct sockaddr_in local;
 	socklen_t locallen = sizeof(local);
 	if ( getpeername(fd, (struct sockaddr*) &local, &locallen) < 0 )
-		err(1, "getsockname");
+		err(1, "getpeername");
 	char host[INET_ADDRSTRLEN + 1];
 	char port[5 + 1];
 	getnameinfo((const struct sockaddr*) &local, locallen, host, sizeof(host),
