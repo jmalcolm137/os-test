@@ -4,11 +4,15 @@ usage:
 #!/bin/sh
 host=$HOST
 directory=$DIRECTORY
+#make=$MAKE
 . "$(dirname -- "$(which -- "$0")")/../os-available/ssh-template"
 EOF
   exit 1
 fi
+if [ -z "$make" ]; then
+  make=make
+fi
 ssh $host "rm -rf -- \"$directory\" && mkdir -p -- \"$directory\""
-tar -c -f - . | ssh $host "cd \"$directory\" && tar -x -f -"
-ssh $host "cd \"$directory\" && make clean && make test"
-ssh $host "cd \"$directory\" && tar -c -f - ." | tar -x -f -
+tar -cf - . | ssh $host "cd \"$directory\" && tar -xf -"
+ssh $host "cd \"$directory\" && \"$make\" clean && \"$make\" test"
+ssh $host "cd \"$directory\" && tar -cf - ." | tar -xf -
