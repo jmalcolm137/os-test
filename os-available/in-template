@@ -7,4 +7,4 @@ directory=$DIRECTORY
 EOF
   exit 1
 fi
-cp -R -t . -- "$directory"
+cp -R -t . -- "$directory/."
