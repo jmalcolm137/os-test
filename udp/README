@@ -21,6 +21,7 @@ Open questions:
    connect-loopback-0-getpeername, connect-loopback-0-getsockname)
 * What should happen if you send to the any address 0.0.0.0?
   (sendto-any-so-error)
+* What should happen if you send to port 0? (sendto-loopback-0-so-error)
 * Should it be possible to shutdown a socket without having connected it?
 * Should reading on a socket shutdown for read return 0 or should it fail with
   EWOULDBLOCK?
