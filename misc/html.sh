@@ -55,6 +55,8 @@ if test -n "$previous_option"; then
   exit 1
 fi
 
+export LC_COLLATE=C
+
 check_result() {
   for expectation in "$1.expect/$2.unknown."*; do
     if [ -e "$expectation" ]; then
