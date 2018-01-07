@@ -2,10 +2,14 @@ This suite tests the UDP stack.
 
 Open questions:
 
-* What should happen if you bind happen to the broadcast address
-  255.255.255.255? It is an explicitly forbidden source address. Should it fail
-  with EADDRNOTAVAIL, or some other error, or succeed (and in which case, what
-  does it mean?).
+* What should happen if you bind to the broadcast address 255.255.255.255? It is
+  an explicitly forbidden source address. Should it fail with EADDRNOTAVAIL, or
+  some other error, or succeed (and in which case, what does it mean?).
+  (bind-broadcast-0-getpeername, bind-broadcast-0-getsockname)
+* What should happen if you connect to the broadcast address 255.255.255.255?
+  Must SO_BROADCAST be set first?
+  (connect-broadcast-getpeername-so-broadcast, connect-broadcast-getpeername,
+   connect-broadcast-getsockname-so-broadcast, connect-broadcast-getsockname)
 * What should happen if you bind to the first address in the lan subnet?
   (bind-lan-subnet-first)
 * What should happen if you connect to the any address 0.0.0.0? Is it the same
