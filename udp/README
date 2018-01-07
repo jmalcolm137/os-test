@@ -11,8 +11,10 @@ Open questions:
 * What should happen if you connect to the any address 0.0.0.0? Is it the same
   as connecting to the loopback address?
   (connect-any-getpeername and connect-any-getsockname)
-* What should happen if you connect to port 0?
-  (connect-any-0-getpeername, connect-any-0-getsockname)
+* What should happen if you connect to port 0? Does connecting to port 0
+  unconnect the socket on DragonFly and Linux?
+  (connect-any-0-getpeername, connect-any-0-getsockname,
+   connect-loopback-0-getpeername, connect-loopback-0-getsockname)
 * What should happen if you send to the any address 0.0.0.0?
   (sendto-any-so-error)
 * Should it be possible to shutdown a socket without having connected it?
