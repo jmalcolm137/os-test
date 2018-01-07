@@ -1,4 +1,5 @@
-/* Test connecting to the any address port 0 and printing the remote address. */
+/* Test connecting to the any address port 65535 and printing the remote
+   address. */
 
 #include "udp.h"
 
@@ -11,7 +12,7 @@ int main(void)
 	memset(&sin, 0, sizeof(sin));
 	sin.sin_family = AF_INET;
 	sin.sin_addr.s_addr = htobe32(INADDR_ANY);
-	sin.sin_port = htobe16(0);
+	sin.sin_port = htobe16(65535);
 	if ( connect(fd, (const struct sockaddr*) &sin, sizeof(sin)) < 0 )
 		err(1, "connect");
 	struct sockaddr_in local;
