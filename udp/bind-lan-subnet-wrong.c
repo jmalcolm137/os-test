@@ -22,7 +22,7 @@ int main(void)
 	in_addr_t address = ntohl(local.sin_addr.s_addr);
 	in_addr_t subnetmask = 0;
 	if ( (address & 0xFF000000) == 0x0A000000 )
-		subnetmask = 0xFF000000; // /8
+		subnetmask = 0xFFFFF000; // /20
 	else if ( (address & 0xFFF00000) == 0xAC100000 )
 		subnetmask = 0xFFF00000; // /12
 	else if ( (address & 0xFFFF0000) == 0xC0A80000 )
