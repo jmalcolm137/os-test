@@ -20,7 +20,7 @@ int main(void)
 		err(1, "getsockname");
 	in_addr_t address = ntohl(local.sin_addr.s_addr);
 	in_addr_t subnetmask = 0;
-	if ( (address & 0xFF000000) == 0x10000000 )
+	if ( (address & 0xFF000000) == 0x0A000000 )
 		subnetmask = 0xFF000000; // /8
 	else if ( (address & 0xFFF00000) == 0xAC100000 )
 		subnetmask = 0xFFF00000; // /12
