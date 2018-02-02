@@ -333,7 +333,7 @@ EOF
   cat << EOF
         </tr>
 EOF
-  test_list=$(cd "$suite" && ls -- *.c | sed -E 's/\.c$//')
+  test_list=$(cd "$suite" && ls -- *.c | sed -E 's/\.c$//' | sort)
   test_list=$(echo "$test_list" | sed -E -e "s,$suite/,,g" -e 's,\.c,,g')
   for test in $test_list; do
     cat << EOF
