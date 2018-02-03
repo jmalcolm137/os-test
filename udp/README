@@ -59,6 +59,12 @@ Open questions:
 * Can you bind to the any address in the loopback network? (bind-loopback-other)
 * Can you bind to the broadcast address in the loopback network?
   (bind-loopback-broadcast)
+* Does SO_REUSEADDR need to set on both sockets or just the second?
+  (bind-conflict-any-loopback-so-reuseaddr,
+   bind-conflict-any-loopback-so-reuseaddr-both)
+* Does SO_REUSEADDR allow the same address and port to be bound twice?
+  (bind-conflict-loopback-loopback-so-reuseaddr,
+   bind-conflict-loopback-loopback-so-reuseaddr-both)
 
 Running this suite has the following side effects:
 
