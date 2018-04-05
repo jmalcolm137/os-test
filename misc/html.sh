@@ -351,11 +351,13 @@ EOF
       else
         os_dir="out/$os"
       fi
-      result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
-      hash=$(cat "$os_dir/$suite/$test.out" | $checksum | tr -d ' -')
-      if [ ! -e "$tmpdir/$result/$hash" ]; then
-        variants=$(expr $(ls -- "$tmpdir/$result" | wc -l) + 1)
-        echo "$variants" > "$tmpdir/$result/$hash"
+      if [ -e "$os_dir/$suite/$test.out" ]; then
+        result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
+        hash=$(cat "$os_dir/$suite/$test.out" | $checksum | tr -d ' -')
+        if [ ! -e "$tmpdir/$result/$hash" ]; then
+          variants=$(expr $(ls -- "$tmpdir/$result" | wc -l) + 1)
+          echo "$variants" > "$tmpdir/$result/$hash"
+        fi
       fi
     done
     for os in $os_list; do
@@ -365,18 +367,24 @@ EOF
       else
         os_dir="out/$os"
       fi
-      result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
-      variants=$(ls -- "$tmpdir/$result" | wc -l)
-      if [ $variants -le 1 ]; then
-        class=$result
-      else
-        hash=$(cat "$os_dir/$suite/$test.out" | $checksum | tr -d ' -')
-        variant=$(cat "$tmpdir/$result/$hash")
-        class=$result-$variant
-      fi
-      cat << EOF
+      if [ -e "$os_dir/$suite/$test.out" ]; then
+        result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
+        variants=$(ls -- "$tmpdir/$result" | wc -l)
+        if [ $variants -le 1 ]; then
+          class=$result
+        else
+          hash=$(cat "$os_dir/$suite/$test.out" | $checksum | tr -d ' -')
+          variant=$(cat "$tmpdir/$result/$hash")
+          class=$result-$variant
+        fi
+        cat << EOF
           <td class="$class">$os: $result$(cat "$os_dir/$suite/$test.out" | sed 's,^,<br />,g' | tr -d '\n')</td>
 EOF
+      else
+        cat << EOF
+          <td class="unrated">$os: no data</td>
+EOF
+      fi
     done
     rm -rf -- "$tmpdir"
     cat << EOF
