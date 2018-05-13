@@ -9,6 +9,7 @@ os_directory=out
 os_list="."
 suite_list=""
 suite_overview=false
+suites_directory=.
 
 dashdash=
 previous_option=
@@ -39,6 +40,8 @@ for argument do
   --os-list) previous_option=os_list ;;
   --suite-list=*) suite_list=$parameter ;;
   --suite-list) previous_option=suite_list ;;
+  --suites-directory=*) suites_directory=$parameter ;;
+  --suites-directory) previous_option=suites_directory ;;
   -*) echo "$0: unrecognized option $argument" >&2
       exit 1 ;;
   *)
@@ -309,8 +312,9 @@ if $suite_overview; then
       <ul>
 EOF
   for suite in $suite_list; do
+    suite_dir="$suites_directory/$suite"
     cat << EOF
-        <li><a href="#$suite">$suite</a> - $(head -1 -- "$suite/README")</li>
+        <li><a href="#$suite">$suite</a> - $(head -1 -- "$suite_dir/README")</li>
 EOF
   done
   cat << EOF
@@ -319,11 +323,12 @@ EOF
 fi
 
 for suite in $suite_list; do
+  suite_dir="$suites_directory/$suite"
   cat << EOF
       <h2 id="$suite"><a href="#$suite">$suite</a></h2>
 EOF
   if which markdown >/dev/null 2>&1; then
-    markdown $suite/README
+    markdown $suite_dir/README
   fi
   cat << EOF
       <table class="big-comparison">
@@ -344,7 +349,7 @@ EOF
   cat << EOF
         </tr>
 EOF
-  test_list=$(cd "$suite" && ls -- *.c | sed -E 's/\.c$//' | sort)
+  test_list=$(cd "$suite_dir" && ls -- *.c | sed -E 's/\.c$//' | sort)
   test_list=$(echo "$test_list" | sed -E -e "s,$suite/,,g" -e 's,\.c,,g')
   for test in $test_list; do
     cat << EOF
