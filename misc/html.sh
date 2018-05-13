@@ -4,6 +4,8 @@ set -e
 footer=true
 header=true
 legend=false
+expectations_directory=
+os_directory=out
 os_list="."
 suite_list=""
 suite_overview=false
@@ -29,6 +31,10 @@ for argument do
   --disable-header) header=false ;;
   --enable-legend) legend=true ;;
   --enable-suites-overview) suite_overview=true ;;
+  --expectations-directory=*) expectations_directory=$parameter ;;
+  --expectations-directory) previous_option=expectations_directory ;;
+  --os-directory=*) os_directory=$parameter ;;
+  --os-directory) previous_option=os_directory ;;
   --os-list=*) os_list=$parameter ;;
   --os-list) previous_option=os_list ;;
   --suite-list=*) suite_list=$parameter ;;
@@ -58,6 +64,11 @@ fi
 export LC_COLLATE=C
 
 check_result() {
+  if [ -n "$expectations_directory" ]; then
+    expect_dir="$expectations_directory/$1"
+  else
+    expect_dir="$1.expect"
+  fi
   for expectation in "$1.expect/$2.unknown."*; do
     if [ -e "$expectation" ]; then
       if cmp -s "$expectation" "$3"; then
@@ -324,7 +335,7 @@ EOF
       os_dir="."
       os=$(uname -s | tr '[:upper:]' '[:lower:]')
     else
-      os_dir="out/$os"
+      os_dir="$os_directory/$os"
     fi
     cat << EOF
           <th>$os<br />$(cat -- "$os_dir/uname.out")</th>
@@ -349,7 +360,7 @@ EOF
       if [ "$os" = . ]; then
         os_dir="."
       else
-        os_dir="out/$os"
+        os_dir="$os_directory/$os"
       fi
       if [ -e "$os_dir/$suite/$test.out" ]; then
         result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
@@ -363,9 +374,9 @@ EOF
     for os in $os_list; do
       if [ "$os" = . ]; then
         os_dir="."
-      os=$(uname -s | tr '[:upper:]' '[:lower:]')
+        os=$(uname -s | tr '[:upper:]' '[:lower:]')
       else
-        os_dir="out/$os"
+        os_dir="$os_directory/$os"
       fi
       if [ -e "$os_dir/$suite/$test.out" ]; then
         result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
