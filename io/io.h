@@ -51,6 +51,7 @@ const char* strerrno(int errnum)
 	case ENOSPC: return "ENOSPC";
 	case ENOSYS: return "ENOSYS";
 	case ENOTCONN: return "ENOTCONN";
+	case ENOTDIR: return "ENOTDIR";
 	case ENOTSOCK: return "ENOTSOCK";
 	case ENOTSUP: return "ENOTSUP";
 	case EOVERFLOW: return "EOVERFLOW";
