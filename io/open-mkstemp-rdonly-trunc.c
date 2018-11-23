@@ -19,16 +19,13 @@ int main(void)
 	if ( write(tmp_fd, &x, 1) < 0 )
 		err(1, "write");
 	int fd = open(path, O_RDONLY | O_TRUNC);
+	off_t size = lseek(tmp_fd, 0, SEEK_END);
+	if ( size != 1 )
+		printf("file was truncated\n");
 	if ( fd < 0 )
 	{
 		unlink(path);
 		err(1, "open");
-	}
-	off_t size = lseek(tmp_fd, 0, SEEK_END);
-	if ( size != 1 )
-	{
-		unlink(path);
-		printf("file was truncated\n");
 	}
 	unlink(path);
 	return 0;
