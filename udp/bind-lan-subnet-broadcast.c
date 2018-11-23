@@ -26,6 +26,8 @@ int main(void)
 		subnetmask = 0xFFF00000; // /12
 	else if ( (address & 0xFFFF0000) == 0xC0A80000 )
 		subnetmask = 0xFFFFFF00; // /24
+	else if ( (address & 0xFFFF8000) == 0x64528000 )
+		subnetmask = 0xFFFF8000; // /17
 	else
 		errx(1, "couldn't deduce local area subnet of: %u.%u.%u.%u",
 		     address >> 24 & 0xFF, address >> 16 & 0xFF,

@@ -70,6 +70,8 @@ int main(void)
 	            port, sizeof(port), NI_NUMERICHOST | NI_NUMERICSERV);
 	if ( !strncmp(host, "192.168.1.", strlen("192.168.1.")) )
 		printf("192.168.1.x");
+	else if ( !strncmp(host, "100.82.", strlen("100.82.")) )
+		printf("192.168.1.x");
 	else
 		printf("%s", host);
 	printf(":");
