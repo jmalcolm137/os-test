@@ -84,7 +84,7 @@ existing test outcomes from a directory. You can use it by making an executable
     directory=somewhere
     . "$(dirname -- "$(which -- "$0")")/../os-available/in-template"
 
-The `ssh-available` directory contains a `ssh-template` script fragment that
+The `os-available` directory contains a `ssh-template` script fragment that
 makes it easy to write a OS script that uses ssh to copy the files to a remote
 system, run the testcases, and copy the the test outcomes back to the local
 system. You can use it by making an executable `os/foo` file with the following
