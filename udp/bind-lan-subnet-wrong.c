@@ -19,20 +19,12 @@ int main(void)
 	socklen_t locallen = sizeof(local);
 	if ( getsockname(fd, (struct sockaddr*) &local, &locallen) < 0 )
 		err(1, "getsockname");
-	in_addr_t address = ntohl(local.sin_addr.s_addr);
-	in_addr_t subnetmask = 0;
-	if ( (address & 0xFF000000) == 0x0A000000 )
-		subnetmask = 0xFFFFF000; // /20
-	else if ( (address & 0xFFF00000) == 0xAC100000 )
-		subnetmask = 0xFFF00000; // /12
-	else if ( (address & 0xFFFF0000) == 0xC0A80000 )
-		subnetmask = 0xFFFFFF00; // /24
-	else if ( (address & 0xFFFF8000) == 0x64528000 )
-		subnetmask = 0xFFFF8000; // /17
-	else
+	in_addr_t address = local.sin_addr.s_addr;
+	in_addr_t subnetmask;
+	if ( !(subnetmask = subnet_mask_of(address)) )
 		errx(1, "couldn't deduce local area subnet of: %u.%u.%u.%u",
-		     address >> 24 & 0xFF, address >> 16 & 0xFF,
-		     address >>  8 & 0xFF, address >>  0 & 0xFF);
+		     address >>  0 & 0xFF, address >>  8 & 0xFF,
+		     address >> 16 & 0xFF, address >> 24 & 0xFF);
 	in_addr_t target_address = (address & subnetmask) + 1;
 	if ( target_address == address )
 		target_address = (address & subnetmask) + 2;
@@ -42,7 +34,7 @@ int main(void)
 	struct sockaddr_in cos;
 	memset(&sin, 0, sizeof(sin));
 	cos.sin_family = AF_INET;
-	cos.sin_addr.s_addr = htonl(target_address);
+	cos.sin_addr.s_addr = target_address;
 	cos.sin_port = htobe16(0);
 	if ( bind(fd2, (const struct sockaddr*) &cos, sizeof(cos)) < 0 )
 		err(1, "bind");

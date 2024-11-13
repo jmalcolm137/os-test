@@ -36,9 +36,7 @@ int main(void)
 	getnameinfo((const struct sockaddr*) &local, locallen, host, sizeof(host),
 	            second_port, sizeof(second_port),
 	            NI_NUMERICHOST | NI_NUMERICSERV);
-	if ( !strncmp(host, "192.168.", strlen("192.168.")) )
-		printf("192.168.1.x");
-	else if ( !strncmp(host, "100.82.", strlen("100.82.")) )
+	if ( is_on_lan(local.sin_addr.s_addr) )
 		printf("192.168.1.x");
 	else
 		printf("%s", host);

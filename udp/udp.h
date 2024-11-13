@@ -14,6 +14,9 @@
 #endif
 /*#include <err.h>*/
 #include <errno.h>
+#if !defined(__sortix__)
+#include <ifaddrs.h>
+#endif
 #include <fcntl.h>
 #include <netdb.h>
 #include <net/if.h>
@@ -166,6 +169,76 @@ static void test_errx(int exitcode, const char* fmt, ...)
 	va_start(ap, fmt);
 	test_verrx(exitcode, fmt, ap);
 	va_end(ap);
+}
+
+__attribute__((unused))
+static in_addr_t subnet_mask_of(in_addr_t address)
+{
+#ifndef __sortix__
+	in_addr_t result = 0;
+	struct ifaddrs* ifa;
+	if ( getifaddrs(&ifa) < 0 )
+		test_err(1, "getifaddrs");
+	for ( struct ifaddrs* iter = ifa; iter; iter = iter->ifa_next )
+	{
+		if ( iter->ifa_addr && iter->ifa_addr->sa_family == AF_INET )
+		{
+			in_addr_t addr =
+				((struct sockaddr_in*) iter->ifa_addr)->sin_addr.s_addr;
+			in_addr_t net =
+				((struct sockaddr_in*) iter->ifa_netmask)->sin_addr.s_addr;
+			if ( (addr & ~net) == (address & ~net) )
+				result = net;
+		}
+	}
+	freeifaddrs(ifa);
+	return result;
+#else
+	// TODO: Implement getifaddrs in Sortix.
+	address = ntohl(address);
+	if ( (address & 0xFFFFFF00) == 0x0A000200 )
+		return htonl(0xFFFFFF00); // 10.0.2.0/24
+	else if ( (address & 0xFF000000) == 0x0A000000 )
+		return htonl(0xFFFFF000); // 10.0.0.0/20
+	else if ( (address & 0xFFF00000) == 0xAC100000 )
+		return htonl(0xFFF00000); // 172.16.0.0/12
+	else if ( (address & 0xFFFF0000) == 0xC0A80000 )
+		return htonl(0xFFFFFF00); // 192.168.0.0/24
+	else if ( (address & 0xFFFFFFC0) == 0x5863F400 )
+		return htonl(0xFFFFFFC0); // 88.99.244.0/22
+	else
+		return 0;
+#endif
+}
+
+__attribute__((unused))
+static int is_on_lan(in_addr_t address)
+{
+#ifndef __sortix__
+	int result = 0;
+	struct ifaddrs* ifa;
+	if ( getifaddrs(&ifa) < 0 )
+		test_err(1, "getifaddrs");
+	for ( struct ifaddrs* iter = ifa; iter; iter = iter->ifa_next )
+	{
+		if ( iter->ifa_addr && iter->ifa_addr->sa_family == AF_INET )
+		{
+			in_addr_t addr =
+				((struct sockaddr_in*) iter->ifa_addr)->sin_addr.s_addr;
+			in_addr_t net =
+				((struct sockaddr_in*) iter->ifa_netmask)->sin_addr.s_addr;
+			if ( addr == htonl(INADDR_LOOPBACK) )
+				continue;
+			if ( (addr & ~net) == (address & ~net) )
+				result = 1;
+		}
+	}
+	freeifaddrs(ifa);
+	return result;
+#else
+	// TODO: Implement getifaddrs in Sortix.
+	return subnet_mask_of(address) != 0;
+#endif
 }
 
 #define err test_err
