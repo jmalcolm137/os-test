@@ -6,7 +6,7 @@
 
 #if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__DragonFly__) || defined(__minix__)
 #include <sys/endian.h>
-#elif defined(__APPLE__)
+#elif defined(__APPLE__) || defined(_AIX)
 #define htobe16 htons
 #define htobe32 htonl
 #else
@@ -14,7 +14,7 @@
 #endif
 /*#include <err.h>*/
 #include <errno.h>
-#if !defined(__sortix__)
+#if !defined(__sortix__) && !defined(_AIX)
 #include <ifaddrs.h>
 #endif
 #include <fcntl.h>
@@ -28,6 +28,10 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
+
+#if defined(_AIX) && !defined(MSG_DONTWAIT)
+#define MSG_DONTWAIT MSG_NONBLOCK
+#endif
 
 // Address to send packets too that do not send back any ICMP connection refused
 // packets.
@@ -174,7 +178,7 @@ static void test_errx(int exitcode, const char* fmt, ...)
 __attribute__((unused))
 static in_addr_t subnet_mask_of(in_addr_t address)
 {
-#ifndef __sortix__
+#if !defined(__sortix__) && !defined(_AIX)
 	in_addr_t result = 0;
 	struct ifaddrs* ifa;
 	if ( getifaddrs(&ifa) < 0 )
@@ -206,6 +210,8 @@ static in_addr_t subnet_mask_of(in_addr_t address)
 		return htonl(0xFFFFFF00); // 192.168.0.0/24
 	else if ( (address & 0xFFFFFFC0) == 0x5863F400 )
 		return htonl(0xFFFFFFC0); // 88.99.244.0/22
+	else if ( (address & 0xFFFFFF00) == 0x8CD30900 )
+		return htonl(0xFFFFFF00); // 140.211.9.0/24
 	else
 		return 0;
 #endif
@@ -214,7 +220,7 @@ static in_addr_t subnet_mask_of(in_addr_t address)
 __attribute__((unused))
 static int is_on_lan(in_addr_t address)
 {
-#ifndef __sortix__
+#if !defined(__sortix__) && !defined(_AIX)
 	int result = 0;
 	struct ifaddrs* ifa;
 	if ( getifaddrs(&ifa) < 0 )
