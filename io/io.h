@@ -2,6 +2,9 @@
 #define _BSD_SOURCE
 #endif
 
+#include <sys/stat.h>
+#include <sys/wait.h>
+
 #include <errno.h>
 #include <fcntl.h>
 #include <stdarg.h>
