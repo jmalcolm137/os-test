@@ -5,6 +5,7 @@ OS := $(shell uname -s)
 .if ${OS} != SunOS
   CFLAGS += -Wall -Wextra
 .endif
+CFLAGS += -D_GNU_SOURCE -D_ALL_SOURCE
 .if ${OS} == Haiku
   LDFLAGS += -lnetwork
 .endif

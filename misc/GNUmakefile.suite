@@ -5,6 +5,7 @@ OS := $(shell uname -s)
 ifneq ($(OS),SunOS)
   CFLAGS += -Wall -Wextra
 endif
+CFLAGS += -D_GNU_SOURCE -D_ALL_SOURCE
 ifeq ($(OS),Haiku)
   LDFLAGS += -lnetwork
 endif
