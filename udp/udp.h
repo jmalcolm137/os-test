@@ -6,7 +6,7 @@
 
 #if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__DragonFly__) || defined(__minix__)
 #include <sys/endian.h>
-#elif defined(__APPLE__) || defined(_AIX)
+#elif defined(__APPLE__) || defined(_AIX) || defined(__sun__)
 #define htobe16 htons
 #define htobe32 htonl
 #else
