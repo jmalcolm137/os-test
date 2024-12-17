@@ -1,6 +1,6 @@
 TEST_SOURCES != ls | grep -E '\.c$$'
 TESTS := $(TEST_SOURCES:.c=)
-OS := $(shell uname -s)
+OS != uname -s
 
 .if ${OS} != SunOS
   CFLAGS += -Wall -Wextra
