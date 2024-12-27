@@ -1,4 +1,5 @@
 #include <errno.h>
+#include <poll.h>
 #include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -6,10 +7,16 @@
 #include <string.h>
 #include <unistd.h>
 
-/* minix does not have its __sigaltstack14 symbol */
+/* Minix does not have its __sigaltstack14 symbol */
 #ifdef __minix__
 #undef sigaltstack
-#define sigaltstack(a, b) (errno = ENOSYS, test_errx(1, "sigaltstack"))
+#define sigaltstack(a, b) ((void) (a), (void) (b), errno = ENOSYS, test_errx(1, "sigaltstack"))
+#endif
+
+/* AIX, macOS, and Minix don't have ppoll at this time */
+#if defined(_AIX) || defined(__APPLE__) || defined(__minix__)
+#undef ppoll
+#define ppoll(a, b, c, d) ((void) (a), (void) (b), (void) (c), (void) (d), errno = ENOSYS, -1)
 #endif
 
 const char* strerrno(int errnum)
@@ -38,6 +45,7 @@ const char* strerrno(int errnum)
 	case EFBIG: return "EFBIG";
 	case EHOSTUNREACH: return "EHOSTUNREACH";
 	case EINPROGRESS: return "EINPROGRESS";
+	case EINTR: return "EINTR";
 	case EINVAL: return "EINVAL";
 	case EISCONN: return "EISCONN";
 	case EISDIR: return "EISDIR";
