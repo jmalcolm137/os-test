@@ -7,7 +7,7 @@ ifneq ($(OS),SunOS)
 endif
 CFLAGS += -D_GNU_SOURCE -D_ALL_SOURCE
 ifeq ($(OS),Haiku)
-  LDFLAGS += -lnetwork
+  LDFLAGS += -lnetwork -lbsd
 endif
 ifeq ($(OS),SunOS)
   LDFLAGS += -lsocket
