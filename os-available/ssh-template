@@ -12,7 +12,12 @@ fi
 if [ -z "$make" ]; then
   make=make
 fi
-ssh $host "rm -rf -- \"$directory\" && mkdir -p -- \"$directory\""
-tar -cf - . | ssh $host "cd \"$directory\" && tar -xf -"
-ssh $host "cd \"$directory\" && $make clean && $make test"
-ssh $host "cd \"$directory\" && tar -cf - ." | tar -xf -
+tar -cf - . |
+ssh $host "rm -rf -- \"$directory\" &&
+mkdir -p -- \"$directory\" &&
+cd \"$directory\" &&
+tar -xf - &&
+$make clean 1>&2 &&
+$make test 1>&2 &&
+tar -cf - ." |
+tar -xf -
