@@ -1,8 +1,1 @@
-*
-!BSDmakefile
-!GNUmakefile
-!Makefile
-!*.c
-!*.h
-!README
-!.gitignore
+../misc/gitignore.suite
