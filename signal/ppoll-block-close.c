@@ -5,8 +5,10 @@
 static void handler(int signum)
 {
 	(void) signum;
+	int errnum = errno;
 	printf("SIGUSR1\n");
 	fflush(stdout);
+	errno = errnum;
 }
 
 int main(void)

@@ -43,7 +43,10 @@ __attribute__((unused))
 static void sigpipe(int signum)
 {
 	(void) signum;
+	int errnum = errno;
 	printf("SIGPIPE\n");
+	fflush(stdout);
+	errno = errnum;
 }
 
 __attribute__((unused))
