@@ -2,3 +2,12 @@ in
 out
 os-test.html
 uname.out
+*/*
+!*/BSDmakefile
+!*/GNUmakefile
+!*/Makefile
+!*/*.c
+!*/*.h
+!*/README
+!*/.gitignore
+!*.expect/*
