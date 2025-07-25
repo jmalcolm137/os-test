@@ -20,6 +20,7 @@
 
 #ifdef __minix__
 #undef WNOWAIT
+#define getpgid(pid) (!(pid) ? getpgrp() : (errno = ENOSYS, -1))
 #endif
 
 #include "../misc/errors.h"
