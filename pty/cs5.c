@@ -2,8 +2,6 @@
 
 #include "suite.h"
 
-#include <fcntl.h>
-
 #ifndef CBAUD
 #define CBAUD 0
 #endif

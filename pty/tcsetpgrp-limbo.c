@@ -3,8 +3,6 @@
 
 #include "suite.h"
 
-#include <fcntl.h>
-
 int main(void)
 {
 	int controller = posix_openpt(O_RDWR | O_NOCTTY);
