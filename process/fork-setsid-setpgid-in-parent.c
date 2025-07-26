@@ -25,6 +25,7 @@ int main(void)
 			err(1, "read");
 		exit(0);
 	}
+	close(notify_pipe[1]);
 	char c;
 	if ( read(notify_pipe[0], &c, 1) < 0 )
 		err(1, "read");
