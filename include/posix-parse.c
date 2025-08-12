@@ -193,7 +193,7 @@ void parse(const char* input, const char* path)
 			break;
 		else if ( try_regex(&input, "^Some of the functionality described on this reference page extends the ISO&nbsp;C standard\\. .* to enable the visibility of these symbols in this header\\.") )
 			;
-		else if ( try_regex(&input, "^The functionality described on this reference page is aligned with the ISO&nbsp;C standard\\. Any conflict between the requirements described here and the ISO&nbsp;C standard is unintentional\\. This volume of POSIX.1-.... defers to the ISO&nbsp;C standard\\.") )
+		else if ( try_regex(&input, "^(Some of the|The) functionality described on this reference page (extends|is aligned with) the ISO&nbsp;C standard\\. Any conflict between the requirements described here and the ISO&nbsp;C standard is unintentional\\. This volume of POSIX.1-.... defers to the ISO&nbsp;C standard\\.") )
 			;
 		else if ( try_regex(&input, "^Implementations shall not define the macro __STDC_NO_COMPLEX__.*need not provide this header nor support any of its facilities\\.") )
 			;
@@ -242,6 +242,10 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^and ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^for ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^a ") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
@@ -285,6 +289,9 @@ void parse(const char* input, const char* path)
 			in_struct_members = true;
 		else if ( in_shall_define && try_regex(&input, "^at least the") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^which shall expand to a modifiable lvalue of type <b>int</b> and thread local storage duration. If the macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>errno</i>, the behavior is undefined.") )
+			;
+
 		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
 		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)[^:.]*[:.]") )
 		{
