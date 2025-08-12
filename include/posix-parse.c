@@ -1,0 +1,419 @@
+/*
+ * Copyright (c) 2025 Jonas 'Sortie' Termansen.
+ *
+ * Permission to use, copy, modify, and distribute this software for any
+ * purpose with or without fee is hereby granted, provided that the above
+ * copyright notice and this permission notice appear in all copies.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+ * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+ * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+ * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+ * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+ *
+ * posix-parse.c
+ * Parse POSIX html header definitions into machine readable data.
+ */
+
+#include <ctype.h>
+#include <err.h>
+#include <regex.h>
+#include <stdbool.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifdef COLOR
+#define DEBUG_COLOR "\e[91m"
+#define WARNING_COLOR "\e[92m"
+#define OUTPUT_COLOR "\e[93m"
+#define END_COLOR "\e[m"
+#else
+#define DEBUG_COLOR "//"
+#define WARNING_COLOR "// "
+#define OUTPUT_COLOR ""
+#define END_COLOR ""
+#endif
+
+static size_t skipped = 0;
+static size_t total = 0;
+
+bool try_regex(const char** input, const char* regex)
+{
+	if ( regex[0] != '^' )
+	{
+		fprintf(stderr, "bad: %s\n", regex);
+		abort();
+	}
+	regex_t re;
+	if ( regcomp(&re, regex, REG_EXTENDED) )
+		err(1, "regcomp: %s", regex);
+	regmatch_t match;
+	bool result = false;
+	if ( !regexec(&re, *input, 1, &match, 0) )
+	{
+#ifdef DEBUG
+		printf(DEBUG_COLOR "%.*s" END_COLOR "\n", match.rm_eo, *input);
+		printf(DEBUG_COLOR "%s" END_COLOR "\n", regex);
+#endif
+		result = true;
+		*input += match.rm_eo;
+	}
+	regfree(&re);
+	return result;
+}
+
+bool try_regex_match(const char** input, const char* regex, char** match_ptr)
+{
+	if ( regex[0] != '^' )
+	{
+		printf("bad: %s", regex);
+		abort();
+	}
+	regex_t re;
+	if ( regcomp(&re, regex, REG_EXTENDED) )
+		err(1, "regcomp: %s", regex);
+	regmatch_t match[2];
+	bool result = false;
+	if ( !regexec(&re, *input, 2, match, 0) )
+	{
+#ifdef DEBUG
+		printf(DEBUG_COLOR "%.*s" END_COLOR "\n", match[0].rm_eo, *input);
+		printf(DEBUG_COLOR "%s" END_COLOR "\n", regex);
+#endif
+		result = true;
+		free(*match_ptr);
+		if ( !(*match_ptr = strndup(*input + match[1].rm_so,
+		                            match[1].rm_eo - match[1].rm_so)) )
+			err(1, "malloc");
+		*input += match[0].rm_eo;
+	}
+	regfree(&re);
+	return result;
+}
+
+void parse(const char* input, const char* path)
+{
+	total += strlen(input);
+	enum state
+	{
+		STATE_HEAD,
+		STATE_SYNOPSIS,
+		STATE_DESCRIPTION,
+		STATE_OTHER,
+	} state = STATE_HEAD;
+	char* header = NULL;
+	char* match = NULL;
+	bool in_b = false;
+	bool in_i = false;
+	bool in_p = false;
+	bool in_dd = false;
+	bool in_dl = false;
+	bool in_dt	 = false;
+	bool in_tt = false;
+	bool in_div = false;
+	bool in_pre = false;
+	bool in_blockquote = false;
+	bool in_shall_define = false;
+	bool in_struct_members = false;
+	bool in_following = false;
+	bool in_functions = false;
+	bool in_variables = false;
+	bool in_br_definitions = false;
+	while ( *input )
+	{
+		if ( isspace((unsigned char) *input) )
+			input++;
+		else if ( try_regex(&input, "^&nbsp;") )
+			;
+		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*SYNOPSIS</h4>") )
+			state = STATE_SYNOPSIS;
+		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*DESCRIPTION</h4>") )
+			state = STATE_DESCRIPTION;
+		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*</h4>") )
+			state = STATE_OTHER;
+		else if ( try_regex(&input, "^<h5> *<a +[^>]*> *</a>[^<]*</h5>") )
+			;
+		else if ( try_regex(&input, "^<hr>") )
+			;
+		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
+			break;
+		else if ( !in_b && try_regex(&input, "^<b( [^>]*)?>") )
+			in_b = true;
+		else if ( in_b && try_regex(&input, "^</b>") )
+			in_b = false;
+		else if ( !in_i && try_regex(&input, "^<i( [^>]*)?>") )
+			in_i = true;
+		else if ( in_i && try_regex(&input, "^</i>") )
+			in_i = false;
+		else if ( !in_p && try_regex(&input, "^<p( [^>]*)?>") )
+			in_p = true;
+		else if ( in_p && try_regex(&input, "^</p>") )
+		{
+			in_p = false, in_shall_define = false;
+			if ( in_br_definitions )
+				in_following = false, in_br_definitions = false;
+		}
+		// TODO: Nested <dd> in termios.h.
+		else if ( !in_dd && try_regex(&input, "^<dd( [^>]*)?>") )
+			in_dd = true;
+		else if ( in_dd && try_regex(&input, "^</dd>") )
+			in_dd = false;
+		else if ( !in_dl && try_regex(&input, "^<dl( [^>]*)?>") )
+		{
+			if ( !in_following )
+				printf(WARNING_COLOR "warning: dl without recognized following type: %s" END_COLOR "\n", path);
+			in_dl = true;
+		}
+		else if ( in_dl && try_regex(&input, "^</dl>") )
+			in_dl = false, in_following = false;
+		else if ( !in_dt && try_regex(&input, "^<dt( [^>]*)?>") )
+			in_dt = true;
+		else if ( in_dt && try_regex(&input, "^</dt>") )
+			in_dt = false;
+		else if ( !in_tt && try_regex(&input, "^<tt( [^>]*)?>") )
+			in_tt = true;
+		else if ( in_tt && try_regex(&input, "^</tt>") )
+			in_tt = false;
+		else if ( !in_div && try_regex(&input, "^<div( [^>]*)?>") )
+			in_div = true;
+		else if ( in_div && try_regex(&input, "^</div>") )
+			in_div = false;
+		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
+			in_pre = true;
+		else if ( in_pre && try_regex(&input, "^</pre>") )
+			in_pre = false, in_struct_members = false, in_functions = false;
+		else if ( !in_blockquote && try_regex(&input, "^<blockquote( [^>]*)?>") )
+			in_blockquote = true;
+		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
+			in_blockquote = false;
+		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
+			break;
+		else if ( try_regex(&input, "^Some of the functionality described on this reference page extends the ISO&nbsp;C standard\\. .* to enable the visibility of these symbols in this header\\.") )
+			;
+		else if ( try_regex(&input, "^The functionality described on this reference page is aligned with the ISO&nbsp;C standard\\. Any conflict between the requirements described here and the ISO&nbsp;C standard is unintentional\\. This volume of POSIX.1-.... defers to the ISO&nbsp;C standard\\.") )
+			;
+		else if ( try_regex_match(&input, "^<sup> *\\[ *<a +href= *\"javascript:open_code\\('[^']*'\\)\"> *([^<]+) *</a> *\\] *</sup> *<img +src= *\"\\.\\./images/opt-start\\.gif\" +alt= *\"\\[Option Start\\]\" +border= *\"0\">", &match) )
+			printf(OUTPUT_COLOR  "[%s]" END_COLOR "\n", match);
+		else if ( try_regex(&input, "^<img +src= *\"\\.\\./images/opt-end\\.gif\" +alt= *\"\\[Option End\\]\" +border= *\"0\">") )
+			printf(OUTPUT_COLOR  "[Option End]" END_COLOR "\n");
+		else if ( state == STATE_SYNOPSIS &&
+		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
+			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
+		else if ( in_p && try_regex(&input, "^The <i>&lt;[^&]*\\.h&gt;</i> header shall (also )?(define|declare|provide) ") )
+			in_shall_define = true;
+		else if ( in_shall_define && in_b &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		// NOTE: Options for definitions can be declared inside <dd>. But only
+		//       if the whole definition is covered in it. There may be multiple
+		//       overlapping clauses, e.g. see TMP_MAX. Also there may be a
+		//       nested dd inside the options.
+		// TODO: Be careful if dd happens without in_following.
+		else if ( in_dd &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+			;
+		else if ( in_dt &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		else if ( in_following && !in_dl &&
+		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
+		{
+			in_br_definitions = true;
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		}
+		else if ( try_regex(&input, "^<br>") )
+			;
+		// TODO: Skip rest of paragraph.
+		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
+			in_shall_define = false;
+		else if ( in_shall_define && try_regex(&input, "^the ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^, ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^and ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^structure types?") )
+			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
+			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
+			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
+			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^unions?") )
+			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^definitions?") )
+			printf(OUTPUT_COLOR  "as definition" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^macros?") )
+			printf(OUTPUT_COLOR  "as macro" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^enumeration constants?") )
+			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
+			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members:") )
+			in_struct_members = true;
+		else if ( in_struct_members && in_pre && in_tt &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+			printf(OUTPUT_COLOR  "structure member: %s" END_COLOR "\n", match);
+		else if ( in_struct_members && in_pre && !in_tt &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			//printf(OUTPUT_COLOR  "structure member description: %s" END_COLOR "\n", match);
+		}
+		else if ( in_shall_define &&
+		          try_regex(&input, "^as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)? *") )
+		{
+			if ( !try_regex_match(&input, "^([^<& ]+)", &match) )
+				abort();
+			printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
+			if ( !try_regex(&input, "^ *(&gt;)? *</i> *</a>( +header)?") )
+				abort();
+		}
+		else if ( in_shall_define && try_regex(&input, "^\\.") )
+			in_shall_define = false;
+		else if ( in_shall_define && try_regex(&input, "^which shall include at least the following members:") )
+			in_struct_members = true;
+		else if ( in_shall_define && try_regex(&input, "^at least the") )
+			;
+		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
+		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)[^:.]*[:.]") )
+		{
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			in_following = true;
+			in_shall_define = false;
+		}
+		else if ( in_shall_define && try_regex(&input, "^following (types?|data types?)[^:.]*:") )
+		{
+			printf(OUTPUT_COLOR  "following as type" END_COLOR "\n");
+			in_following = true;
+		}
+		else if ( in_shall_define && try_regex(&input, "^(following as|following external) variables?:") )
+		{
+			printf(OUTPUT_COLOR  "following as variables" END_COLOR "\n");
+			in_variables = true;
+		}
+		else if ( in_shall_define && try_regex(&input, "^The values shall be suitable for use in <b>#if</b> preprocessing directives.") )
+			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
+		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
+		{
+			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
+			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
+		}
+		else if ( in_shall_define && !in_b &&
+		          try_regex_match(&input, "^([a-zA-Z0-9_]+)", &match) )
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		else if ( try_regex(&input, "^The following shall be declared as functions and may also be defined as macros\\.") )
+		{
+			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
+			in_functions = true;
+		}
+		else if ( try_regex(&input, "^Function prototypes shall be provided\\.") )
+			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
+		else if ( try_regex(&input, "^The following shall be declared as functions, or defined as macros, or both\\.") )
+		{
+			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
+			in_functions = true;
+		}
+		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
+			printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
+		else if ( try_regex(&input, "^Function prototypes shall be provided for use with ISO&nbsp;C standard compilers\\.") )
+			;
+		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
+		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+);", &match) )
+			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+);", &match) )
+			printf(OUTPUT_COLOR  "variable: %s" END_COLOR "\n", match);
+		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
+		{
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
+			printf(OUTPUT_COLOR  "as incomplete" END_COLOR "\n");
+			if ( try_regex_match(&input, "^, the contents of which are described in the +<a [^>]*><i>&lt;([^&]*)&gt;</i></a> header\\.", &match) )
+					printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
+		}
+		else if ( in_p && try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) )
+		{
+			bool shall = !strcmp(match, "shall");
+			while ( *input )
+			{
+				if ( *input == ' ' || *input == ',' )
+					input++;
+				else if ( *input == '.' )
+				{
+					input++;
+					break;
+				}
+				else if ( try_regex_match(&input, "^<a +[^>]*> *<i> *&lt; *([^&]*\\.h) *&gt; *</i> *</a>( +header)?( +visible)?", &match) )
+					printf(OUTPUT_COLOR  "%s include: %s" END_COLOR "\n", shall ? "shall" : "may", match);
+				else if ( try_regex(&input, "^and")  )
+					;
+				else
+					break;
+			}
+		}
+		else if ( try_regex(&input, "^The following symbolic constants, if defined in <i>&lt;unistd\\.h&gt;</i>.*for further information about the conformance requirements of these three categories of support\\.") )
+		{
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			in_following = true;
+		}
+		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
+		// TODO: <unistd.h> "The <unistd.h> header shall define the following symbolic constants for pathconf():"
+		// TODO: <unistd.h> "If any of the following symbolic constants are not defined in the "
+		else if ( state == STATE_DESCRIPTION && !in_dd )
+		{
+			if ( in_shall_define )
+			{
+				printf("/* shall define ??? */");
+				in_shall_define = false;
+			}
+			const char* old_input = input;
+			printf("\t// ");
+			if ( *input != '\n' )
+				putchar(*input++);
+			while ( *input != '\n' && *input != '<' && *input != '.' )
+				putchar(*input++);
+			if ( *input == '.' )
+				putchar(*input++);
+			if ( *input == '\n' )
+				input++;
+			printf("\n");
+			skipped += input - old_input;
+		}
+		else
+		{
+			if ( *input == '<' )
+				input++;
+			while ( *input && *input != '<' )
+				input++;
+		}
+	}
+	free(match);
+}
+
+void parse_path(const char* path)
+{
+	FILE* fp = fopen(path, "r");
+	if ( !fp )
+		err(1, "%s", path);
+	char* input = NULL;
+	size_t input_size = 0;
+	if ( getdelim(&input, &input_size, 0, fp) < 0 )
+		err(1, "getdelim: %s", path);
+	for ( size_t i = 0; i < input_size; i++ )
+		if ( input[i] == '\n' )
+			input[i] = ' ';
+	parse(input, path);
+	free(input);
+	fclose(fp);
+}
+
+int main(int argc, char* argv[])
+{
+	for ( int i = 1; i < argc; i++ )
+		parse_path(argv[i]);
+	printf("skipped=%zu total=%zu\n", skipped, total);
+	return 0;
+}
