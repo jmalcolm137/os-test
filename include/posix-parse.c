@@ -195,6 +195,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( try_regex(&input, "^The functionality described on this reference page is aligned with the ISO&nbsp;C standard\\. Any conflict between the requirements described here and the ISO&nbsp;C standard is unintentional\\. This volume of POSIX.1-.... defers to the ISO&nbsp;C standard\\.") )
 			;
+		else if ( try_regex(&input, "^Implementations shall not define the macro __STDC_NO_COMPLEX__.*need not provide this header nor support any of its facilities\\.") )
+			;
 		else if ( try_regex_match(&input, "^<sup> *\\[ *<a +href= *\"javascript:open_code\\('[^']*'\\)\"> *([^<]+) *</a> *\\] *</sup> *<img +src= *\"\\.\\./images/opt-start\\.gif\" +alt= *\"\\[Option Start\\]\" +border= *\"0\">", &match) )
 			printf(OUTPUT_COLOR  "[%s]" END_COLOR "\n", match);
 		else if ( try_regex(&input, "^<img +src= *\"\\.\\./images/opt-end\\.gif\" +alt= *\"\\[Option End\\]\" +border= *\"0\">") )
@@ -315,6 +317,11 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^The following shall be declared as functions, or defined as macros, or both\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
+			in_functions = true;
+		}
+		else if ( try_regex(&input, "^The following shall be defined as macros\\.") )
+		{
+			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
 			in_functions = true;
 		}
 		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
