@@ -414,6 +414,6 @@ int main(int argc, char* argv[])
 {
 	for ( int i = 1; i < argc; i++ )
 		parse_path(argv[i]);
-	printf("skipped=%zu total=%zu\n", skipped, total);
+	printf("// skipped=%zu total=%zu\n", skipped, total);
 	return 0;
 }
