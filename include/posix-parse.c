@@ -309,19 +309,19 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && !in_b &&
 		          try_regex_match(&input, "^([a-zA-Z0-9_]+)", &match) )
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
-		else if ( try_regex(&input, "^The following shall be declared as functions and may also be defined as macros\\.") )
+		else if ( try_regex(&input, "^The following shall be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^Function prototypes shall be provided\\.") )
+		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
-		else if ( try_regex(&input, "^The following shall be declared as functions, or defined as macros, or both\\.") )
+		else if ( try_regex(&input, "^The following shall be declared as (a function|functions), or defined as (a macro|macros), or both\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^The following shall be defined as macros\\.") )
+		else if ( try_regex(&input, "^The following shall be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
 			in_functions = true;
