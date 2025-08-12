@@ -111,11 +111,11 @@ void parse(const char* input, const char* path)
 	bool in_p = false;
 	bool in_dd = false;
 	bool in_dl = false;
-	bool in_dt	 = false;
+	bool in_dt = false;
 	bool in_tt = false;
 	bool in_div = false;
 	bool in_pre = false;
-	bool in_blockquote = false;
+	size_t in_blockquote = 0;
 	bool in_shall_define = false;
 	bool in_struct_members = false;
 	bool in_following = false;
@@ -185,10 +185,10 @@ void parse(const char* input, const char* path)
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
 			in_pre = false, in_struct_members = false, in_functions = false;
-		else if ( !in_blockquote && try_regex(&input, "^<blockquote( [^>]*)?>") )
-			in_blockquote = true;
+		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
+			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
-			in_blockquote = false;
+			in_blockquote--;
 		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
 			break;
 		else if ( try_regex(&input, "^Some of the functionality described on this reference page extends the ISO&nbsp;C standard\\. .* to enable the visibility of these symbols in this header\\.") )
@@ -234,6 +234,8 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^<br>") )
 			;
 		// TODO: Skip rest of paragraph.
+		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
 			in_shall_define = false;
 		else if ( in_shall_define && try_regex(&input, "^the ") )
@@ -249,6 +251,10 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^values ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^used ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^each ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^of ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
@@ -278,6 +284,9 @@ void parse(const char* input, const char* path)
 		{
 			//printf(OUTPUT_COLOR  "structure member description: %s" END_COLOR "\n", match);
 		}
+		else if ( in_following && in_pre && !in_tt &&
+		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
+			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
 		else if ( in_shall_define &&
 		          try_regex(&input, "^as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)? *") )
 		{
@@ -298,11 +307,31 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
 		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
-		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)[^:.]*[:.]") )
+		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
 			in_shall_define = false;
+			if ( try_regex(&input, "^ if and only if the implementation supports") )
+			{
+				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
+			}
+			size_t depth = 0;
+			size_t inside = 0;
+			while ( *input )
+			{
+				char c = *input++;
+				if ( c == '<' && *input != '/' )
+					depth++;
+				else if ( c == '<' && *input == '/' )
+					depth--;
+				if ( c == '<' )
+					inside++;
+				if ( c == '>' )
+					inside--;
+				if ( !depth && !inside && (c == '.' || c == ':') )
+					break;
+			}
 		}
 		else if ( in_shall_define && try_regex(&input, "^following (types?|data types?)[^:.]*:") )
 		{
