@@ -297,6 +297,8 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "following as variables" END_COLOR "\n");
 			in_variables = true;
 		}
+		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^The values shall be suitable for use in <b>#if</b> preprocessing directives.") )
 			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
 		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
