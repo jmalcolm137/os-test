@@ -128,6 +128,8 @@ void parse(const char* input, const char* path)
 			input++;
 		else if ( try_regex(&input, "^&nbsp;") )
 			;
+		else if ( try_regex(&input, "^<p>The characteristics of floating types are defined in terms of a model.*even if the type format includes representations of subnormal numbers\\. *</dd> *</dl>") )
+			;
 		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*SYNOPSIS</h4>") )
 			state = STATE_SYNOPSIS;
 		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*DESCRIPTION</h4>") )
@@ -189,6 +191,8 @@ void parse(const char* input, const char* path)
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
 			in_blockquote--;
+		else if ( try_regex(&input, "^<basefont size=\"[0-9]+\">") )
+			;
 		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
 			break;
 		else if ( try_regex(&input, "^Some of the functionality described on this reference page extends the ISO&nbsp;C standard\\. .* to enable the visibility of these symbols in this header\\.") )
@@ -219,11 +223,11 @@ void parse(const char* input, const char* path)
 		//       overlapping clauses, e.g. see TMP_MAX. Also there may be a
 		//       nested dd inside the options.
 		// TODO: Be careful if dd happens without in_following.
-		else if ( in_dd &&
-		          try_regex_match(&input, "^([^<]+)", &match) )
+		else if ( in_dd && try_regex_match(&input, "^([^<]+)", &match) )
 			;
-		else if ( in_dt &&
-		          try_regex_match(&input, "^([^<]+)", &match) )
+		else if ( in_dt && try_regex(&input, "^Note:") )
+			;
+		else if ( in_dt && try_regex_match(&input, "^([^<]+)", &match) )
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
 		else if ( in_following && !in_dl &&
 		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
@@ -307,7 +311,7 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
 		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
-		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)") )
+		else if ( in_shall_define && try_regex(&input, "^following (values?|macros?|symbolic constants?)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
