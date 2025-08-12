@@ -246,6 +246,10 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^a ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^values ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^used ") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
@@ -291,7 +295,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^which shall expand to a modifiable lvalue of type <b>int</b> and thread local storage duration. If the macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>errno</i>, the behavior is undefined.") )
 			;
-
+		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
+			in_struct_members = true;
 		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
 		else if ( in_shall_define && try_regex(&input, "^following (macros?|symbolic constants?)[^:.]*[:.]") )
 		{
@@ -309,10 +314,16 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "following as variables" END_COLOR "\n");
 			in_variables = true;
 		}
+		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
+		{
+			// TODO: All the S_ symbolic constants (and not the macros, presumably) from <sys/stat.h> are required here.
+		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
-		else if ( try_regex(&input, "^The values shall be (distinct and shall be )?suitable for use in <b>#if</b> preprocessing directives.") )
+		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))?( and )?shall be suitable for use in <b>#if</b> preprocessing directives[.,:]") )
 			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
+		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))[.,:]") )
+			;
 		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
 		{
 			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
