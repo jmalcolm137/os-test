@@ -204,11 +204,16 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;[^&]*\\.h&gt;</i> header shall (also )?(define|declare|provide) ") )
+		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) shall (also )?(define|declare|provide) ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		else if ( !in_shall_define && try_regex(&input, "^and the structure") )
+		{
+			in_shall_define = true;
+			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
+		}
 		// NOTE: Options for definitions can be declared inside <dd>. But only
 		//       if the whole definition is covered in it. There may be multiple
 		//       overlapping clauses, e.g. see TMP_MAX. Also there may be a
@@ -276,7 +281,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^\\.") )
 			in_shall_define = false;
-		else if ( in_shall_define && try_regex(&input, "^which shall include at least the following members:") )
+		else if ( in_shall_define && try_regex(&input, "^which shall include (at least )?the following members:") )
 			in_struct_members = true;
 		else if ( in_shall_define && try_regex(&input, "^at least the") )
 			;
@@ -299,7 +304,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
-		else if ( in_shall_define && try_regex(&input, "^The values shall be suitable for use in <b>#if</b> preprocessing directives.") )
+		else if ( try_regex(&input, "^The values shall be (distinct and shall be )?suitable for use in <b>#if</b> preprocessing directives.") )
 			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
 		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
 		{
@@ -325,6 +330,11 @@ void parse(const char* input, const char* path)
 		{
 			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
 			in_functions = true;
+		}
+		else if ( try_regex(&input, "^The following macros shall be provided to represent these types\\.") )
+		{
+			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
+			in_following = true;
 		}
 		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
