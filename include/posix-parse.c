@@ -311,7 +311,7 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
 		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
-		else if ( in_shall_define && try_regex(&input, "^following (values?|macros?|symbolic constants?)") )
+		else if ( in_shall_define && try_regex(&input, "^following (eleven )?(values?|macros?|symbolic constants?)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
@@ -481,10 +481,11 @@ void parse_path(const char* path)
 	size_t input_length = strlen(input);
 	size_t paren = 0;
 	size_t tag = 0;
+	bool had_newline = false;
 	for ( size_t i = 0; i < input_length; i++ )
 	{
 		if ( !strncmp(input + i, "<pre>", 5) )
-			in_pre = true;
+			in_pre = true, had_newline = false, paren = 0, tag = 0;
 		else if ( !strncmp(input + i, "</pre>", 6) )
 			in_pre = false;
 		char c = input[i];
@@ -497,9 +498,14 @@ void parse_path(const char* path)
 		else if ( in_pre && tag && c == '>' )
 			tag--;
 		if ( (!in_pre || paren || tag) && c == '\n' )
+		{
+			had_newline = true;
 			c = ' ';
-		//if ( o && input[o-1] == ' ' && c == ' ' )
-		//	continue;
+		}
+		else if ( c == '\n' )
+			had_newline = false;
+		if ( had_newline && o && input[o-1] == ' ' && c == ' ' )
+			continue;
 		input[o++] = c;
 	}
 	input[o] = '\0';
