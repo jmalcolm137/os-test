@@ -281,7 +281,7 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members:") )
 			in_struct_members = true;
 		else if ( in_struct_members && in_pre && in_tt &&
-		          try_regex_match(&input, "^([^<]+)", &match) )
+		          try_regex_match(&input, "^([^<\n]+)", &match) )
 			printf(OUTPUT_COLOR  "structure member: %s" END_COLOR "\n", match);
 		else if ( in_struct_members && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -349,7 +349,11 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
 		{
-			// TODO: All the S_ symbolic constants (and not the macros, presumably) from <sys/stat.h> are required here.
+			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
+		}
+		else if ( in_shall_define && try_regex(&input, "^symbolic names for <i>st_mode</i> and the file type test macros") )
+		{
+			// TODO: All the S_ symbolic constants and macros from <sys/stat.h> are required here.
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
@@ -472,9 +476,33 @@ void parse_path(const char* path)
 	size_t input_size = 0;
 	if ( getdelim(&input, &input_size, 0, fp) < 0 )
 		err(1, "getdelim: %s", path);
-	for ( size_t i = 0; i < input_size; i++ )
-		if ( input[i] == '\n' )
-			input[i] = ' ';
+	bool in_pre = false;
+	size_t o = 0;
+	size_t input_length = strlen(input);
+	size_t paren = 0;
+	size_t tag = 0;
+	for ( size_t i = 0; i < input_length; i++ )
+	{
+		if ( !strncmp(input + i, "<pre>", 5) )
+			in_pre = true;
+		else if ( !strncmp(input + i, "</pre>", 6) )
+			in_pre = false;
+		char c = input[i];
+		if ( in_pre && c == '(' )
+			paren++;
+		else if ( in_pre && paren && c == ')' )
+			paren--;
+		if ( in_pre && c == '<' )
+			tag++;
+		else if ( in_pre && tag && c == '>' )
+			tag--;
+		if ( (!in_pre || paren || tag) && c == '\n' )
+			c = ' ';
+		//if ( o && input[o-1] == ' ' && c == ' ' )
+		//	continue;
+		input[o++] = c;
+	}
+	input[o] = '\0';
 	parse(input, path);
 	free(input);
 	fclose(fp);
