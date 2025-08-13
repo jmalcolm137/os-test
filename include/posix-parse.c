@@ -307,6 +307,11 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^values ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^used in") )
+		{
+			skip_sentence(&input);
+			in_shall_define = false;
+		}
 		else if ( in_shall_define && try_regex(&input, "^used ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^each ") )
@@ -441,7 +446,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
 			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
 		}
-		else if ( in_shall_define && try_regex(&input, "^(with|that can) ") )
+		else if ( in_shall_define && try_regex(&input, "^(with|that can|which shall have type) ") )
 		{
 			skip_sentence(&input);
 			in_shall_define = false;
@@ -514,7 +519,7 @@ void parse(const char* input, const char* path)
 					input++;
 					break;
 				}
-				else if ( try_regex_match(&input, "^<a +[^>]*> *<i> *&lt; *([^&]*\\.h) *&gt; *</i> *</a>( +header)?( +visible)?", &match) )
+				else if ( try_regex_match(&input, "^<a +[^>]*> *<i> *&lt; *([^&]*\\.h) *&gt; *</i> *</a>( +headers?)?( +visible)?", &match) )
 					printf(OUTPUT_COLOR  "%s include: %s" END_COLOR "\n", shall ? "shall" : "may", match);
 				else if ( try_regex(&input, "^and")  )
 					;
