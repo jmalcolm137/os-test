@@ -150,10 +150,12 @@ void parse(const char* input, const char* path)
 	bool in_following_colon_any = false;
 	bool in_following = false;
 	bool in_struct_members = false;
+	bool in_union_members = false;
 	bool in_functions = false;
 	bool in_variables = false;
 	bool in_enum = false;
 	bool in_br_definitions = false;
+	bool ignore_dl = false;
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -210,7 +212,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_dl && try_regex(&input, "^</dl>") )
 			in_dl = false, in_following = false, in_following_colon = false,
-			in_following_colon_any = false;
+			in_following_colon_any = false, ignore_dl = false;
 		else if ( !in_dt && try_regex(&input, "^<dt( [^>]*)?>") )
 			in_dt = true;
 		else if ( in_dt && try_regex(&input, "^</dt>") )
@@ -226,7 +228,7 @@ void parse(const char* input, const char* path)
 		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
-			in_pre = false, in_struct_members = false, in_functions = false, in_variables = false, in_enum = false;
+			in_pre = false, in_struct_members = false, in_union_members = false, in_functions = false, in_variables = false, in_enum = false;
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -267,10 +269,14 @@ void parse(const char* input, const char* path)
 		// TODO: Be careful if dd happens without in_following.
 		else if ( in_dd && try_regex_match(&input, "^([^<]+)", &match) )
 			;
-		else if ( in_dt && try_regex(&input, "^Note:") )
+		else if ( in_dt &&
+		          try_regex(&input, "^Note:") )
 			;
 		else if ( in_dt && try_regex_match(&input, "^([^<]+)", &match) )
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		{
+			if ( !ignore_dl )
+				printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		}
 		else if ( in_following && !in_dl &&
 		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
 		{
@@ -324,7 +330,7 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
+		else if ( in_shall_define && try_regex(&input, "^(as )?(a )?(struct|structures?)") )
 			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
@@ -356,6 +362,14 @@ void parse(const char* input, const char* path)
 		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			//printf(OUTPUT_COLOR  "structure member description: %s" END_COLOR "\n", match);
+		}
+		else if ( in_union_members && in_pre && in_tt &&
+		          try_regex_match(&input, "^([^<\n]+)", &match) )
+			printf(OUTPUT_COLOR  "union member: %s" END_COLOR "\n", match);
+		else if ( in_union_members && in_pre && !in_tt &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			//printf(OUTPUT_COLOR  "union member description: %s" END_COLOR "\n", match);
 		}
 		else if ( in_following && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
@@ -446,7 +460,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
 			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
 		}
-		else if ( in_shall_define && try_regex(&input, "^(with|that can|which shall have type) ") )
+		else if ( in_shall_define && try_regex(&input, "^(with|that can|which|in the) ") )
 		{
 			skip_sentence(&input);
 			in_shall_define = false;
@@ -457,6 +471,13 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
 			if ( in_following_colon )
 				in_following_colon_any = true;
+		}
+		else if ( try_regex_match(&input, "^The <b>([^>]+)</b> union shall be defined as:", &match) )
+		{
+			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
+			in_following = true;
+			in_union_members = true;
 		}
 		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
 		{
@@ -547,6 +568,8 @@ void parse(const char* input, const char* path)
 			in_following = true;
 			in_struct_members = true;
 		}
+		else if ( try_regex(&input, "^The default actions are as follows:") )
+			ignore_dl = true;
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
 		// TODO: <unistd.h> "The <unistd.h> header shall define the following symbolic constants for pathconf():"
