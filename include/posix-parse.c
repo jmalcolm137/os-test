@@ -152,6 +152,7 @@ void parse(const char* input, const char* path)
 	bool in_struct_members = false;
 	bool in_functions = false;
 	bool in_variables = false;
+	bool in_enum = false;
 	bool in_br_definitions = false;
 	while ( *input )
 	{
@@ -225,7 +226,7 @@ void parse(const char* input, const char* path)
 		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
-			in_pre = false, in_struct_members = false, in_functions = false, in_variables = false;
+			in_pre = false, in_struct_members = false, in_functions = false, in_variables = false, in_enum = false;
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -249,7 +250,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the structures and symbolic constants)") )
 			skip_sentence(&input);
-		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
+		else if ( in_p && try_regex(&input, "^(and|It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -334,7 +335,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as macro" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants?") )
 			printf(OUTPUT_COLOR  "as symbolic constant" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^enumeration constants?") )
+		else if ( in_shall_define && try_regex(&input, "^(enumeration constants?|as enumeration data types?)") )
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
 			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
@@ -376,13 +377,16 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
-		else if ( in_shall_define && try_regex(&input, "^following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)") )
+		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
-			//if ( !strncmp(input - strlen("macro"), "macro", strlen("macro")) ||
-			//     !strncmp(input - strlen("macros"), "macros", strlen("macros")) )
-			in_functions = true;
+			if ( !strncmp(input - strlen("through type definitions as follows"),
+			             "through type definitions as follows",
+			              strlen("through type definitions as follows")) )
+				in_enum = true;
+			else
+				in_functions = true;
 			in_shall_define = false;
 			if ( try_regex(&input, "^ if and only if the implementation supports") )
 			{
@@ -483,6 +487,8 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+		else if ( in_pre && in_tt && in_enum && try_regex_match(&input, "^([^<;]+);", &match) )
+			printf(OUTPUT_COLOR  "enum: %s" END_COLOR "\n", match);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			printf(OUTPUT_COLOR  "variable: %s" END_COLOR "\n", match);
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
