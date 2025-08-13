@@ -275,6 +275,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^a special locale object descriptor used by the <a +href= *\"[^\"]*\"><i>duplocale</i>\\(\\)</a> and <a +href= *\"[^\"]*\"><i>uselocale</i>\\(\\)</a> functions") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^which is used in getting and setting the attributes of a message queue") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
