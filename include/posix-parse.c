@@ -122,6 +122,8 @@ void parse(const char* input, const char* path)
 	bool in_functions = false;
 	bool in_variables = false;
 	bool in_br_definitions = false;
+	bool in_following_colon = false;
+	bool in_following_colon_any = false;
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -154,9 +156,12 @@ void parse(const char* input, const char* path)
 			in_p = true;
 		else if ( in_p && try_regex(&input, "^</p>") )
 		{
-			in_p = false, in_shall_define = false;
+			in_p = false, in_shall_define = false, in_following_colon = false;
+			if ( in_following_colon_any )
+				in_following = false;
 			if ( in_br_definitions )
-				in_following = false, in_br_definitions = false;
+				in_following = false, in_following_colon = false,
+				in_following_colon_any = false, in_br_definitions = false;
 		}
 		// TODO: Nested <dd> in termios.h.
 		else if ( !in_dd && try_regex(&input, "^<dd( [^>]*)?>") )
@@ -170,7 +175,8 @@ void parse(const char* input, const char* path)
 			in_dl = true;
 		}
 		else if ( in_dl && try_regex(&input, "^</dl>") )
-			in_dl = false, in_following = false;
+			in_dl = false, in_following = false, in_following_colon = false,
+			in_following_colon_any = false;
 		else if ( !in_dt && try_regex(&input, "^<dt( [^>]*)?>") )
 			in_dt = true;
 		else if ( in_dt && try_regex(&input, "^</dt>") )
@@ -208,7 +214,30 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall|may) (also )?(define|declare|provide) ") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(stdarg|termios)\\.h&gt;</i> header shall contain") )
+		{
+			const char* skipped = input;
+			size_t depth = 0;
+			size_t inside = 0;
+			while ( *input )
+			{
+				char c = *input++;
+				if ( c == '<' && *input != '/' )
+					depth++;
+				else if ( c == '<' && *input == '/' )
+					depth--;
+				if ( c == '<' )
+					inside++;
+				if ( c == '>' )
+					inside--;
+				if ( !depth && !inside && (c == '.' || c == ':') )
+					break;
+			}
+#ifdef DEBUG
+			printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
+#endif
+		}
+		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall|may) (also )?(define|declare|provide|contain) ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -237,7 +266,8 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^<br>") )
 			;
-		// TODO: Skip rest of paragraph.
+		else if ( in_shall_define && try_regex(&input, "^a special locale object descriptor used by the <a +href= *\"[^\"]*\"><i>duplocale</i>\\(\\)</a> and <a +href= *\"[^\"]*\"><i>uselocale</i>\\(\\)</a> functions") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
@@ -260,6 +290,10 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^of ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^at ") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^least ") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
@@ -278,8 +312,11 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
 			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members:") )
+		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members[.:]") )
+		{
 			in_struct_members = true;
+			in_shall_define = false;
+		}
 		else if ( in_struct_members && in_pre && in_tt &&
 		          try_regex_match(&input, "^([^<\n]+)", &match) )
 			printf(OUTPUT_COLOR  "structure member: %s" END_COLOR "\n", match);
@@ -292,12 +329,12 @@ void parse(const char* input, const char* path)
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
 			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
 		else if ( in_shall_define &&
-		          try_regex(&input, "^as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)? *") )
+		          try_regex(&input, "^\\(?as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)?\\)? *") )
 		{
 			if ( !try_regex_match(&input, "^([^<& ]+)", &match) )
 				abort();
 			printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
-			if ( !try_regex(&input, "^ *(&gt;)? *</i> *</a>( +header)?") )
+			if ( !try_regex(&input, "^ *(&gt;)? *</i> *</a>( +header)?\\)?") )
 				abort();
 		}
 		else if ( in_shall_define && try_regex(&input, "^\\.") )
@@ -310,8 +347,7 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
-		// TODO: Doesn't ignore the rest of the sentence if there's a link like with _XOPEN_VERSION.
-		else if ( in_shall_define && try_regex(&input, "^following (eleven )?(values?|macros?|symbolic constants?)") )
+		else if ( in_shall_define && try_regex(&input, "^following (as )?(eleven )?(values?|macros?|symbolic constants?)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
@@ -320,8 +356,10 @@ void parse(const char* input, const char* path)
 			{
 				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
 			}
+			const char* skipped = input;
 			size_t depth = 0;
 			size_t inside = 0;
+			in_following_colon = false;
 			while ( *input )
 			{
 				char c = *input++;
@@ -333,9 +371,16 @@ void parse(const char* input, const char* path)
 					inside++;
 				if ( c == '>' )
 					inside--;
-				if ( !depth && !inside && (c == '.' || c == ':') )
-					break;
+				if ( !depth && !inside )
+				{
+					in_following_colon = c == ':';
+					if ( c == '.' || c == ':' )
+						break;
+				}
 			}
+#ifdef DEBUG
+			printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
+#endif
 		}
 		else if ( in_shall_define && try_regex(&input, "^following (types?|data types?)[^:.]*:") )
 		{
@@ -366,9 +411,13 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
 			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
 		}
-		else if ( in_shall_define && !in_b &&
+		else if ( (in_shall_define || in_following_colon) && !in_b &&
 		          try_regex_match(&input, "^([a-zA-Z0-9_]+)", &match) )
+		{
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			if ( in_following_colon )
+				in_following_colon_any = true;
+		}
 		else if ( try_regex(&input, "^The following shall be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
@@ -411,6 +460,7 @@ void parse(const char* input, const char* path)
 		else if ( in_p && try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) )
 		{
 			bool shall = !strcmp(match, "shall");
+			const char* skipped = input;
 			while ( *input )
 			{
 				if ( *input == ' ' || *input == ',' )
@@ -427,11 +477,21 @@ void parse(const char* input, const char* path)
 				else
 					break;
 			}
+#ifdef DEBUG
+			printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
+#endif
 		}
 		else if ( try_regex(&input, "^The following symbolic constants, if defined in <i>&lt;unistd\\.h&gt;</i>.*for further information about the conformance requirements of these three categories of support\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
+		}
+		else if ( try_regex(&input, "^In addition, a macro to set the bits for all categories set shall be defined:") )
+		{
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			in_following = true;
+			in_following_colon = true;
+			in_following_colon_any = false;
 		}
 		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
 		// TODO: <unistd.h> "The <unistd.h> header shall define the following symbolic constants for pathconf():"
