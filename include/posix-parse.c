@@ -220,7 +220,7 @@ void parse(const char* input, const char* path)
 		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
-			in_pre = false, in_struct_members = false, in_functions = false;
+			in_pre = false, in_struct_members = false, in_functions = false, in_variables = false;
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -242,9 +242,9 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;(stdarg|termios)\\.h&gt;</i> header shall contain") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(stdarg|termios|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous)") )
 			skip_sentence(&input);
-		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall|may) (also )?(define|declare|provide|contain) ") )
+		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -336,7 +336,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
 			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members[.:]") )
+		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members?[.:]") )
 		{
 			in_struct_members = true;
 			in_shall_define = false;
@@ -471,7 +471,7 @@ void parse(const char* input, const char* path)
 		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+);", &match) )
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
-		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+);", &match) )
+		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			printf(OUTPUT_COLOR  "variable: %s" END_COLOR "\n", match);
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
@@ -519,6 +519,7 @@ void parse(const char* input, const char* path)
 			in_following_colon = true;
 			in_following_colon_any = false;
 		}
+		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
 		// TODO: <unistd.h> "The <unistd.h> header shall define the following symbolic constants for pathconf():"
 		// TODO: <unistd.h> "If any of the following symbolic constants are not defined in the "
