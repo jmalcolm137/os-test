@@ -151,6 +151,7 @@ void parse(const char* input, const char* path)
 	bool in_following = false;
 	bool in_struct_members = false;
 	bool in_union_members = false;
+	bool in_definitions = false;
 	bool in_functions = false;
 	bool in_variables = false;
 	bool in_enum = false;
@@ -228,7 +229,9 @@ void parse(const char* input, const char* path)
 		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
-			in_pre = false, in_struct_members = false, in_union_members = false, in_functions = false, in_variables = false, in_enum = false;
+			in_pre = false, in_struct_members = false, in_union_members = false,
+			in_definitions = false, in_functions = false, in_variables = false,
+			in_enum = false;
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -420,7 +423,7 @@ void parse(const char* input, const char* path)
 			              strlen("through type definitions as follows")) )
 				in_enum = true;
 			else
-				in_functions = true;
+				in_definitions = true;
 			in_shall_define = false;
 			if ( try_regex(&input, "^ if and only if the implementation supports") )
 			{
@@ -509,7 +512,7 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^The following (shall|may) be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
-			in_functions = true;
+			in_definitions = true;
 		}
 		else if ( try_regex_match(&input, "^The following (optional )?macros?", &match) )
 		{
@@ -524,10 +527,14 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^Function prototypes shall be provided for use with ISO&nbsp;C standard compilers\\.") )
 			;
 		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
-		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+);", &match) )
+		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+		else if ( in_pre && in_tt && in_definitions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
+			printf(OUTPUT_COLOR  "definition: %s" END_COLOR "\n", match);
+		else if ( in_pre && !in_tt && in_definitions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
+			printf(OUTPUT_COLOR  "definition: %s" END_COLOR "\n", match);
 		else if ( in_pre && in_tt && in_enum && try_regex_match(&input, "^([^<;]+);", &match) )
 			printf(OUTPUT_COLOR  "enum: %s" END_COLOR "\n", match);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
