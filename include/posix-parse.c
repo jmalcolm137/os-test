@@ -307,6 +307,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^which is used in getting and setting the attributes of a message queue") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^, which shall be:</p> *<ul> *<li> *<p>Large enough to accommodate all supported protocol-specific address structures</p> *</li> *<li> *<p>Aligned at an appropriate boundary so that pointers to it can be cast as pointers to protocol-specific address structures and used to access the fields of those structures without alignment problems</p> *</li> *</ul> *<p>The <b>sockaddr_storage</b> structure") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
 		{
 			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
@@ -319,6 +321,12 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
 			in_shall_define = false;
+		else if ( in_shall_define && try_regex(&input, "^following socket types \\(see XSH <a +href= *\"[^\"]*\"><i>2.10.6 Socket Types</i></a>\\) as symbolic constants with distinct values:") )
+		{
+			in_following = true;
+			in_definitions = true;
+			in_shall_define = false;
+		}
 		else if ( in_shall_define && try_regex(&input, "^the ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, ") )
@@ -354,7 +362,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^as a signed integer type") )
+		else if ( in_shall_define && try_regex(&input, "^(as a )?(un)?signed integer type") )
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^unions?") )
 			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
@@ -368,7 +376,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
 			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^(which|that|which shall include the scheduling parameters required for implementation of each supported scheduling policy. This structure) shall include (at least ?)the following members?[.:]") )
+		else if ( in_shall_define && try_regex(&input, "^((which|that|which shall include the scheduling parameters required for implementation of each supported scheduling policy. This structure) )?shall include (at least ?)the following members?[.:]") )
 		{
 			in_struct_members = true;
 			in_shall_define = false;
@@ -414,6 +422,7 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
+		// TODO: Refactor parsing following out as its own object.
 		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
@@ -549,6 +558,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_p &&
 		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
+		           try_regex_match(&input, "^Inclusion of <i>&lt;[^&]*\\.h&gt;</i> (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
 		           try_regex_match(&input, "^In addition, the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match)) )
 		{
 			bool shall = !strcmp(match, "shall");
