@@ -277,6 +277,14 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^which is used in getting and setting the attributes of a message queue") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
+		{
+			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
+		}
+		else if ( in_shall_define && try_regex(&input, "^symbolic names for <i>st_mode</i> and the file type test macros") )
+		{
+			// TODO: All the S_ symbolic constants and macros from <sys/stat.h> are required here.
+		}
 		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
@@ -303,6 +311,11 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^least ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^with ") )
+		{
+			skip_sentence(&input);
+			in_shall_define = false;
+		}
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
@@ -317,6 +330,8 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as definition" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^macros?") )
 			printf(OUTPUT_COLOR  "as macro" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^symbolic constants?") )
+			printf(OUTPUT_COLOR  "as symbolic constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^enumeration constants?") )
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
@@ -405,14 +420,6 @@ void parse(const char* input, const char* path)
 		{
 			printf(OUTPUT_COLOR  "following as variables" END_COLOR "\n");
 			in_variables = true;
-		}
-		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
-		{
-			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
-		}
-		else if ( in_shall_define && try_regex(&input, "^symbolic names for <i>st_mode</i> and the file type test macros") )
-		{
-			// TODO: All the S_ symbolic constants and macros from <sys/stat.h> are required here.
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
