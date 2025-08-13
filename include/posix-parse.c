@@ -143,15 +143,16 @@ void parse(const char* input, const char* path)
 	bool in_tt = false;
 	bool in_div = false;
 	bool in_pre = false;
+	bool in_ul = false;
 	size_t in_blockquote = 0;
 	bool in_shall_define = false;
-	bool in_struct_members = false;
+	bool in_following_colon = false;
+	bool in_following_colon_any = false;
 	bool in_following = false;
+	bool in_struct_members = false;
 	bool in_functions = false;
 	bool in_variables = false;
 	bool in_br_definitions = false;
-	bool in_following_colon = false;
-	bool in_following_colon_any = false;
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -172,6 +173,10 @@ void parse(const char* input, const char* path)
 			;
 		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
 			break;
+		else if ( !in_ul && try_regex(&input, "^<ul( [^>]*)?>") )
+			in_ul = true;
+		else if ( in_ul && try_regex(&input, "^</ul>") )
+			in_ul = false;
 		else if ( !in_b && try_regex(&input, "^<b( [^>]*)?>") )
 			in_b = true;
 		else if ( in_b && try_regex(&input, "^</b>") )
@@ -352,6 +357,9 @@ void parse(const char* input, const char* path)
 		else if ( in_following && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
 			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
+		else if ( in_following && in_p && !in_pre && !in_tt &&
+		          try_regex_match(&input, "^(PTHREAD_NULL)", &match) )
+			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
 		else if ( in_shall_define &&
 		          try_regex(&input, "^\\(?as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)?\\)? *") )
 		{
@@ -371,13 +379,13 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
-		else if ( in_shall_define && try_regex(&input, "^following (as )?(eleven )?(values?|macros?|symbolic constants?)") )
+		else if ( in_shall_define && try_regex(&input, "^following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
-			if ( !strncmp(input - strlen("macro"), "macro", strlen("macro")) ||
-			     !strncmp(input - strlen("macros"), "macros", strlen("macros")) )
-				in_functions = true;
+			//if ( !strncmp(input - strlen("macro"), "macro", strlen("macro")) ||
+			//     !strncmp(input - strlen("macros"), "macros", strlen("macros")) )
+			in_functions = true;
 			in_shall_define = false;
 			if ( try_regex(&input, "^ if and only if the implementation supports") )
 			{
@@ -439,19 +447,19 @@ void parse(const char* input, const char* path)
 			if ( in_following_colon )
 				in_following_colon_any = true;
 		}
-		else if ( try_regex(&input, "^The following shall be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
 			in_functions = true;
 		}
 		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
-		else if ( try_regex(&input, "^The following shall be declared as (a function|functions), or defined as (a macro|macros), or both\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), or defined as (a macro|macros), or both\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^The following shall be defined as (a macro|macros)\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be defined as (a macro|macros)\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_functions = true;
@@ -470,6 +478,8 @@ void parse(const char* input, const char* path)
 			;
 		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+);", &match) )
+			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
 			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			printf(OUTPUT_COLOR  "variable: %s" END_COLOR "\n", match);
