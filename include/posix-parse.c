@@ -272,10 +272,25 @@ void parse(const char* input, const char* path)
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
-		else if ( in_dt && try_regex_match(&input, "^([^<]+)", &match) )
+		else if ( in_dt && try_regex_match(&input, "^([^<]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)", &match) )
 		{
 			if ( !ignore_dl )
+			{
+				for ( size_t i = 0; match[i]; i++ )
+				{
+					if ( !strncmp(match + i, "<i>", 3) )
+					{
+						memmove(match+i, match+i+3, strlen(match+i+3)+1);
+						i--;
+					}
+					else if ( !strncmp(match + i, "</i>", 4) )
+					{
+						memmove(match+i, match+i+4, strlen(match+i+4)+1);
+						i--;
+					}
+				}
 				printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			}
 		}
 		else if ( in_following && !in_dl &&
 		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
