@@ -255,7 +255,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the structures and symbolic constants)") )
 			skip_sentence(&input);
-		else if ( in_p && try_regex(&input, "^(and|It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
+		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -275,7 +275,7 @@ void parse(const char* input, const char* path)
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
-		else if ( in_dt && try_regex_match(&input, "^([^<]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)", &match) )
+		else if ( in_dt && try_regex_match(&input, "^\\{?([^<}]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)\\}?", &match) )
 		{
 			if ( !ignore_dl )
 			{
@@ -484,7 +484,7 @@ void parse(const char* input, const char* path)
 			in_shall_define = false;
 		}
 		else if ( (in_shall_define || in_following_colon) && !in_b &&
-		          try_regex_match(&input, "^([a-zA-Z0-9_]+)", &match) )
+		          try_regex_match(&input, "^\\{?([a-zA-Z0-9_]+)\\}?", &match) )
 		{
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
 			if ( in_following_colon )
