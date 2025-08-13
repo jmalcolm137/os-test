@@ -547,7 +547,9 @@ void parse(const char* input, const char* path)
 			if ( try_regex_match(&input, "^, the contents of which are described in the +<a [^>]*><i>&lt;([^&]*)&gt;</i></a> header\\.", &match) )
 					printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
 		}
-		else if ( in_p && try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) )
+		else if ( in_p &&
+		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
+		           try_regex_match(&input, "^In addition, the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match)) )
 		{
 			bool shall = !strcmp(match, "shall");
 #ifdef DEBUG
@@ -565,6 +567,8 @@ void parse(const char* input, const char* path)
 				else if ( try_regex_match(&input, "^<a +[^>]*> *<i> *&lt; *([^&]*\\.h) *&gt; *</i> *</a>( +headers?)?( +visible)?", &match) )
 					printf(OUTPUT_COLOR  "%s include: %s" END_COLOR "\n", shall ? "shall" : "may", match);
 				else if ( try_regex(&input, "^and")  )
+					;
+				else if ( try_regex(&input, "^header")  )
 					;
 				else
 					break;
