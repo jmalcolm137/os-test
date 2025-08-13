@@ -338,7 +338,7 @@ void parse(const char* input, const char* path)
 			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
 			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
-		else if ( in_shall_define && try_regex(&input, "^(which|that) shall include (at least ?)the following members?[.:]") )
+		else if ( in_shall_define && try_regex(&input, "^(which|that|which shall include the scheduling parameters required for implementation of each supported scheduling policy. This structure) shall include (at least ?)the following members?[.:]") )
 		{
 			in_struct_members = true;
 			in_shall_define = false;
@@ -530,6 +530,11 @@ void parse(const char* input, const char* path)
 			in_following = true;
 			in_following_colon = true;
 			in_following_colon_any = false;
+		}
+		else if ( try_regex(&input, "^The <b>sched_param</b> structure defined in <i>&lt;sched.h&gt;</i> shall include the following members in addition to those specified above:") )
+		{
+			in_following = true;
+			in_struct_members = true;
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
