@@ -94,6 +94,34 @@ bool try_regex_match(const char** input, const char* regex, char** match_ptr)
 	return result;
 }
 
+void skip_sentence(const char** input_ptr)
+{
+	const char* input = *input_ptr;
+#ifdef DEBUG
+	const char* skipped = input;
+#endif
+	size_t depth = 0;
+	size_t inside = 0;
+	while ( *input )
+	{
+		char c = *input++;
+		if ( c == '<' && *input != '/' )
+			depth++;
+		else if ( c == '<' && *input == '/' )
+			depth--;
+		if ( c == '<' )
+			inside++;
+		if ( c == '>' )
+			inside--;
+		if ( !depth && !inside && (c == '.' || c == ':') )
+			break;
+	}
+#ifdef DEBUG
+	printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
+#endif
+	*input_ptr = input;
+}
+
 void parse(const char* input, const char* path)
 {
 	total += strlen(input);
@@ -215,28 +243,7 @@ void parse(const char* input, const char* path)
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(stdarg|termios)\\.h&gt;</i> header shall contain") )
-		{
-			const char* skipped = input;
-			size_t depth = 0;
-			size_t inside = 0;
-			while ( *input )
-			{
-				char c = *input++;
-				if ( c == '<' && *input != '/' )
-					depth++;
-				else if ( c == '<' && *input == '/' )
-					depth--;
-				if ( c == '<' )
-					inside++;
-				if ( c == '>' )
-					inside--;
-				if ( !depth && !inside && (c == '.' || c == ':') )
-					break;
-			}
-#ifdef DEBUG
-			printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
-#endif
-		}
+			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall|may) (also )?(define|declare|provide|contain) ") )
 			in_shall_define = true;
 		else if ( in_shall_define && in_b &&
@@ -351,12 +358,17 @@ void parse(const char* input, const char* path)
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
+			if ( !strncmp(input - strlen("macro"), "macro", strlen("macro")) ||
+			     !strncmp(input - strlen("macros"), "macros", strlen("macros")) )
+				in_functions = true;
 			in_shall_define = false;
 			if ( try_regex(&input, "^ if and only if the implementation supports") )
 			{
 				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
 			}
+#ifdef DEBUG
 			const char* skipped = input;
+#endif
 			size_t depth = 0;
 			size_t inside = 0;
 			in_following_colon = false;
@@ -432,13 +444,16 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^The following shall be defined as (a macro|macros)\\.") )
 		{
-			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^The following macros shall be provided to represent these types\\.") )
+		else if ( try_regex_match(&input, "^The following (optional )?macros?", &match) )
 		{
-			printf(OUTPUT_COLOR  "following as macro" END_COLOR "\n");
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			if ( match && !strcmp(match, "optional ") )
+				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
 			in_following = true;
+			skip_sentence(&input);
 		}
 		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
@@ -460,7 +475,9 @@ void parse(const char* input, const char* path)
 		else if ( in_p && try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) )
 		{
 			bool shall = !strcmp(match, "shall");
+#ifdef DEBUG
 			const char* skipped = input;
+#endif
 			while ( *input )
 			{
 				if ( *input == ' ' || *input == ',' )
