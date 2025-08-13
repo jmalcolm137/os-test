@@ -504,7 +504,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
-		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), or defined as (a macro|macros), or both\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), (or )?defined as (a macro|macros), or both\\.") )
 		{
 			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
 			in_functions = true;
