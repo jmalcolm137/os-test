@@ -247,7 +247,7 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;(stdarg|termios|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous)") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the structures and symbolic constants)") )
 			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^(It|The <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 			in_shall_define = true;
@@ -316,11 +316,6 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^least ") )
 			;
-		else if ( in_shall_define && try_regex(&input, "^with ") )
-		{
-			skip_sentence(&input);
-			in_shall_define = false;
-		}
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
 			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^(struct|structures?)") )
@@ -328,6 +323,8 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
+			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+		else if ( in_shall_define && try_regex(&input, "^as a signed integer type") )
 			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
 		else if ( in_shall_define && try_regex(&input, "^unions?") )
 			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
@@ -439,6 +436,11 @@ void parse(const char* input, const char* path)
 		{
 			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
 			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
+		}
+		else if ( in_shall_define && try_regex(&input, "^(with|that can) ") )
+		{
+			skip_sentence(&input);
+			in_shall_define = false;
 		}
 		else if ( (in_shall_define || in_following_colon) && !in_b &&
 		          try_regex_match(&input, "^([a-zA-Z0-9_]+)", &match) )
