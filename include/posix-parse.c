@@ -260,6 +260,12 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+		else if ( in_p && try_regex(&input, "^(If any of the following symbolic constants are not defined in the|If the following symbolic constants are defined in the)") )
+		{
+			printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
+			skip_sentence(&input);
+		}
+		// TODO: _POSIX_V[78] constants are optional.
 		else if ( !in_shall_define && try_regex(&input, "^and the structure") )
 		{
 			in_shall_define = true;
@@ -492,7 +498,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
-		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))?( and )?shall be suitable for use in <b>#if</b> preprocessing directives[.,:]") )
+		else if ( try_regex(&input, "^(If defined, its value|The values?) (shall be (distinct|unique|bitwise-distinct))?( and )?shall be suitable for use in <b>#if</b> preprocessing directives[.,:]") )
 			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
 		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))[.,:]") )
 			;
@@ -640,10 +646,12 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^The default actions are as follows:") )
 			ignore_dl = true;
+		else if ( try_regex(&input, "^The following symbolic constants are reserved for compatibility with Issue [0-9]+:") )
+		{
+			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			in_following = true;
+		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
-		// TODO: <unistd.h> "If the following symbolic constants are defined in the" optionally define constants
-		// TODO: <unistd.h> "The <unistd.h> header shall define the following symbolic constants for pathconf():"
-		// TODO: <unistd.h> "If any of the following symbolic constants are not defined in the "
 		else if ( state == STATE_DESCRIPTION && !in_dd )
 		{
 			if ( in_shall_define )
