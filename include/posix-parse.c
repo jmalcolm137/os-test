@@ -521,19 +521,19 @@ void parse(const char* input, const char* path)
 			in_following = true;
 			in_union_members = true;
 		}
-		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)[.:]") )
 		{
 			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
 			in_functions = true;
 		}
 		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
 			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
-		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), (or )?defined as (a macro|macros), or both\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), (or )?defined as (a macro|macros), or both[.:]") )
 		{
 			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^The following (shall|may) be defined as (a macro|macros)\\.") )
+		else if ( try_regex(&input, "^The following (shall|may) be defined as (a macro|macros)[.:]") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_definitions = true;
