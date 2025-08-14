@@ -423,7 +423,7 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
 		// TODO: Refactor parsing following out as its own object.
-		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows)") )
+		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows|following as described)") )
 		{
 			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
@@ -493,7 +493,8 @@ void parse(const char* input, const char* path)
 			in_shall_define = false;
 		}
 		else if ( (in_shall_define || in_following_colon) && !in_b &&
-		          try_regex_match(&input, "^\\{?([a-zA-Z0-9_]+)\\}?", &match) )
+		          (try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<]*)</i>\\(\\)</a>", &match) ||
+		           try_regex_match(&input, "^\\{?([a-zA-Z0-9_]+)\\}?", &match)) )
 		{
 			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
 			if ( in_following_colon )
