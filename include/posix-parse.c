@@ -384,8 +384,20 @@ void parse(const char* input, const char* path)
 			in_shall_define = false;
 		}
 		else if ( in_struct_members && in_pre && in_tt &&
-		          try_regex_match(&input, "^([^<\n]+)", &match) )
+		          (try_regex_match(&input, "^([^<]+\\[</tt><i>[^>]*</i><tt>\\])", &match) ||
+		           try_regex_match(&input, "^([^<\n]+)", &match)) )
+		{
+			for ( size_t i = 0; match[i]; i++ )
+			{
+				if ( !strncmp(match + i, "</tt><i>", 8) ||
+				     !strncmp(match + i, "</i><tt>", 8) )
+				{
+					memmove(match+i, match+i+8, strlen(match+i+8)+1);
+					i--;
+				}
+			}
 			printf(OUTPUT_COLOR  "structure member: %s" END_COLOR "\n", match);
+		}
 		else if ( in_struct_members && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
