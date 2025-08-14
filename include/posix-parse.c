@@ -253,7 +253,7 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|sys/stat|unistd)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the (structures and symbolic constants|structure of the data))") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the (structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 			in_shall_define = true;
