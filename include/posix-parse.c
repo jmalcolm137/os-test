@@ -577,6 +577,11 @@ void parse(const char* input, const char* path)
 			while ( try_regex_match(&input, "^ *([a-zA-Z0-9_]+)", &match) )
 				printf(OUTPUT_COLOR  "enum member: %s" END_COLOR "\n", match);
 		}
+		else if ( try_regex_match(&input, "^The type <b>([^>]+)</b> shall be defined to be the same type", &match) )
+		{
+			printf(OUTPUT_COLOR  "type: %s" END_COLOR "\n", match);
+			skip_sentence(&input);
+		}
 		else if ( in_p &&
 		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
 		           try_regex_match(&input, "^Inclusion of <i>&lt;[^&]*\\.h&gt;</i> (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
