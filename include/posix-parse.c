@@ -75,6 +75,7 @@ struct declaration
 {
 	int type_mask;
 	char* name;
+	char* sig;
 	char* parent;
 	char* options;
 	bool optional;
@@ -93,6 +94,12 @@ static int following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 static bool following_optional = false;
 static char* following_options = NULL;
 static size_t in_shall_define_from = 0;
+
+static bool is_identifier(char c)
+{
+	return ('a' <= c && c <= 'z') || ('A' <= c && c <= 'Z') ||
+	       ('0' <= c && c <= '9') || c == '_';
+}
 
 static void output_declaration(struct declaration* declaration, FILE* fp)
 {
@@ -116,10 +123,12 @@ static void output_declaration(struct declaration* declaration, FILE* fp)
 	                               OPTIONAL_TYPE(TYPE_FUNCTION)) ||
 	     declaration->parent )
 		fputc(':', fp);
-	fprintf(fp, " %s;\n", declaration->name);
+	if ( strcmp(declaration->name, declaration->sig) != 0 )
+		fprintf(fp, " %s: ", declaration->name);
+	fprintf(fp, " %s;\n", declaration->sig);
 }
 
-static struct declaration* add_declaration_to_parent(const char* name,
+static struct declaration* add_declaration_to_parent(const char* sig,
                                                      int type_mask,
                                                      const char* parent)
 {
@@ -137,21 +146,43 @@ static struct declaration* add_declaration_to_parent(const char* name,
 	if ( !(type_mask & (REQUIRED_TYPE(TYPE_FUNCTION) |
 	                    OPTIONAL_TYPE(TYPE_FUNCTION))) )
 	{
-		if ( !strncmp(name, "struct ", strlen("struct ")) )
-			name += strlen("struct ");
-		else if ( !strncmp(name, "union ", strlen("union ")) )
-			name += strlen("union ");
-		else if ( !strncmp(name, "enum ", strlen("enum ")) )
-			name += strlen("enum ");
+		if ( !strncmp(sig, "struct ", strlen("struct ")) )
+			sig += strlen("struct ");
+		else if ( !strncmp(sig, "union ", strlen("union ")) )
+			sig += strlen("union ");
+		else if ( !strncmp(sig, "enum ", strlen("enum ")) )
+			sig += strlen("enum ");
 	}
-	if ( !(declaration->name = strdup(name)) )
+	if ( !(declaration->sig = strdup(sig)) )
 		abort();
-	size_t name_len = strlen(declaration->name);
-	while ( name_len && isspace((unsigned char) declaration->name[name_len-1]) )
-		declaration->name[--name_len] = '\0';
-	for ( size_t i = 0; i < name_len; i++ )
-		if ( declaration->name[i] == '\n' )
-			declaration->name[i] = ' ';
+	size_t sig_len = strlen(declaration->sig);
+	while ( sig_len && isspace((unsigned char) declaration->sig[sig_len-1]) )
+		declaration->sig[--sig_len] = '\0';
+	for ( size_t i = 0; i < sig_len; i++ )
+		if ( declaration->sig[i] == '\n' )
+			declaration->sig[i] = ' ';
+	sig = declaration->sig;
+	const char* name_str = sig;
+	size_t parens = 0;
+	for ( size_t i = 0; sig[i]; i++ )
+	{
+		if ( sig[i] == '(' )
+			parens++;
+		if ( is_identifier(sig[i]) )
+		{
+			if ( i && !parens && (sig[i-1] == ' ' || sig[i-1] == '*') )
+				name_str = sig + i;
+			if ( 2 <= i && sig[i-2] == '(' && sig[i-1] == '*' && sig[i]  )
+				name_str = sig + i;
+		}
+		if ( sig[i] == ')' )
+			parens--;
+	}
+	size_t name_len = 0;
+	while ( is_identifier(name_str[name_len]) )
+		name_len++;
+	if ( !(declaration->name = strndup(name_str, name_len)) )
+		abort();
 	if ( parent && !(declaration->parent = strdup(parent)) )
 		abort();
 	if ( following_options &&
@@ -164,23 +195,23 @@ static struct declaration* add_declaration_to_parent(const char* name,
 	return declaration;
 }
 
-static struct declaration* add_declaration_mask(const char* name, int type_mask)
+static struct declaration* add_declaration_mask(const char* sig, int type_mask)
 {
 	struct declaration* declaration =
-		add_declaration_to_parent(name, type_mask, NULL);
+		add_declaration_to_parent(sig, type_mask, NULL);
 	parent_id = declarations_used - 1;
 	return declaration;
 }
 
-static struct declaration* add_declaration(const char* name, enum type type)
+static struct declaration* add_declaration(const char* sig, enum type type)
 {
-	return add_declaration_mask(name, REQUIRED_TYPE(type));
+	return add_declaration_mask(sig, REQUIRED_TYPE(type));
 }
 
-static struct declaration* add_member(const char* name, enum type type)
+static struct declaration* add_member(const char* sig, enum type type)
 {
 	const char* parent = declarations[parent_id]->name;
-	return add_declaration_to_parent(name, REQUIRED_TYPE(type), parent);
+	return add_declaration_to_parent(sig, REQUIRED_TYPE(type), parent);
 }
 
 static void apply_shall_define_type(enum type type)
