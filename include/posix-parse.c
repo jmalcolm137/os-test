@@ -37,8 +37,163 @@
 #define END_COLOR ""
 #endif
 
+enum type
+{
+	TYPE_DEFINITION,
+	TYPE_FUNCTION,
+	TYPE_EXTERNAL,
+	TYPE_ENUMERATION,
+	TYPE_ENUMERATION_MEMBER,
+	TYPE_UNION,
+	TYPE_UNION_MEMBER,
+	TYPE_STRUCTURE,
+	TYPE_STRUCTURE_MEMBER,
+	TYPE_TYPE,
+	TYPE_EXPRESSION,
+	TYPE_INCLUDE,
+	TYPE_COUNT,
+	TYPE_FIRST = TYPE_DEFINITION,
+};
+
+const char* type_names[] =
+{
+        [TYPE_DEFINITION] = "define",
+        [TYPE_FUNCTION] = "function",
+        [TYPE_EXTERNAL] = "external",
+        [TYPE_ENUMERATION] = "enum",
+        [TYPE_ENUMERATION_MEMBER] = "enum member",
+        [TYPE_UNION] = "union",
+        [TYPE_UNION_MEMBER] = "union member",
+        [TYPE_STRUCTURE] = "struct",
+        [TYPE_STRUCTURE_MEMBER] = "struct member",
+        [TYPE_TYPE] = "typedef",
+        [TYPE_EXPRESSION] = "expression",
+        [TYPE_INCLUDE] = "include",
+};
+
+struct declaration
+{
+	int type_mask;
+	char* name;
+	char* parent;
+	char* options;
+	bool optional;
+};
+
+#define REQUIRED_TYPE(type) (1 << (type))
+#define OPTIONAL_TYPE(type) (1 << ((type) + TYPE_COUNT))
+
 static size_t skipped = 0;
 static size_t total = 0;
+
+static struct declaration** declarations = NULL;
+static size_t declarations_used = 0;
+static size_t parent_id = 0;
+static int following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+static bool following_optional = false;
+static char* following_options = NULL;
+static size_t in_shall_define_from = 0;
+
+static void output_declaration(struct declaration* declaration, FILE* fp)
+{
+	if ( declaration->options )
+		fprintf(fp, "[%s] ", declaration->options);
+	if ( declaration->optional )
+		fprintf(fp, "optional ");
+	if ( declaration->parent )
+		fprintf(fp, "parent %s ", declaration->parent);
+	const char* s = "";
+	for ( enum type type = TYPE_FIRST; type < TYPE_COUNT; type++ )
+	{
+		if ( declaration->type_mask & OPTIONAL_TYPE(type) )
+			fprintf(fp, "%soptionally %s", s, type_names[type]),
+			s = " ";
+		else if ( declaration->type_mask & REQUIRED_TYPE(type) )
+			fprintf(fp, "%s%s", s, type_names[type]),
+			s = " ";
+	}
+	if ( declaration->type_mask & (REQUIRED_TYPE(TYPE_FUNCTION) |
+	                               OPTIONAL_TYPE(TYPE_FUNCTION)) ||
+	     declaration->parent )
+		fputc(':', fp);
+	fprintf(fp, " %s;\n", declaration->name);
+}
+
+static struct declaration* add_declaration_to_parent(const char* name,
+                                                     int type_mask,
+                                                     const char* parent)
+{
+	struct declaration** new_declarations =
+		realloc(declarations,
+		        sizeof(struct declaration) * (declarations_used + 1));
+	if ( !new_declarations )
+		abort();
+	declarations = new_declarations;
+	struct declaration* declaration = calloc(1, sizeof(struct declaration));
+	if ( !declaration )
+		abort();
+	declaration->optional = following_optional;
+	declaration->type_mask = type_mask;
+	if ( !(type_mask & (REQUIRED_TYPE(TYPE_FUNCTION) |
+	                    OPTIONAL_TYPE(TYPE_FUNCTION))) )
+	{
+		if ( !strncmp(name, "struct ", strlen("struct ")) )
+			name += strlen("struct ");
+		else if ( !strncmp(name, "union ", strlen("union ")) )
+			name += strlen("union ");
+		else if ( !strncmp(name, "enum ", strlen("enum ")) )
+			name += strlen("enum ");
+	}
+	if ( !(declaration->name = strdup(name)) )
+		abort();
+	size_t name_len = strlen(declaration->name);
+	while ( name_len && isspace((unsigned char) declaration->name[name_len-1]) )
+		declaration->name[--name_len] = '\0';
+	for ( size_t i = 0; i < name_len; i++ )
+		if ( declaration->name[i] == '\n' )
+			declaration->name[i] = ' ';
+	if ( parent && !(declaration->parent = strdup(parent)) )
+		abort();
+	if ( following_options &&
+	     !(declaration->options = strdup(following_options)) )
+		abort();
+	declarations[declarations_used++] = declaration;
+#ifdef MEANWHILE
+	output_declaration(declaration, stdout);
+#endif
+	return declaration;
+}
+
+static struct declaration* add_declaration_mask(const char* name, int type_mask)
+{
+	struct declaration* declaration =
+		add_declaration_to_parent(name, type_mask, NULL);
+	parent_id = declarations_used - 1;
+	return declaration;
+}
+
+static struct declaration* add_declaration(const char* name, enum type type)
+{
+	return add_declaration_mask(name, REQUIRED_TYPE(type));
+}
+
+static struct declaration* add_member(const char* name, enum type type)
+{
+	const char* parent = declarations[parent_id]->name;
+	return add_declaration_to_parent(name, REQUIRED_TYPE(type), parent);
+}
+
+static void apply_shall_define_type(enum type type)
+{
+	following_type = REQUIRED_TYPE(type);
+	while ( in_shall_define_from < declarations_used )
+	{
+#ifdef MEANWHILE
+		printf("correction: %s: %s\n", type_names[type], declarations[in_shall_define_from]->name);
+#endif
+		declarations[in_shall_define_from++]->type_mask = REQUIRED_TYPE(type);
+	}
+}
 
 bool try_regex(const char** input, const char* regex)
 {
@@ -213,7 +368,8 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_dl && try_regex(&input, "^</dl>") )
 			in_dl = false, in_following = false, in_following_colon = false,
-			in_following_colon_any = false, ignore_dl = false;
+			in_following_colon_any = false, ignore_dl = false,
+			following_optional = false;
 		else if ( !in_dt && try_regex(&input, "^<dt( [^>]*)?>") )
 			in_dt = true;
 		else if ( in_dt && try_regex(&input, "^</dt>") )
@@ -247,29 +403,55 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^Implementations shall not define the macro __STDC_NO_COMPLEX__.*need not provide this header nor support any of its facilities\\.") )
 			;
 		else if ( try_regex_match(&input, "^<sup> *\\[ *<a +href= *\"javascript:open_code\\('[^']*'\\)\"> *([^<]+) *</a> *\\] *</sup> *<img +src= *\"\\.\\./images/opt-start\\.gif\" +alt= *\"\\[Option Start\\]\" +border= *\"0\">", &match) )
-			printf(OUTPUT_COLOR  "[%s]" END_COLOR "\n", match);
+		{
+			//printf(OUTPUT_COLOR  "[%s]" END_COLOR "\n", match);
+			if ( !declarations_used )
+				printf("[%s] ", match);
+			free(following_options);
+			if ( !(following_options = strdup(match)) )
+				abort();
+			if ( in_dd )
+			{
+				if ( !declarations_used )
+					abort();
+				free(declarations[declarations_used-1]->options);
+				if ( !(declarations[declarations_used-1]->options = strdup(match)) )
+					abort();
+#ifdef MEANWHILE
+				printf("[%s] correcting previous options: %s\n", match, declarations[declarations_used-1]->name);
+#endif
+			}
+		}
 		else if ( try_regex(&input, "^<img +src= *\"\\.\\./images/opt-end\\.gif\" +alt= *\"\\[Option End\\]\" +border= *\"0\">") )
-			printf(OUTPUT_COLOR  "[Option End]" END_COLOR "\n");
+		{
+			free(following_options);
+			following_options = NULL;
+		}
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the (structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
+		{
 			in_shall_define = true;
+			in_shall_define_from = declarations_used;
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+		}
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		else if ( in_p && try_regex(&input, "^(If any of the following symbolic constants are not defined in the|If the following symbolic constants are defined in the)") )
 		{
-			printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
+			following_optional = true;
 			skip_sentence(&input);
 		}
 		// TODO: _POSIX_V[78] constants are optional.
 		else if ( !in_shall_define && try_regex(&input, "^and the structure") )
 		{
 			in_shall_define = true;
-			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
+			in_shall_define_from = declarations_used;
+			following_type = REQUIRED_TYPE(TYPE_STRUCTURE);
 		}
 		// NOTE: Options for definitions can be declared inside <dd>. But only
 		//       if the whole definition is covered in it. There may be multiple
@@ -281,7 +463,7 @@ void parse(const char* input, const char* path)
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
-		else if ( in_dt && try_regex_match(&input, "^\\{?([^<}]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)\\}?", &match) )
+		else if ( in_dt && try_regex_match(&input, "^[[{]?([^]<}]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)[]}]?", &match) )
 		{
 			if ( !ignore_dl )
 			{
@@ -298,14 +480,14 @@ void parse(const char* input, const char* path)
 						i--;
 					}
 				}
-				printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+				add_declaration_mask(match, following_type);
 			}
 		}
 		else if ( in_following && !in_dl &&
 		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
 		{
 			in_br_definitions = true;
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		}
 		else if ( try_regex(&input, "^<br>") )
 			;
@@ -363,27 +545,29 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^least ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
-			printf(OUTPUT_COLOR  "as structure typedef" END_COLOR "\n");
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as )?(a )?(struct|structures?)") )
-			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
+			apply_shall_define_type(TYPE_STRUCTURE);
 		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
-			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
-			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as a )?(un)?signed integer type") )
-			printf(OUTPUT_COLOR  "as type" END_COLOR "\n");
+			apply_shall_define_type(TYPE_TYPE);
+		else if ( in_shall_define && try_regex(&input, "^types?") )
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^unions?") )
-			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
+			apply_shall_define_type(TYPE_UNION);
 		else if ( in_shall_define && try_regex(&input, "^definitions?") )
-			printf(OUTPUT_COLOR  "as definition" END_COLOR "\n");
+			apply_shall_define_type(TYPE_DEFINITION);
 		else if ( in_shall_define && try_regex(&input, "^macros?") )
-			printf(OUTPUT_COLOR  "as macro" END_COLOR "\n");
+			apply_shall_define_type(TYPE_DEFINITION);
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants?") )
-			printf(OUTPUT_COLOR  "as symbolic constant" END_COLOR "\n");
+			apply_shall_define_type(TYPE_DEFINITION);
 		else if ( in_shall_define && try_regex(&input, "^(enumeration constants?|as enumeration data types?)") )
-			printf(OUTPUT_COLOR  "as enumeration constant" END_COLOR "\n");
+			apply_shall_define_type(TYPE_ENUMERATION_MEMBER);
 		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
-			printf(OUTPUT_COLOR  "as enumeration" END_COLOR "\n");
+			apply_shall_define_type(TYPE_ENUMERATION);
 		else if ( in_shall_define && try_regex(&input, "^((which|that|which shall include the scheduling parameters required for implementation of each supported scheduling policy. This structure) )?shall include (at least ?)the following members?[.:]") )
 		{
 			in_struct_members = true;
@@ -402,7 +586,7 @@ void parse(const char* input, const char* path)
 					i--;
 				}
 			}
-			printf(OUTPUT_COLOR  "structure member: %s" END_COLOR "\n", match);
+			add_member(match, TYPE_STRUCTURE_MEMBER);
 		}
 		else if ( in_struct_members && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
@@ -411,7 +595,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_union_members && in_pre && in_tt &&
 		          try_regex_match(&input, "^([^<\n]+)", &match) )
-			printf(OUTPUT_COLOR  "union member: %s" END_COLOR "\n", match);
+			add_member(match, TYPE_UNION_MEMBER);
 		else if ( in_union_members && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
@@ -419,16 +603,19 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_following && in_pre && !in_tt &&
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
-			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		else if ( in_following && in_p && !in_pre && !in_tt &&
 		          try_regex_match(&input, "^(PTHREAD_NULL)", &match) )
-			printf(OUTPUT_COLOR  "definition of: %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		else if ( in_shall_define &&
 		          try_regex(&input, "^\\(?as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)?\\)? *") )
 		{
 			if ( !try_regex_match(&input, "^([^<& ]+)", &match) )
 				abort();
-			printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
+			// TODO: This is kinda significant for structures/unions/enums, as
+			//       we should check if all members are also declared, or if
+			//       an incomplete type is used.
+			//printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
 			if ( !try_regex(&input, "^ *(&gt;)? *</i> *</a>( +header)?\\)?") )
 				abort();
 		}
@@ -438,26 +625,32 @@ void parse(const char* input, const char* path)
 			in_struct_members = true;
 		else if ( in_shall_define && try_regex(&input, "^at least the") )
 			;
+		// TODO: The ISO&nbsp;C standard only requires the symbols [EDOM], [EILSEQ], and [ERANGE] to be defined.
 		else if ( in_shall_define && try_regex(&input, "^which shall expand to a modifiable lvalue of type <b>int</b> and thread local storage duration. If the macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>errno</i>, the behavior is undefined.") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
-		// TODO: Refactor parsing following out as its own object.
+		// TODO: Refactor parsing 'following' as its own word.
 		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows|following as described)") )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
 			in_following = true;
 			if ( !strncmp(input - strlen("through type definitions as follows"),
 			             "through type definitions as follows",
 			              strlen("through type definitions as follows")) )
+			{
+				following_type = REQUIRED_TYPE(TYPE_ENUMERATION);
 				in_enum = true;
+			}
 			else
+			{
+				following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 				in_definitions = true;
+			}
 			in_shall_define = false;
 			if ( try_regex(&input, "^ if and only if the implementation supports") )
-			{
-				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
-			}
+				following_optional = true;
+			else
+				following_optional = false;
 #ifdef DEBUG
 			const char* skipped = input;
 #endif
@@ -488,24 +681,26 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^following (types?|data types?)[^:.]*:") )
 		{
-			printf(OUTPUT_COLOR  "following as type" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_TYPE);
 			in_following = true;
 		}
 		else if ( in_shall_define && try_regex(&input, "^(following as|following external) variables?:") )
 		{
-			printf(OUTPUT_COLOR  "following as variables" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_EXTERNAL);
 			in_variables = true;
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
 		else if ( try_regex(&input, "^(If defined, its value|The values?) (shall be (distinct|unique|bitwise-distinct))?( and )?shall be suitable for use in <b>#if</b> preprocessing directives[.,:]") )
-			printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
+		{
+			//printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
+		}
 		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))[.,:]") )
 			;
 		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
 		{
-			printf(OUTPUT_COLOR  "definition of int %s" END_COLOR "\n", match);
-			printf(OUTPUT_COLOR  "as variable or macro" END_COLOR "\n");
+			// TODO: int type.
+			add_declaration_to_parent(match, OPTIONAL_TYPE(TYPE_DEFINITION) | OPTIONAL_TYPE(TYPE_EXTERNAL), NULL);
 		}
 		else if ( in_shall_define && try_regex(&input, "^(with|that can|which|in the) ") )
 		{
@@ -514,78 +709,86 @@ void parse(const char* input, const char* path)
 		}
 		else if ( (in_shall_define || in_following_colon) && !in_b &&
 		          (try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<]*)</i>\\(\\)</a>", &match) ||
-		           try_regex_match(&input, "^\\{?([a-zA-Z0-9_]+)\\}?", &match)) )
+		           try_regex_match(&input, "^[[{]?([a-zA-Z0-9_]+)[]}]?", &match)) )
 		{
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 			if ( in_following_colon )
 				in_following_colon_any = true;
 		}
 		else if ( try_regex_match(&input, "^The <b>([^>]+)</b> union shall be defined as:", &match) )
 		{
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
-			printf(OUTPUT_COLOR  "as union" END_COLOR "\n");
+			add_declaration(match, TYPE_UNION);
 			in_following = true;
 			in_union_members = true;
 		}
-		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)[.:]") )
+		else if ( try_regex_match(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)[.:]", &match) )
 		{
-			printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
+			// TODO: printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
+			following_type = (!strcmp(match, "shall") ?
+			                  REQUIRED_TYPE(TYPE_FUNCTION) :
+			                  OPTIONAL_TYPE(TYPE_FUNCTION)) |
+			                 OPTIONAL_TYPE(TYPE_DEFINITION);
 			in_functions = true;
 		}
 		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
-			printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
+		{
+			// TODO: printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
+		}
 		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), (or )?defined as (a macro|macros), or both[.:]") )
 		{
-			printf(OUTPUT_COLOR  "following as function or macro or both" END_COLOR "\n");
+			following_type = OPTIONAL_TYPE(TYPE_FUNCTION) |
+			                 OPTIONAL_TYPE(TYPE_DEFINITION);
 			in_functions = true;
 		}
-		else if ( try_regex(&input, "^The following (shall|may) be defined as (a macro|macros)[.:]") )
+		else if ( try_regex(&input, "^The following shall be defined as (a macro|macros)[.:]") )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 			in_definitions = true;
 		}
 		else if ( try_regex_match(&input, "^The following (optional )?macros?", &match) )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
-			if ( match && !strcmp(match, "optional ") )
-				printf(OUTPUT_COLOR  "following as optional" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			following_optional = match && !strcmp(match, "optional ");
 			in_following = true;
 			skip_sentence(&input);
 		}
 		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
-			printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
+		{
+			// TODO: printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
+		}
 		else if ( try_regex(&input, "^Function prototypes shall be provided for use with ISO&nbsp;C standard compilers\\.") )
 			;
 		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
-			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
-			printf(OUTPUT_COLOR  "function: %s" END_COLOR "\n", match);
+			add_declaration_mask(match, following_type);
 		else if ( in_pre && in_tt && in_definitions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
-			printf(OUTPUT_COLOR  "definition: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_DEFINITION);
 		else if ( in_pre && !in_tt && in_definitions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
-			printf(OUTPUT_COLOR  "definition: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_DEFINITION);
 		else if ( in_pre && in_tt && in_enum && try_regex_match(&input, "^([^<;]+);", &match) )
-			printf(OUTPUT_COLOR  "enum: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
-			printf(OUTPUT_COLOR  "variable: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_EXTERNAL);
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
-			printf(OUTPUT_COLOR  "definition of %s" END_COLOR "\n", match);
-			printf(OUTPUT_COLOR  "as structure" END_COLOR "\n");
-			printf(OUTPUT_COLOR  "as incomplete" END_COLOR "\n");
+			add_declaration(match, TYPE_TYPE);
+			// TODO: printf(OUTPUT_COLOR  "as incomplete" END_COLOR "\n");
 			if ( try_regex_match(&input, "^, the contents of which are described in the +<a [^>]*><i>&lt;([^&]*)&gt;</i></a> header\\.", &match) )
-					printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
+			{
+					//printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
+			}
 		}
 		else if ( try_regex_match(&input, "^The type <b>([^>]+)</b> shall be defined as an enumeration type whose possible values shall include at least the following:", &match) )
 		{
-			printf(OUTPUT_COLOR  "enum: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_ENUMERATION);
 			while ( try_regex_match(&input, "^ *([a-zA-Z0-9_]+)", &match) )
-				printf(OUTPUT_COLOR  "enum member: %s" END_COLOR "\n", match);
+				add_declaration(match, TYPE_ENUMERATION_MEMBER);
 		}
 		else if ( try_regex_match(&input, "^The type <b>([^>]+)</b> shall be defined to be the same type", &match) )
 		{
-			printf(OUTPUT_COLOR  "type: %s" END_COLOR "\n", match);
+			add_declaration(match, TYPE_TYPE);
 			skip_sentence(&input);
 		}
 		else if ( try_regex_match(&input, "^The <i>([^>]+)</i> symbol shall expand to an expression of type ", &match) )
@@ -593,7 +796,7 @@ void parse(const char* input, const char* path)
 			char* type = NULL;
 			if ( !try_regex_match(&input, "^<b>([^>]+)</b>.", &type) )
 				abort();
-			printf(OUTPUT_COLOR  "expression: %s %s" END_COLOR "\n", type, match);
+			add_declaration(match, TYPE_EXPRESSION);
 			free(type);
 		}
 		else if ( in_p &&
@@ -601,7 +804,7 @@ void parse(const char* input, const char* path)
 		           try_regex_match(&input, "^Inclusion of <i>&lt;[^&]*\\.h&gt;</i> (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
 		           try_regex_match(&input, "^In addition, the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match)) )
 		{
-			bool shall = !strcmp(match, "shall");
+			following_optional = !strcmp(match, "may");
 #ifdef DEBUG
 			const char* skipped = input;
 #endif
@@ -615,7 +818,7 @@ void parse(const char* input, const char* path)
 					break;
 				}
 				else if ( try_regex_match(&input, "^<a +[^>]*> *<i> *&lt; *([^&]*\\.h) *&gt; *</i> *</a>( +headers?)?( +visible)?", &match) )
-					printf(OUTPUT_COLOR  "%s include: %s" END_COLOR "\n", shall ? "shall" : "may", match);
+					add_declaration(match, TYPE_INCLUDE);
 				else if ( try_regex(&input, "^and")  )
 					;
 				else if ( try_regex(&input, "^header")  )
@@ -623,18 +826,19 @@ void parse(const char* input, const char* path)
 				else
 					break;
 			}
+			following_optional = false;
 #ifdef DEBUG
 			printf(DEBUG_COLOR "%.*s" END_COLOR "\n", (int) (input - skipped), skipped);
 #endif
 		}
 		else if ( try_regex(&input, "^The following symbolic constants, if defined in <i>&lt;unistd\\.h&gt;</i>.*for further information about the conformance requirements of these three categories of support\\.") )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 			in_following = true;
 		}
 		else if ( try_regex(&input, "^In addition, a macro to set the bits for all categories set shall be defined:") )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 			in_following = true;
 			in_following_colon = true;
 			in_following_colon_any = false;
@@ -648,7 +852,7 @@ void parse(const char* input, const char* path)
 			ignore_dl = true;
 		else if ( try_regex(&input, "^The following symbolic constants are reserved for compatibility with Issue [0-9]+:") )
 		{
-			printf(OUTPUT_COLOR  "following as definition" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 			in_following = true;
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
@@ -681,6 +885,10 @@ void parse(const char* input, const char* path)
 		}
 	}
 	free(match);
+#ifndef MEANWHILE
+	for ( size_t i = 0; i < declarations_used; i++ )
+		output_declaration(declarations[i], stdout);
+#endif
 }
 
 void parse_path(const char* path)
@@ -734,6 +942,5 @@ int main(int argc, char* argv[])
 {
 	for ( int i = 1; i < argc; i++ )
 		parse_path(argv[i]);
-	printf("// skipped=%zu total=%zu\n", skipped, total);
 	return 0;
 }
