@@ -17,8 +17,11 @@
  * Parse POSIX html header definitions into machine readable data.
  */
 
+#include <sys/stat.h>
+
 #include <ctype.h>
 #include <err.h>
+#include <libgen.h>
 #include <regex.h>
 #include <stdbool.h>
 #include <stdio.h>
@@ -1664,6 +1667,263 @@ void parse(const char* input, const char* path)
 	for ( size_t i = 0; i < declarations_used; i++ )
 		output_declaration(declarations[i], stdout);
 #endif
+
+	char* prefix = strdup(header);
+	if ( !prefix )
+		abort();
+	prefix[strlen(header) - 2] = '\0';
+	for ( size_t i = 0; prefix[i]; i++ )
+		if ( prefix[i] == '/' )
+			prefix[i] = '_';
+	char* real_prefix;
+	if ( asprintf(&real_prefix, "../include/%s", prefix) < 0 )
+		abort();
+	mkdir(real_prefix, 0777);
+	for ( size_t i = 0; i < declarations_used; i++ )
+	{
+		const struct declaration* declaration = declarations[i];
+		if ( declaration->type_mask & (OPTIONAL_TYPE(TYPE_INCLUDE) |
+		                               REQUIRED_TYPE(TYPE_INCLUDE)) )
+		{
+			// TODO: If mandatory inclusion, include that API and generate tests
+			//       for everything it declares too.
+			//fprintf(stderr, "include: %s\n", declaration->name);
+			continue;
+		}
+		const char* unique = declaration->name;
+		if ( declaration->type_mask == REQUIRED_TYPE(TYPE_STRUCTURE) ||
+		     declaration->type_mask == REQUIRED_TYPE(TYPE_UNION) ||
+		     declaration->type_mask == REQUIRED_TYPE(TYPE_ENUMERATION) )
+			unique = declaration->sig;
+		// TODO: Case sensitive collision of nan and NAN
+		char* path;
+		if ( (declaration->parent ?
+		      asprintf(&path, "%s/%s-%s.c", real_prefix, declaration->parent,
+		               unique) :
+		      asprintf(&path, "%s/%s.c", real_prefix, unique) ) < 0 )
+			abort();
+		for ( size_t i = 0; path[i]; i++ )
+			if ( path[i] == ' ' || path[i] == '{' || path[i] == '}' )
+				path[i] = '-';
+		FILE* fp = fopen(path, "w");
+		if ( !fp )
+		{
+			fprintf(stderr, "%s: %m\n", path);
+			exit(1);
+		}
+		if ( declaration->optional )
+			fprintf(fp, "/*optional*/\n");
+		if ( declaration->options && strcmp(declaration->options, "CX") != 0 )
+		{
+			fprintf(fp, "/*[%s]*/\n", declaration->options);
+			if ( strstr(declaration->options, "XSI") )
+			{
+				fprintf(fp, "#if 202405L <= _POSIX_C_SOURCE\n");
+				fprintf(fp, "#define _XOPEN_SOURCE 800\n");
+				fprintf(fp, "#elif 200809L <= _POSIX_C_SOURCE\n");
+				fprintf(fp, "#define _XOPEN_SOURCE 700\n");
+				fprintf(fp, "#endif\n");
+			}
+		}
+		fprintf(fp, "#include <%s>\n", header);
+		// TODO: Test generic functions in a better manner. Although it's
+		//       unclear how it is even possible to do it precisely.
+		if ( declaration->type_mask == REQUIRED_TYPE(TYPE_DEFINITION) ||
+		     declaration->type_mask == REQUIRED_TYPE(TYPE_GENERIC) )
+		{
+			fprintf(fp, "#ifndef %s\n#error \"%s is not defined\"\n#endif\n",
+			        declaration->name, declaration->name);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_TYPE) )
+		{
+			fprintf(fp, "%s* foo;\n", declaration->name);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_STRUCTURE) )
+		{
+			const char* ptr = declaration->incomplete ? "*" : "";
+			fprintf(fp, "struct %s%s foo;\n", declaration->name, ptr);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_UNION) )
+		{
+			const char* ptr = declaration->incomplete ? "*" : "";
+			fprintf(fp, "union %s%s foo;\n", declaration->name, ptr);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_ENUMERATION) )
+		{
+			const char* ptr = declaration->incomplete ? "*" : "";
+			fprintf(fp, "enum %s%s foo;\n", declaration->name, ptr);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_FUNCTION) ||
+		          declaration->type_mask == (REQUIRED_TYPE(TYPE_FUNCTION) |
+		                                     OPTIONAL_TYPE(TYPE_DEFINITION)) ||
+		          declaration->type_mask == (OPTIONAL_TYPE(TYPE_FUNCTION) |
+		                                     OPTIONAL_TYPE(TYPE_DEFINITION)) )
+		{
+			if ( declaration->type_mask == (OPTIONAL_TYPE(TYPE_FUNCTION) |
+		                                     OPTIONAL_TYPE(TYPE_DEFINITION)) )
+				fprintf(fp, "#ifndef %s\n", declaration->name);
+			else if ( declaration->type_mask & OPTIONAL_TYPE(TYPE_DEFINITION) )
+				fprintf(fp, "#ifdef %s\n#undef %s\n#endif\n", declaration->name,
+				        declaration->name);
+			const char* sig = declaration->sig;
+			if ( !strncmp(sig, "_Noreturn", strlen("_Noreturn")) )
+				sig += strlen("_Noreturn");
+			size_t name_at = 0;
+			while ( sig[name_at] )
+			{
+				if ( !strncmp(sig + name_at, declaration->name,
+				              strlen(declaration->name)) &&
+				     (!sig[name_at + strlen(declaration->name)] ||
+				      sig[name_at + strlen(declaration->name)] == '(' ||
+				      sig[name_at + strlen(declaration->name)] == ')' ||
+				      sig[name_at + strlen(declaration->name)] == '[' ||
+				      (sig[name_at + strlen(declaration->name)+0] == ' ' &&
+				       sig[name_at + strlen(declaration->name)+1] == '(')) )
+					break;
+				name_at++;
+			}
+			fwrite(sig, 1, name_at, fp);
+			fprintf(fp, "(*foo)");
+			size_t name_end = name_at + strlen(declaration->name);
+			if ( sig[name_end] == '[' )
+			{
+				name_end++;
+				while ( sig[name_end] && sig[name_end] != ']' )
+					name_end++;
+				if ( sig[name_end] == ']' )
+					name_end++;
+			}
+			fputs(sig + name_end, fp);
+			fprintf(fp, " = %s;\n", declaration->name);
+			if ( declaration->type_mask == (OPTIONAL_TYPE(TYPE_FUNCTION) |
+		                                     OPTIONAL_TYPE(TYPE_DEFINITION)) )
+				fprintf(fp, "#endif\n");
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_STRUCTURE_MEMBER) ||
+		          declaration->type_mask == REQUIRED_TYPE(TYPE_UNION_MEMBER) )
+		{
+			fprintf(fp, "void foo(%s* bar)\n", declaration->parent);
+			fprintf(fp, "{\n");
+			fprintf(fp, "\t");
+			const char* sig = declaration->sig;
+			size_t name_at = 0;
+			while ( sig[name_at] )
+			{
+				if ( !strncmp(sig + name_at, declaration->name,
+				              strlen(declaration->name)) &&
+				     (!sig[name_at + strlen(declaration->name)] ||
+				      sig[name_at + strlen(declaration->name)] == '(' ||
+				      sig[name_at + strlen(declaration->name)] == ')' ||
+				      sig[name_at + strlen(declaration->name)] == '[' ||
+				      (sig[name_at + strlen(declaration->name)+0] == ' ' &&
+				       sig[name_at + strlen(declaration->name)+1] == '(')) )
+					break;
+				name_at++;
+			}
+			fwrite(sig, 1, name_at, fp);
+			fputc('*', fp);
+			fprintf(fp, "qux");
+			size_t name_end = name_at + strlen(declaration->name);
+			if ( sig[name_end] == '[' )
+			{
+				name_end++;
+				while ( sig[name_end] && sig[name_end] != ']' )
+					name_end++;
+				if ( sig[name_end] == ']' )
+					name_end++;
+			}
+			fputs(sig + name_end, fp);
+			fprintf(fp, " = ");
+			if ( sig[name_at + strlen(declaration->name)] != '[' )
+				fputc('&', fp);
+			fprintf(fp, "bar->%s;\n", declaration->name);
+			fprintf(fp, "\t(void) qux;\n");
+			fprintf(fp, "}\n");
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER) )
+		{
+			const char* parent_type =
+				declaration->parent ? declaration->parent : "int";
+			fprintf(fp, "%s foo = %s;\n", parent_type, declaration->name);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_EXTERNAL) ||
+		          declaration->type_mask == REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT) )
+		{
+			const char* sig = declaration->sig;
+			size_t name_at = 0;
+			while ( sig[name_at] )
+			{
+				if ( !strncmp(sig + name_at, declaration->name,
+				              strlen(declaration->name)) &&
+				     (!sig[name_at + strlen(declaration->name)] ||
+				      sig[name_at + strlen(declaration->name)] == '(' ||
+				      sig[name_at + strlen(declaration->name)] == ')' ||
+				      sig[name_at + strlen(declaration->name)] == '[' ||
+				      (sig[name_at + strlen(declaration->name)+0] == ' ' &&
+				       sig[name_at + strlen(declaration->name)+1] == '(')) )
+					break;
+				name_at++;
+			}
+			if ( !name_at )
+				fputs("int", fp);
+			else
+				fwrite(sig, 1, name_at, fp);
+			if ( declaration->type_mask == REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT) )
+				fputs(" const ", fp);
+			if ( declaration->type_mask == REQUIRED_TYPE(TYPE_EXTERNAL) )
+				fputc('*', fp);
+			fprintf(fp, "foo");
+			size_t name_end = name_at + strlen(declaration->name);
+			if ( sig[name_end] == '[' )
+			{
+				name_end++;
+				while ( sig[name_end] && sig[name_end] != ']' )
+					name_end++;
+				if ( sig[name_end] == ']' )
+					name_end++;
+			}
+			fputs(sig + name_end, fp);
+			fprintf(fp, " = ");
+			if ( declaration->type_mask == REQUIRED_TYPE(TYPE_EXTERNAL) &&
+			     sig[name_at + strlen(declaration->name)] != '[' )
+				fputc('&', fp);
+			fprintf(fp, "%s;\n", declaration->name);
+		}
+		else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_EXPRESSION) )
+		{
+			fprintf(fp, "void foo(void)\n");
+			fprintf(fp, "{\n");
+			fprintf(fp, "\t");
+			const char* sig = declaration->sig;
+			size_t name_at = 0;
+			while ( sig[name_at] )
+			{
+				if ( !strncmp(sig + name_at, declaration->name,
+				              strlen(declaration->name)) &&
+				     (!sig[name_at + strlen(declaration->name)] ||
+				      sig[name_at + strlen(declaration->name)] == '(' ||
+				      sig[name_at + strlen(declaration->name)] == ')' ||
+				      sig[name_at + strlen(declaration->name)] == '[' ||
+				      (sig[name_at + strlen(declaration->name)+0] == ' ' &&
+				       sig[name_at + strlen(declaration->name)+1] == '(')) )
+					break;
+				name_at++;
+			}
+			fwrite(sig, 1, name_at, fp);
+			fprintf(fp, "bar");
+			fprintf(fp, " = ");
+			fprintf(fp, "%s;\n", declaration->name);
+			fprintf(fp, "\t(void) bar;\n");
+			fprintf(fp, "}\n");
+		}
+		else
+		{
+			fprintf(stderr, "%s: Don't know how to test this\n", path);
+		}
+		fprintf(fp, "int main(void) { return 0; }\n");
+		fclose(fp);
+		free(path);
+	}
 }
 
 void parse_path(const char* path)

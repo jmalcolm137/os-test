@@ -12,4 +12,5 @@ uname.out
 !*/README
 !*/.gitignore
 !*.expect/*
+!include/*
 susv*

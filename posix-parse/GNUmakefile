@@ -32,7 +32,7 @@ clean:
 .PHONY: clean-api
 clean-api:
 	rm -f ../include/*.api
-	-rmdir ../include
+	for api in $(APIS); do rm -rf ../include/$$api; done
 
 .PHONY: clean-posix-tarball
 clean-posix-tarball:
