@@ -124,7 +124,7 @@ static void output_declaration(struct declaration* declaration, FILE* fp)
 	     declaration->parent )
 		fputc(':', fp);
 	if ( strcmp(declaration->name, declaration->sig) != 0 )
-		fprintf(fp, " %s: ", declaration->name);
+		fprintf(fp, " %s:", declaration->name);
 	fprintf(fp, " %s;\n", declaration->sig);
 }
 
@@ -143,18 +143,31 @@ static struct declaration* add_declaration_to_parent(const char* sig,
 		abort();
 	declaration->optional = following_optional;
 	declaration->type_mask = type_mask;
-	if ( !(type_mask & (REQUIRED_TYPE(TYPE_FUNCTION) |
-	                    OPTIONAL_TYPE(TYPE_FUNCTION))) )
-	{
-		if ( !strncmp(sig, "struct ", strlen("struct ")) )
-			sig += strlen("struct ");
-		else if ( !strncmp(sig, "union ", strlen("union ")) )
-			sig += strlen("union ");
-		else if ( !strncmp(sig, "enum ", strlen("enum ")) )
-			sig += strlen("enum ");
-	}
+	if ( !strncmp(sig, "extern ", strlen("extern ")) )
+		sig += strlen("extern ");
 	if ( !(declaration->sig = strdup(sig)) )
 		abort();
+	if ( type_mask == REQUIRED_TYPE(TYPE_STRUCTURE) &&
+	     strncmp(declaration->sig, "struct ", strlen("struct ")) != 0 )
+	{
+		free(declaration->sig);
+		if ( asprintf(&declaration->sig, "struct %s", sig) < 0 )
+			abort();
+	}
+	else if ( type_mask == REQUIRED_TYPE(TYPE_UNION) &&
+	          strncmp(declaration->sig, "union ", strlen("union ")) != 0 )
+	{
+		free(declaration->sig);
+		if ( asprintf(&declaration->sig, "union %s", sig) < 0 )
+			abort();
+	}
+	else if ( type_mask == REQUIRED_TYPE(TYPE_ENUMERATION) &&
+	          strncmp(declaration->sig, "enum ", strlen("enum ")) != 0 )
+	{
+		free(declaration->sig);
+		if ( asprintf(&declaration->sig, "enum %s", sig) < 0 )
+			abort();
+	}
 	size_t sig_len = strlen(declaration->sig);
 	while ( sig_len && isspace((unsigned char) declaration->sig[sig_len-1]) )
 		declaration->sig[--sig_len] = '\0';
@@ -210,7 +223,7 @@ static struct declaration* add_declaration(const char* sig, enum type type)
 
 static struct declaration* add_member(const char* sig, enum type type)
 {
-	const char* parent = declarations[parent_id]->name;
+	const char* parent = declarations[parent_id]->sig;
 	return add_declaration_to_parent(sig, REQUIRED_TYPE(type), parent);
 }
 
@@ -219,10 +232,30 @@ static void apply_shall_define_type(enum type type)
 	following_type = REQUIRED_TYPE(type);
 	while ( in_shall_define_from < declarations_used )
 	{
+		struct declaration* declaration = declarations[in_shall_define_from++];
+		const char* name = declaration->name;
 #ifdef MEANWHILE
-		printf("correction: %s: %s\n", type_names[type], declarations[in_shall_define_from]->name);
+		printf("correction: %s: %s\n", type_names[type], name);
 #endif
-		declarations[in_shall_define_from++]->type_mask = REQUIRED_TYPE(type);
+		declaration->type_mask = REQUIRED_TYPE(type);
+		if ( type == TYPE_STRUCTURE )
+		{
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "struct %s", name) < 0 )
+				abort();
+		}
+		else if ( type == TYPE_UNION )
+		{
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "union %s", name) < 0 )
+				abort();
+		}
+		else if ( type == TYPE_ENUMERATION )
+		{
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "enum %s", name) < 0 )
+				abort();
+		}
 	}
 }
 
@@ -418,7 +451,7 @@ void parse(const char* input, const char* path)
 		else if ( in_pre && try_regex(&input, "^</pre>") )
 			in_pre = false, in_struct_members = false, in_union_members = false,
 			in_definitions = false, in_functions = false, in_variables = false,
-			in_enum = false;
+			in_enum = false, following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -804,7 +837,7 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_EXTERNAL);
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
-			add_declaration(match, TYPE_TYPE);
+			add_declaration(match, TYPE_STRUCTURE);
 			// TODO: printf(OUTPUT_COLOR  "as incomplete" END_COLOR "\n");
 			if ( try_regex_match(&input, "^, the contents of which are described in the +<a [^>]*><i>&lt;([^&]*)&gt;</i></a> header\\.", &match) )
 			{
@@ -813,9 +846,9 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex_match(&input, "^The type <b>([^>]+)</b> shall be defined as an enumeration type whose possible values shall include at least the following:", &match) )
 		{
-			add_declaration(match, TYPE_ENUMERATION);
+			add_declaration(match, TYPE_TYPE);
 			while ( try_regex_match(&input, "^ *([a-zA-Z0-9_]+)", &match) )
-				add_declaration(match, TYPE_ENUMERATION_MEMBER);
+				add_member(match, TYPE_ENUMERATION_MEMBER);
 		}
 		else if ( try_regex_match(&input, "^The type <b>([^>]+)</b> shall be defined to be the same type", &match) )
 		{
@@ -827,7 +860,11 @@ void parse(const char* input, const char* path)
 			char* type = NULL;
 			if ( !try_regex_match(&input, "^<b>([^>]+)</b>.", &type) )
 				abort();
-			add_declaration(match, TYPE_EXPRESSION);
+			char* sig;
+			if ( asprintf(&sig, "%s %s", type, match) < 0 )
+				abort();
+			add_declaration(sig, TYPE_EXPRESSION);
+			free(sig);
 			free(type);
 		}
 		else if ( in_p &&
