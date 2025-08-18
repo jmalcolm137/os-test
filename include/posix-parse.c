@@ -79,6 +79,7 @@ struct declaration
 	char* parent;
 	char* options;
 	bool optional;
+	bool incomplete;
 };
 
 #define REQUIRED_TYPE(type) (1 << (type))
@@ -107,6 +108,8 @@ static void output_declaration(struct declaration* declaration, FILE* fp)
 		fprintf(fp, "[%s] ", declaration->options);
 	if ( declaration->optional )
 		fprintf(fp, "optional ");
+	if ( declaration->incomplete )
+		fprintf(fp, "incomplete ");
 	if ( declaration->parent )
 		fprintf(fp, "parent %s ", declaration->parent);
 	const char* s = "";
@@ -352,6 +355,7 @@ void parse(const char* input, const char* path)
 		STATE_OTHER,
 	} state = STATE_HEAD;
 	char* header = NULL;
+	char* header_options = NULL;
 	char* match = NULL;
 	bool in_b = false;
 	bool in_i = false;
@@ -368,6 +372,7 @@ void parse(const char* input, const char* path)
 	bool in_following_colon = false;
 	bool in_following_colon_any = false;
 	bool in_following = false;
+	bool in_enum_members = false;
 	bool in_struct_members = false;
 	bool in_union_members = false;
 	bool in_definitions = false;
@@ -449,9 +454,10 @@ void parse(const char* input, const char* path)
 		else if ( !in_pre && try_regex(&input, "^<pre( [^>]*)?>") )
 			in_pre = true;
 		else if ( in_pre && try_regex(&input, "^</pre>") )
-			in_pre = false, in_struct_members = false, in_union_members = false,
-			in_definitions = false, in_functions = false, in_variables = false,
-			in_enum = false, following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			in_pre = false, in_enum_members = false, in_struct_members = false,
+			in_union_members = false, in_definitions = false,
+			in_functions = false, in_variables = false, in_enum = false,
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -469,10 +475,18 @@ void parse(const char* input, const char* path)
 		else if ( try_regex_match(&input, "^<sup> *\\[ *<a +href= *\"javascript:open_code\\('[^']*'\\)\"> *([^<]+) *</a> *\\] *</sup> *<img +src= *\"\\.\\./images/opt-start\\.gif\" +alt= *\"\\[Option Start\\]\" +border= *\"0\">", &match) )
 		{
 			//printf(OUTPUT_COLOR  "[%s]" END_COLOR "\n", match);
-			if ( !declarations_used )
+			if ( !header )
+			{
 				printf("[%s] ", match);
+				if ( strcmp(match, "CX") != 0 &&
+				     !(header_options = strdup(match)) )
+					abort();
+			}
 			free(following_options);
-			if ( !(following_options = strdup(match)) )
+			if ( header_options ?
+			     asprintf(&following_options, "%s|%s", header_options,
+			              match) < 0 :
+			     !(following_options = strdup(match)) )
 				abort();
 			if ( in_dd )
 			{
@@ -489,12 +503,18 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^<img +src= *\"\\.\\./images/opt-end\\.gif\" +alt= *\"\\[Option End\\]\" +border= *\"0\">") )
 		{
 			free(following_options);
-			following_options = NULL;
+			if ( header_options )
+			{
+				if ( !(following_options = strdup(match)) )
+					abort();
+			}
+			else
+				following_options = NULL;
 		}
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;(regex|stdarg|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define the (structures and symbolic constants|structure of the data))") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(cpio|langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 		{
@@ -504,7 +524,11 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			if ( !strcmp(match, "size_t") )
+				following_type = REQUIRED_TYPE(TYPE_TYPE);
 			add_declaration_mask(match, following_type);
+		}
 		else if ( in_p && try_regex(&input, "^(If any of the following symbolic constants are not defined in the|If the following symbolic constants are defined in the)") )
 		{
 			following_optional = true;
@@ -555,6 +579,10 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^<br>") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^the values used for <i>[^<]*</i>") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^as an alias for <b>[^<]*</b>") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^a special locale object descriptor used by the <a +href= *\"[^\"]*\"><i>duplocale</i>\\(\\)</a> and <a +href= *\"[^\"]*\"><i>uselocale</i>\\(\\)</a> functions") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^which is used in getting and setting the attributes of a message queue") )
@@ -562,6 +590,8 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^, which is returned by <a +href= *\"[^\"]*\"><i>times</i>\\(\\)</a>") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, which shall be:</p> *<ul> *<li> *<p>Large enough to accommodate all supported protocol-specific address structures</p> *</li> *<li> *<p>Aligned at an appropriate boundary so that pointers to it can be cast as pointers to protocol-specific address structures and used to access the fields of those structures without alignment problems</p> *</li> *</ul> *<p>The <b>sockaddr_storage</b> structure") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^each of the atomic integer types in the following table as a type that has the same representation and alignment requirements as the corresponding direct type") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
 		{
@@ -587,6 +617,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^and ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^or ") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^for ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^a ") )
@@ -608,17 +640,21 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^least ") )
 			;
+		else if ( in_shall_define && try_regex(&input, "^declarations?") )
+			;
+		else if ( in_shall_define && try_regex(&input, "^following atomic lock-free") )
+			;
 		else if ( in_shall_define && try_regex(&input, "^structure types?") )
+			apply_shall_define_type(TYPE_TYPE);
+		else if ( in_shall_define && try_regex(&input, "^array types?") )
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as )?(a )?(struct|structures?)") )
 			apply_shall_define_type(TYPE_STRUCTURE);
-		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
-			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as a )?(un)?signed integer type") )
 			apply_shall_define_type(TYPE_TYPE);
-		else if ( in_shall_define && try_regex(&input, "^types?") )
+		else if ( in_shall_define && try_regex(&input, "^via <b>typedef</b>") )
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^unions?") )
 			apply_shall_define_type(TYPE_UNION);
@@ -626,12 +662,16 @@ void parse(const char* input, const char* path)
 			apply_shall_define_type(TYPE_DEFINITION);
 		else if ( in_shall_define && try_regex(&input, "^macros?") )
 			apply_shall_define_type(TYPE_DEFINITION);
+		// TODO: Symbolic constants need not be definitions, might also be enums
+		//       or another kind of constant.
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants?") )
 			apply_shall_define_type(TYPE_DEFINITION);
-		else if ( in_shall_define && try_regex(&input, "^(enumeration constants?|as enumeration data types?)") )
+		else if ( in_shall_define && try_regex(&input, "^(types? )?(as )?(an )?(enumeration|enumerated) (data )?types?") )
+			apply_shall_define_type(TYPE_TYPE);
+		else if ( in_shall_define && try_regex(&input, "^enumeration constants?") )
 			apply_shall_define_type(TYPE_ENUMERATION_MEMBER);
-		else if ( in_shall_define && try_regex(&input, "^(an ?)enumeration types?") )
-			apply_shall_define_type(TYPE_ENUMERATION);
+		else if ( in_shall_define && try_regex(&input, "^(as complete object )?types?( through <b>typedef</b>)?") )
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^((which|that|which shall include the scheduling parameters required for implementation of each supported scheduling policy. This structure) )?shall include (at least ?)the following members?[.:]") )
 		{
 			in_struct_members = true;
@@ -665,12 +705,26 @@ void parse(const char* input, const char* path)
 		{
 			//printf(OUTPUT_COLOR  "union member description: %s" END_COLOR "\n", match);
 		}
-		else if ( in_following && in_pre && !in_tt &&
+		else if ( in_following && in_pre && (!in_tt || in_enum_members) &&
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
 			add_declaration_mask(match, following_type);
+		// TODO: Make this into a compile time constant expression for pthread_t.
 		else if ( in_following && in_p && !in_pre && !in_tt &&
 		          try_regex_match(&input, "^(PTHREAD_NULL)", &match) )
 			add_declaration_mask(match, following_type);
+		else if ( in_following && !in_p && in_pre && in_tt &&
+		          try_regex(&input, "^enum \\{ FIND, ENTER \\} ACTION;") )
+		{
+			add_declaration_to_parent("FIND", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "ACTION");
+			add_declaration_to_parent("ENTER", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "ACTION");
+		}
+		else if ( in_following && !in_p && in_pre && in_tt &&
+		          try_regex(&input, "^enum \\{ preorder, postorder, endorder, leaf \\} VISIT;") )
+		{
+			add_declaration_to_parent("preorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
+			add_declaration_to_parent("postorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
+			add_declaration_to_parent("endorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
+		}
 		else if ( in_shall_define &&
 		          try_regex(&input, "^\\(?as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)?\\)? *") )
 		{
@@ -752,6 +806,19 @@ void parse(const char* input, const char* path)
 		{
 			following_type = REQUIRED_TYPE(TYPE_EXTERNAL);
 			in_variables = true;
+		}
+		else if ( in_shall_define && try_regex(&input, "^whose enumerators shall include at least the following:") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER);
+			in_following = true;
+			in_enum_members = true;
+		}
+		else if ( in_shall_define && try_regex(&input, "^following generic functions") )
+		{
+			skip_sentence(&input);
+			// TODO: Handle generic functions.
+			//following_type = REQUIRED_TYPE(TYPE_FUNCTION);
+			//in_functions = true;
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
@@ -838,7 +905,7 @@ void parse(const char* input, const char* path)
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
 			add_declaration(match, TYPE_STRUCTURE);
-			// TODO: printf(OUTPUT_COLOR  "as incomplete" END_COLOR "\n");
+			declarations[declarations_used-1]->incomplete = true;
 			if ( try_regex_match(&input, "^, the contents of which are described in the +<a [^>]*><i>&lt;([^&]*)&gt;</i></a> header\\.", &match) )
 			{
 					//printf(OUTPUT_COLOR  "as described in: %s" END_COLOR "\n", match);
