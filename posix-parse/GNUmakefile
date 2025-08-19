@@ -1,0 +1,44 @@
+POSIX_HTML=../susv5-html
+APIS=$(addprefix ../include/,$(addsuffix .api,$(basename $(basename $(notdir $(wildcard $(POSIX_HTML)/basedefs/*.h.html))))))
+
+.PHONY: api
+api: $(POSIX_HTML)
+	$(MAKE) api-recursive
+
+.PHONY: api-recursive
+api-recursive: $(APIS)
+
+../susv5.tgz:
+	wget https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/download/susv5.tgz -O ../susv5.tgz
+
+../susv5-html: ../susv5.tgz
+	echo "11c7ee3e98febe3d58d03a02885d0fab9a3564d06a9b02742d9d138ae341a957  ../susv5.tgz" | sha256sum -c
+	tar -xzf ../susv5.tgz -C ..
+
+../include:
+	mkdir -p $@
+
+$(APIS): posix-parse ../include $(POSIX_HTML)
+
+../include/%.api: $(POSIX_HTML)/basedefs/%.h.html
+	./posix-parse $< > $@
+
+.PHONY: clean
+clean:
+	rm -f posix-parse
+
+.PHONY: clean-api
+clean-api:
+	rm -f ../include/*.api
+	-rmdir ../include
+
+.PHONY: clean-posix-tarball
+clean-posix-tarball:
+	rm -rf ../susv5.tgz
+
+.PHONY: clean-posix-html
+clean-posix-html:
+	rm -rf ../susv5-html
+
+.PHONY: clean-everything
+clean-everything: clean clean-api clean-posix-tarball clean-posix-html
