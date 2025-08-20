@@ -14,11 +14,12 @@ api-recursive: $(APIS)
 ../susv5-html: ../susv5.tgz
 	echo "11c7ee3e98febe3d58d03a02885d0fab9a3564d06a9b02742d9d138ae341a957  ../susv5.tgz" | sha256sum -c
 	tar -xzf ../susv5.tgz -C ..
+	touch -r ../susv5.tgz ../susv5-html
 
 ../include:
 	mkdir -p $@
 
-$(APIS): posix-parse ../include $(POSIX_HTML)
+$(APIS): posix-parse $(POSIX_HTML) | ../include
 
 ../include/%.api: $(POSIX_HTML)/basedefs/%.h.html
 	./posix-parse $< > $@
