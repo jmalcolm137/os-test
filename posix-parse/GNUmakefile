@@ -1,12 +1,13 @@
 POSIX_HTML=../susv5-html
-APIS=$(addprefix ../include/,$(addsuffix .api,$(basename $(basename $(notdir $(wildcard $(POSIX_HTML)/basedefs/*.h.html))))))
+APIS=$(basename $(basename $(notdir $(wildcard $(POSIX_HTML)/basedefs/*.h.html))))
+API_FILES=$(addprefix ../include/,$(addsuffix .api,$(APIS)))
 
 .PHONY: api
 api: $(POSIX_HTML)
 	$(MAKE) api-recursive
 
 .PHONY: api-recursive
-api-recursive: $(APIS)
+api-recursive: $(API_FILES)
 
 ../susv5.tgz:
 	wget https://pubs.opengroup.org/onlinepubs/9799919799.2024edition/download/susv5.tgz -O ../susv5.tgz
@@ -19,7 +20,7 @@ api-recursive: $(APIS)
 ../include:
 	mkdir -p $@
 
-$(APIS): posix-parse $(POSIX_HTML) | ../include
+$(API_FILES): posix-parse $(POSIX_HTML) | ../include
 
 ../include/%.api: $(POSIX_HTML)/basedefs/%.h.html
 	./posix-parse $< > $@
