@@ -11,7 +11,7 @@ index_html=index.html
 unset introduction
 legend=false
 os_directory=out
-os_list="."
+unset os_list
 unset page
 unset suite_list
 suite_overview=false
@@ -80,6 +80,10 @@ if [ -z "${suite_list+x}" ]; then
   suite_list=$(cat -- "$suites_directory/misc/suites.list")
 fi
 
+if [ -z "${os_list+x}" ]; then
+  os_list=$(uname -s | tr '[:upper:]' '[:lower:]')
+fi
+
 if [ -z "${page+x}" ]; then
   for suite in $suite_list; do
     "$0" \
@@ -102,20 +106,13 @@ if [ -z "${page+x}" ]; then
   suite_overview=true
 fi
 
-# TODO: Replace . with local and always use out.
-if [ "$os_list" = . ]; then
-  os_list_local=$(uname -s | tr '[:upper:]' '[:lower:]')
-else
-  os_list_local="$os_list"
-fi
-
 page_directory=$(dirname -- "$html_directory/$page")
 mkdir -p -- "$page_directory"
 echo "> $html_directory/$page"
 exec > "$html_directory/$page"
 
 if [ "$page" = index.html ]; then
-  mkdir "$html_directory/misc"
+  mkdir -p "$html_directory/misc"
   cp -t "$html_directory/misc" "$suites_directory"/misc/*.h
 fi
 
@@ -409,7 +406,7 @@ fi
 
 if $suite_overview; then
   for outcome in $outcomes_unrated; do
-    for os in $os_list_local; do
+    for os in $os_list; do
       eval "${os}_${outcome}=0"
       for suite in $suite_list; do
         value=$(cat "$html_directory/$suite/$os.$outcome")
@@ -431,12 +428,7 @@ if $suite_overview; then
           <th></th>
 EOF
   for os in $os_list; do
-    if [ "$os" = . ]; then
-      os_dir="."
-      os=$(uname -s | tr '[:upper:]' '[:lower:]')
-    else
-      os_dir="$os_directory/$os"
-    fi
+    os_dir="$os_directory/$os"
     cat << EOF
           <th>$os<br />$(cat -- "$os_dir/uname.out")</th>
 EOF
@@ -459,7 +451,7 @@ EOF
           <th id="overall-$suite"><a href="#overall-$suite">§</a>
             ${suite_link}${suite}${suite_link_end}</th>
 EOF
-    for os in $os_list_local; do
+    for os in $os_list; do
       if [ "$suite" = overall ]; then
         suite_data_directory="$page_directory"
       else
@@ -516,12 +508,7 @@ EOF
           <th></th>
 EOF
   for os in $os_list; do
-    if [ "$os" = . ]; then
-      os_dir="."
-      os=$(uname -s | tr '[:upper:]' '[:lower:]')
-    else
-      os_dir="$os_directory/$os"
-    fi
+    os_dir="$os_directory/$os"
     cat << EOF
           <th>$os<br />$(cat -- "$os_dir/uname.out")</th>
 EOF
@@ -529,12 +516,11 @@ EOF
   cat << EOF
         </tr>
 EOF
-  file_list=$(cd "$suite_dir" && ls | grep '\.[ch]$')
   test_list=$(cd "$suite_dir" && ls -- *.c | sed -E 's/\.c$//' | sort)
   test_list=$(echo "$test_list" | sed -E -e "s,$suite/,,g" -e 's,\.c,,g')
-  cp -t "$page_directory" -- $file_list
+  find "$suite_dir" -name '*.[ch]' -exec cp -t "$page_directory" -- '{}' +
   for outcome in $outcomes_unrated; do
-    for os in $os_list_local; do
+    for os in $os_list; do
       eval "${os}_${outcome}=0"
     done
   done
@@ -550,11 +536,7 @@ EOF
       mkdir -- "$tmpdir/$outcome"
     done
     for os in $os_list; do
-      if [ "$os" = . ]; then
-        os_dir="."
-      else
-        os_dir="$os_directory/$os"
-      fi
+      os_dir="$os_directory/$os"
       if [ -e "$os_dir/$suite/$test.out" ]; then
         result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
         hash=$(cat "$os_dir/$suite/$test.out" | $checksum | tr -d ' -')
@@ -565,12 +547,7 @@ EOF
       fi
     done
     for os in $os_list; do
-      if [ "$os" = . ]; then
-        os_dir="."
-        os=$(uname -s | tr '[:upper:]' '[:lower:]')
-      else
-        os_dir="$os_directory/$os"
-      fi
+      os_dir="$os_directory/$os"
       if [ -e "$os_dir/$suite/$test.out" ]; then
         result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
         eval "${os}_${result}=\`expr \$${os}_${result} + 1\`"
@@ -603,7 +580,7 @@ EOF
 EOF
   echo "$total" > "$page_directory/total"
   for outcome in $outcomes_unrated; do
-    for os in $os_list_local; do
+    for os in $os_list; do
       echo "$(eval "echo \$${os}_${outcome}")" > "$page_directory/$os.$outcome"
     done
   done

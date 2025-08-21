@@ -8,18 +8,27 @@ all: test
 test: $(OS_LIST)
 
 %: os/%
+	mkdir -p tmp
+	rm -rf 'tmp/$*'
+	mkdir -p 'tmp/$*'
+	cp -R -t 'tmp/$*' -- Makefile BSDmakefile GNUmakefile misc $(SUITE_LIST)
+	cd 'tmp/$*' && '../../os/$*'
 	mkdir -p out
 	rm -rf 'out/$*'
-	mkdir -p 'out/$*'
-	cp -R -t 'out/$*' -- Makefile BSDmakefile GNUmakefile misc $(SUITE_LIST)
-	cd 'out/$*' && '../../os/$*'
+	mv 'tmp/$*/out/'* 'out/$*'
+	rm -rf 'tmp/$*'
 
 %-clean: os/%
 	rm -rf 'out/$*'
 
+.PHONY: clean
 clean:
 	rm -rf out
 	rm -rf html
+	rm -rf tmp
+
+.PHONY: distclean
+distclean: clean
 
 .PHONY: html
 html: test

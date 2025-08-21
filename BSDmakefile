@@ -1,19 +1,24 @@
 SUITE_LIST != cat misc/suites.list
+OS != uname -s
+OUT_DIRECTORY ?= out
+OUT_OS != echo "$(OS)" | tr '[:upper:]' '[:lower:]'
+OUT_PATH = $(OUT_DIRECTORY)/$(OUT_OS)
 
 .PHONY: all
 all: $(SUITE_LIST:=-all)
 
-.for SUITE in $(SUITE_LIST)
+.for SUITE in $(SUITE_LIST) posix-parse
 .PHONY: $(SUITE)-all
 $(SUITE)-all:
 	$(MAKE) -C $(SUITE) all
 .endfor
 
-uname.out:
-	uname -srm > uname.out
+$(OUT_PATH)/uname.out:
+	mkdir -p $(OUT_PATH)
+	uname -srm > $(OUT_PATH)/uname.out
 
 .PHONY: clean
-test: uname.out $(SUITE_LIST:=-test)
+test: $(OUT_PATH)/uname.out $(SUITE_LIST:=-test)
 
 .for SUITE in $(SUITE_LIST)
 .PHONY: $(SUITE)-test
@@ -23,23 +28,34 @@ $(SUITE)-test:
 
 .PHONY: clean
 clean: $(SUITE_LIST:=-clean)
-	rm -f uname.out
+	rm -rf tmp
+
+.PHONY: clean-html
+clean-html:
 	rm -rf html
 
-.for SUITE in $(SUITE_LIST)
+.for SUITE in $(SUITE_LIST) posix-parse
 .PHONY: $(SUITE)-clean
 $(SUITE)-clean:
 	$(MAKE) -C $(SUITE) clean
 .endfor
 
 .PHONY: clean-test
-clean-test: $(SUITE_LIST:=-clean-test)
+clean-test: clean
+	rm -rf $(OUT_DIRECTORY)
 
 .for SUITE in $(SUITE_LIST)
 .PHONY: $(SUITE)-clean-test
 $(SUITE)-clean-test:
 	$(MAKE) -C $(SUITE) clean-test
 .endfor
+
+.PHONY: clean-susv5
+clean-susv5:
+	rm -rf susv5.tgz susv5-html
+
+.PHONY: distclean
+distclean: clean clean-test clean-html posix-parse-clean clean-susv5
 
 .PHONY: html
 html: test

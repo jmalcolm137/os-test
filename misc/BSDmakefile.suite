@@ -1,6 +1,10 @@
 TEST_SOURCES != ls | grep -E '\.c$$'
 TESTS := $(TEST_SOURCES:.c=)
 OS != uname -s
+OUT_DIRECTORY ?= ../out
+OUT_SUITE != basename "$$(pwd)"
+OUT_OS != echo "$(OS)" | tr '[:upper:]' '[:lower:]'
+OUT_PATH = $(OUT_DIRECTORY)/$(OUT_OS)/$(OUT_SUITE)
 
 .if ${OS} != SunOS
   CFLAGS += -Wall -Wextra
@@ -18,8 +22,9 @@ all: $(TESTS)
 
 .PHONY: test
 test: $(TESTS)
+	mkdir -p $(OUT_PATH)
 .for TEST in $(TESTS)
-	set +e; if [ ! -e $(TEST).out ]; then ./$(TEST) > $(TEST).out 2>&1; CODE=$$?; if [ ! -s $(TEST).out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $(TEST).out; fi; fi; true
+	set +e; if [ ! -e $(OUT_PATH)/$(TEST).out ]; then ./$(TEST) > $(OUT_PATH)/$(TEST).out 2>&1; CODE=$$?; if [ ! -s $(OUT_PATH)/$(TEST).out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $(OUT_PATH)/$(TEST).out; fi; fi; true
 .endfor
 
 .PHONY: clean
@@ -28,4 +33,4 @@ clean: clean-test
 
 .PHONY: clean-test
 clean-test:
-	rm -f $(TESTS:=.out)
+	rm -rf $(OUT_PATH)

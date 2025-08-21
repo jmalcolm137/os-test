@@ -1,6 +1,10 @@
 TEST_SOURCES := $(wildcard *.c)
 TESTS := $(TEST_SOURCES:.c=)
 OS := $(shell uname -s)
+OUT_DIRECTORY ?= ../out
+OUT_OS := $(shell echo "$(OS)" | tr '[:upper:]' '[:lower:]')
+OUT_SUITE := $(shell basename "$$(pwd)")
+OUT_PATH = $(OUT_DIRECTORY)/$(OUT_OS)/$(OUT_SUITE)
 
 ifneq ($(OS),SunOS)
   CFLAGS += -Wall -Wextra
@@ -18,7 +22,8 @@ all: $(TESTS)
 
 .PHONY: test
 test: $(TESTS)
-	set +e; for test in $(TESTS); do if [ ! -e "$$test.out" ]; then ./$$test > $$test.out 2>&1; CODE=$$?; if [ ! -s $$test.out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $$test.out; fi; fi; done; true
+	mkdir -p $(OUT_PATH)
+	set +e; for test in $(TESTS); do if [ ! -e "$(OUT_PATH)/$$test.out" ]; then ./$$test > $(OUT_PATH)/$$test.out 2>&1; CODE=$$?; if [ ! -s $(OUT_PATH)/$$test.out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $(OUT_PATH)/$$test.out; fi; fi; done; true
 
 .PHONY: clean
 clean: clean-test
@@ -26,4 +31,4 @@ clean: clean-test
 
 .PHONY: clean-test
 clean-test:
-	rm -f $(TESTS:=.out)
+	rm -rf $(OUT_PATH)
