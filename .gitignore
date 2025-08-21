@@ -1,6 +1,6 @@
+html
 in
 out
-os-test.html
 uname.out
 */*
 !*/BSDmakefile

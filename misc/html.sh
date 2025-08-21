@@ -1,13 +1,19 @@
 #!/bin/sh
 set -e
 
-footer=true
-header=true
+enable_footer=true
+enable_header=true
+unset expectations_directory
+unset footer
+unset header
+html_directory=html
+index_html=index.html
+unset introduction
 legend=false
-expectations_directory=
 os_directory=out
 os_list="."
-suite_list=""
+unset page
+unset suite_list
 suite_overview=false
 suites_directory=.
 
@@ -28,16 +34,28 @@ for argument do
 
   case $dashdash$argument in
   --) dashdash=yes ;;
-  --disable-footer) footer=true ;;
-  --disable-header) header=false ;;
+  --disable-footer) enable_footer=false ;;
+  --disable-header) enable_header=false ;;
   --enable-legend) legend=true ;;
   --enable-suites-overview) suite_overview=true ;;
   --expectations-directory=*) expectations_directory=$parameter ;;
   --expectations-directory) previous_option=expectations_directory ;;
+  --footer=*) footer=$parameter ;;
+  --footer) previous_option=footer ;;
+  --header=*) header=$parameter ;;
+  --header) previous_option=header ;;
+  --html-directory=*) html_directory=$parameter ;;
+  --html-directory) previous_option=html_directory ;;
+  --index-html=*) index_html=$parameter ;;
+  --index-html) previous_option=index_html ;;
+  --introduction=*) introduction=$parameter ;;
+  --introduction) previous_option=introduction ;;
   --os-directory=*) os_directory=$parameter ;;
   --os-directory) previous_option=os_directory ;;
   --os-list=*) os_list=$parameter ;;
   --os-list) previous_option=os_list ;;
+  --page=*) page=$parameter ;;
+  --page) previous_option=page ;;
   --suite-list=*) suite_list=$parameter ;;
   --suite-list) previous_option=suite_list ;;
   --suites-directory=*) suites_directory=$parameter ;;
@@ -45,16 +63,8 @@ for argument do
   -*) echo "$0: unrecognized option $argument" >&2
       exit 1 ;;
   *)
-    if [ $operand = 1 ]; then
-      input="$argument"
-      operand=2
-    elif [ $operand = 2 ]; then
-      directory="$argument"
-      operand=3
-    else
-      echo "$0: unexpected extra operand $argument" >&2
-      exit 1
-    fi
+    echo "$0: unexpected extra operand $argument" >&2
+    exit 1
     ;;
   esac
 done
@@ -65,6 +75,49 @@ if test -n "$previous_option"; then
 fi
 
 export LC_COLLATE=C
+
+if [ -z "${suite_list+x}" ]; then
+  suite_list=$(cat -- "$suites_directory/misc/suites.list")
+fi
+
+if [ -z "${page+x}" ]; then
+  for suite in $suite_list; do
+    "$0" \
+         $(if ! $enable_footer; then echo --disable-footer; fi) \
+         $(if ! $enable_header; then echo --disable-header; fi) \
+         $(if $legend; then echo --enable-legend; fi) \
+         ${expectations_directory+--expectations-directory="$expectations_directory"} \
+         ${footer+--footer="$footer"} \
+         ${header+--header="$header"} \
+         ${html_directory+--html-directory="$html_directory"} \
+         ${index_html+--index-html="$index_html"} \
+         ${os_directory+--os-directory="$os_directory"} \
+         ${os_list+--os-list="$os_list"} \
+         ${suites_directory+--suites-directory="$suites_directory"} \
+         --page="$suite/index.html" \
+         --suite-list="$suite" &
+  done
+  wait
+  page=index.html
+  suite_overview=true
+fi
+
+# TODO: Replace . with local and always use out.
+if [ "$os_list" = . ]; then
+  os_list_local=$(uname -s | tr '[:upper:]' '[:lower:]')
+else
+  os_list_local="$os_list"
+fi
+
+page_directory=$(dirname -- "$html_directory/$page")
+mkdir -p -- "$page_directory"
+echo "> $html_directory/$page"
+exec > "$html_directory/$page"
+
+if [ "$page" = index.html ]; then
+  mkdir "$html_directory/misc"
+  cp -t "$html_directory/misc" "$suites_directory"/misc/*.h
+fi
 
 check_result() {
   if [ -n "$expectations_directory" ]; then
@@ -109,7 +162,9 @@ else
   checksum=sha256sum
 fi
 
-if $header; then
+if [ -n "${header+x}" ]; then
+  cat "$header"
+elif $enable_header; then
   cat << \EOF
 <!DOCTYPE html>
 <html lang="en">
@@ -140,6 +195,12 @@ table.big-comparison tr td {
 	text-align: center;
 }
 
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
 .good {
 	background-color: #80FF80;
 }
@@ -240,11 +301,35 @@ table.big-comparison tr td {
   </head/>
   <body>
     <article>
-      <h1>os-test</h1>
 EOF
 fi
 
-if $legend; then
+link_parent_pages() {
+  if [ "$(dirname -- "$1")" = . ]; then
+    if [ -n "$2" ]; then printf '<a href="%s">' "$2$index_html"; fi
+    printf 'os-test'
+    if [ -n "$2" ]; then printf '</a>'; fi
+  else
+    link_parent_pages "$(dirname -- "$1")" "../$2"
+    printf ' &gt; '
+    if [ -n "$2" ]; then printf '<a href="%s">' "$2$index_html"; fi
+    printf '%s' "$(dirname -- "$1")"
+    if [ -n "$2" ]; then printf '</a>'; fi
+  fi
+}
+
+printf "      <h1>"
+link_parent_pages "$page" ''
+printf "</h1>\n"
+
+if [ -n "${introduction+x}" ]; then
+  cat "$introduction"
+fi
+
+outcomes='good bad unknown'
+outcomes_unrated="$outcomes unrated"
+
+if ! $suite_overview && $legend; then
   cat << EOF
       <h2 id="legend"><a href="#legend">Legend</a></h2>
       <table class="big-comparison">
@@ -314,12 +399,107 @@ EOF
   for suite in $suite_list; do
     suite_dir="$suites_directory/$suite"
     cat << EOF
-        <li><a href="#$suite">$suite</a> - $(head -1 -- "$suite_dir/README")</li>
+        <li><a href="$suite/$index_html#$suite">$suite</a> - $(head -1 -- "$suite_dir/README")</li>
 EOF
   done
   cat << EOF
       </ul>
 EOF
+fi
+
+if $suite_overview; then
+  for outcome in $outcomes_unrated; do
+    for os in $os_list_local; do
+      eval "${os}_${outcome}=0"
+      for suite in $suite_list; do
+        value=$(cat "$html_directory/$suite/$os.$outcome")
+        eval "${os}_${outcome}=\`expr \$${os}_${outcome} + $value || true\`"
+      done
+      echo "$(eval "echo \$${os}_${outcome}")" > "$page_directory/$os.$outcome"
+    done
+  done
+  total=0
+  for suite in $suite_list; do
+    total=$(expr $total + $(cat "$html_directory/$suite/total") || true)
+  done
+  echo $total > "$page_directory/total"
+
+  cat << EOF
+      <h2 id="results"><a href="#results">Results</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+EOF
+  for os in $os_list; do
+    if [ "$os" = . ]; then
+      os_dir="."
+      os=$(uname -s | tr '[:upper:]' '[:lower:]')
+    else
+      os_dir="$os_directory/$os"
+    fi
+    cat << EOF
+          <th>$os<br />$(cat -- "$os_dir/uname.out")</th>
+EOF
+  done
+  cat << EOF
+        </tr>
+EOF
+  for suite in overall $suite_list; do
+    if [ "$suite" != overall ]; then
+      suite_link="<a href=\"$suite/$index_html#$suite\">"
+      suite_link_end="</a>"
+      result_link="<a href=\"$suite/$index_html#$suite\">"
+    else
+      suite_link=
+      suite_link_end=
+      result_link=
+    fi
+  cat << EOF
+        <tr>
+          <th id="overall-$suite"><a href="#overall-$suite">§</a>
+            ${suite_link}${suite}${suite_link_end}</th>
+EOF
+    for os in $os_list_local; do
+      if [ "$suite" = overall ]; then
+        suite_data_directory="$page_directory"
+      else
+        suite_data_directory="$html_directory/$suite"
+      fi
+      value=$(cat "$suite_data_directory/$os.good")
+      unknown=$(cat "$suite_data_directory/$os.unknown")
+      unrated=$(cat "$suite_data_directory/$os.unrated")
+      suite_total=$(cat "$suite_data_directory/total")
+      os_total=$(expr "$suite_total" - $unknown - $unrated || true)
+      if [ "$os_total" = 0 ]; then
+        percent=100
+      else
+        percent=$(expr "$value" '*' 100 / "$os_total" || true)
+      fi
+      if [ "$value" = $os_total ]; then
+        class=good
+        style=
+      else
+        class=bad
+        green=$(expr "$value" '*' 255 / "$os_total" || true)
+        if [ "$green" -lt 128 ]; then green=128; fi
+        style="background-color: rgb(255, $green, 128)"
+      fi
+      cat << EOF
+          <td class="$class" style="$style">
+            $os:<br>
+            <span class="score">${result_link}${percent}%${suite_link_end}</span><br>
+            ($value/$os_total)
+          </td>
+EOF
+    done
+  cat << EOF
+        </tr>
+EOF
+  done
+  cat << EOF
+      </table>
+EOF
+  suite_list=
 fi
 
 for suite in $suite_list; do
@@ -349,18 +529,26 @@ EOF
   cat << EOF
         </tr>
 EOF
+  file_list=$(cd "$suite_dir" && ls | grep '\.[ch]$')
   test_list=$(cd "$suite_dir" && ls -- *.c | sed -E 's/\.c$//' | sort)
   test_list=$(echo "$test_list" | sed -E -e "s,$suite/,,g" -e 's,\.c,,g')
+  cp -t "$page_directory" -- $file_list
+  for outcome in $outcomes_unrated; do
+    for os in $os_list_local; do
+      eval "${os}_${outcome}=0"
+    done
+  done
+  total=0
   for test in $test_list; do
+    total=$(expr $total + 1)
     cat << EOF
         <tr>
-          <th id="$suite-$test"><a href="#$suite-$test">§</a> <a href="$suite/$test.c">$test</a></th>
+          <th id="$test"><a href="#$test">§</a> <a href="$test.c">$test</a></th>
 EOF
     tmpdir=$(mktemp -dt results.XXXXXX)
-    mkdir -- "$tmpdir/good"
-    mkdir -- "$tmpdir/bad"
-    mkdir -- "$tmpdir/unknown"
-    mkdir -- "$tmpdir/unrated"
+    for outcome in $outcomes_unrated; do
+      mkdir -- "$tmpdir/$outcome"
+    done
     for os in $os_list; do
       if [ "$os" = . ]; then
         os_dir="."
@@ -385,6 +573,7 @@ EOF
       fi
       if [ -e "$os_dir/$suite/$test.out" ]; then
         result=$(check_result "$suite" "$test" "$os_dir/$suite/$test.out")
+        eval "${os}_${result}=\`expr \$${os}_${result} + 1\`"
         variants=$(ls -- "$tmpdir/$result" | wc -l)
         if [ $variants -le 1 ]; then
           class=$result
@@ -397,6 +586,8 @@ EOF
           <td class="$class">$os: $result$(cat "$os_dir/$suite/$test.out" | sed 's,^,<br />,g' | tr -d '\n')</td>
 EOF
       else
+        result=unrated # TODO: Maybe its own class.
+        eval "${os}_${result}=\`expr \$${os}_${result} + 1\`"
         cat << EOF
           <td class="unrated">$os: no data</td>
 EOF
@@ -410,9 +601,17 @@ EOF
   cat << EOF
       </table>
 EOF
+  echo "$total" > "$page_directory/total"
+  for outcome in $outcomes_unrated; do
+    for os in $os_list_local; do
+      echo "$(eval "echo \$${os}_${outcome}")" > "$page_directory/$os.$outcome"
+    done
+  done
 done
 
-if $footer; then
+if [ -n "${footer+x}" ]; then
+  cat "$footer"
+elif $enable_footer; then
  cat << \EOF
     </article>
   </body>

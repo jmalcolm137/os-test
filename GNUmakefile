@@ -18,7 +18,7 @@ test: uname.out $(SUITE_LIST:=-test)
 .PHONY: clean
 clean: $(SUITE_LIST:=-clean)
 	rm -f uname.out
-	rm -f os-test.html
+	rm -rf html
 
 %-clean: %/Makefile
 	$(MAKE) -C $* clean
@@ -30,7 +30,5 @@ clean-test: $(SUITE_LIST:=-clean-test)
 	$(MAKE) -C $* clean-test
 
 .PHONY: html
-html: os-test.html
-
-os-test.html: test
-	misc/html.sh --enable-legend --enable-suites-overview --suite-list "$(SUITE_LIST)" > os-test.html
+html: test
+	misc/html.sh --enable-legend --html-directory=html --suite-list "$(SUITE_LIST)"

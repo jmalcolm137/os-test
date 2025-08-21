@@ -24,7 +24,7 @@ $(SUITE)-test:
 .PHONY: clean
 clean: $(SUITE_LIST:=-clean)
 	rm -f uname.out
-	rm -f os-test.html
+	rm -rf html
 
 .for SUITE in $(SUITE_LIST)
 .PHONY: $(SUITE)-clean
@@ -42,7 +42,5 @@ $(SUITE)-clean-test:
 .endfor
 
 .PHONY: html
-html: os-test.html
-
-os-test.html: test
-	misc/html.sh --enable-legend --enable-suites-overview --suite-list "$(SUITE_LIST)" > os-test.html
+html: test
+	misc/html.sh --enable-legend --html-directory=html --suite-list "$(SUITE_LIST)"

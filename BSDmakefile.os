@@ -22,11 +22,8 @@ $(OS)-clean: os/$(OS)
 
 clean:
 	rm -rf out
-	rm -f os-test.html
+	rm -rf html
 
 .PHONY: html
-html: os-test.html
-
-.PHONY: os-test.html
-os-test.html: test
-	misc/html.sh --enable-legend --enable-suites-overview --os-list "$(OS_LIST)" --suite-list "$(SUITE_LIST)" > os-test.html
+html: test
+	misc/html.sh --enable-legend --html-directory=html --os-list "$(OS_LIST)" --suite-list "$(SUITE_LIST)"

@@ -27,9 +27,8 @@ These makefile targets are available:
 
 * `clean-test` - deletes all the test outcomes.
 
-* `html` or `os-test.html` - compile and run the tests as needed and then
-  generate an `os-test.html` report of the tests outcomes compared with the
-  test expectations.
+* `html` - compile and run the tests as needed and then generate a
+  `html/index.html` tree of reports containing the test results and scores.
 
 Every test foo in suite bar is a file called bar/foo.c, which is compiled to
 bar/foo, and the test outcome is stored in bar/foo.out. The test expectations
@@ -71,9 +70,8 @@ These makefile targets are available:
 * `os-name-clean` - clean the tests of that operating system by deleting the
   `out/os-name` directory.
 
-* `html` or `os-test.html` - run the tests on every operating system and
-  generate an `os-test.html` report of the tests outcomes compared with the
-  test expectations.
+* `html` - run the tests on every operating system and generate a
+  `html/index.html` tree of reports containing the test results and scores.
 
 The `os-available` directory contains a `local` operating system that simply
 runs the testcases on the local operating system.
@@ -101,16 +99,22 @@ contents:
 ## HTML Reports ###
 
 The HTML reports are produced using the `misc/html.sh` script which looks for
-test outcomes and then produces a html report. Optionally, it accepts the
-option --os-list, which makes it look for test outcomes in the out/ directory
-and then produce a matrix of test outcomes for every operating system.
+test outcomes and then produces a tree of htmls report in the `html` directory.
+Optionally, it accepts the option `--os-list`, which makes it look for test
+outcomes in the out/ directory and then produce a matrix of test outcomes for
+every operating system.
 
 The options are as follows:
 
 * `--disable-footer` - Don't include a header html postface.
 * `--disable-header` - Don't include a default html preface.
-* `--enable-legend` - Include a legend of outcome colors.
-* `--enable-suites-overview` - Include a list of the suites in the report.
+* `--header=file` - Use this file instead as the html html postface.
+* `--footer=file` - Use this file instead as the html html preface.
+* `--html-directory` - Write html reports to this directory (default: `html`).
+* `--index.html` - Link to this page inside subdirectories (default:
+  `index.html`).
+* `--os-directory=directory` - Look for test outcomes in this directory
+   (default: `out).
 * `--os-list=operating system list` - Look for test outcomes for these
   operating systems in `out/`.
 * `--suite-list=suite list` - Include these suites in the report.
