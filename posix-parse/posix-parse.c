@@ -505,7 +505,7 @@ void parse(const char* input, const char* path)
 			free(following_options);
 			if ( header_options )
 			{
-				if ( !(following_options = strdup(match)) )
+				if ( !(following_options = strdup(header_options)) )
 					abort();
 			}
 			else
