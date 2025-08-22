@@ -611,6 +611,8 @@ void parse(const char* input, const char* path)
 			in_definitions = true;
 			in_shall_define = false;
 		}
+		else if ( in_shall_define && try_regex(&input, "^for variables used to traverse the list\\.") )
+			in_shall_define = false;
 		else if ( in_shall_define && try_regex(&input, "^the ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, ") )
@@ -933,6 +935,11 @@ void parse(const char* input, const char* path)
 			add_declaration(sig, TYPE_EXPRESSION);
 			free(sig);
 			free(type);
+		}
+		else if ( try_regex_match(&input, "^The <i>([^>]+)</i>\\(\\) macro", &match) )
+		{
+			add_declaration(match, TYPE_DEFINITION);
+			skip_sentence(&input);
 		}
 		else if ( in_p &&
 		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
