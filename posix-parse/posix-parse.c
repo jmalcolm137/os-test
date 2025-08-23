@@ -939,7 +939,9 @@ void parse(const char* input, const char* path)
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
-			if ( !strcmp(match, "Name") || !strcmp(match, "Identifier") )
+			if ( !strcmp(match, "Name") ||
+			     !strcmp(match, "Identifier") ||
+			     !strcmp(match, "Constant") )
 				want_column = in_column;
 		}
 		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
