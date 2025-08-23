@@ -358,16 +358,24 @@ void parse(const char* input, const char* path)
 	char* header_options = NULL;
 	char* match = NULL;
 	bool in_b = false;
+	bool in_center = false;
 	bool in_i = false;
 	bool in_p = false;
 	bool in_dd = false;
 	bool in_dl = false;
 	bool in_dt = false;
+	bool in_table = false;
+	bool in_tbody = false;
+	bool in_td = false;
+	bool in_th = false;
+	bool in_tr = false;
 	bool in_tt = false;
 	bool in_div = false;
 	bool in_pre = false;
 	bool in_ul = false;
 	size_t in_blockquote = 0;
+	size_t in_column = 0;
+	size_t want_column = 0;
 	bool in_shall_define = false;
 	bool in_following_colon = false;
 	bool in_following_colon_any = false;
@@ -409,6 +417,10 @@ void parse(const char* input, const char* path)
 			in_b = true;
 		else if ( in_b && try_regex(&input, "^</b>") )
 			in_b = false;
+		else if ( !in_center && try_regex(&input, "^<center( [^>]*)?>") )
+			in_center = true;
+		else if ( in_center && try_regex(&input, "^</center>") )
+			in_center = false;
 		else if ( !in_i && try_regex(&input, "^<i( [^>]*)?>") )
 			in_i = true;
 		else if ( in_i && try_regex(&input, "^</i>") )
@@ -443,6 +455,26 @@ void parse(const char* input, const char* path)
 			in_dt = true;
 		else if ( in_dt && try_regex(&input, "^</dt>") )
 			in_dt = false;
+		else if ( !in_table && try_regex(&input, "^<table( [^>]*)?>") )
+			in_table = true;
+		else if ( in_table && try_regex(&input, "^</table>") )
+			in_table = false, in_following = false;
+		else if ( !in_tbody && try_regex(&input, "^<tbody( [^>]*)?>") )
+			in_tbody = true;
+		else if ( in_tbody && try_regex(&input, "^</tbody>") )
+			in_tbody = false;
+		else if ( !in_td && try_regex(&input, "^<td( [^>]*)?>") )
+			in_td = true, in_column++;
+		else if ( in_td && try_regex(&input, "^</td>") )
+			in_td = false;
+		else if ( !in_th && try_regex(&input, "^<th( [^>]*)?>") )
+			in_th = true, in_column++;
+		else if ( in_th && try_regex(&input, "^</th>") )
+			in_th = false;
+		else if ( !in_tr && try_regex(&input, "^<tr( [^>]*)?>") )
+			in_tr = true, in_column = 0;
+		else if ( in_tr && try_regex(&input, "^</tr>") )
+			in_tr = false;
 		else if ( !in_tt && try_regex(&input, "^<tt( [^>]*)?>") )
 			in_tt = true;
 		else if ( in_tt && try_regex(&input, "^</tt>") )
@@ -904,6 +936,16 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration(match, TYPE_EXTERNAL);
+		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			if ( !strcmp(match, "Name") )
+				want_column = in_column;
+		}
+		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			if ( in_column == want_column )
+				add_declaration_mask(match, following_type);
+		}
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
 			add_declaration(match, TYPE_STRUCTURE);
