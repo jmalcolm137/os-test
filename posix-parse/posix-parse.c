@@ -456,7 +456,7 @@ void parse(const char* input, const char* path)
 		else if ( in_dt && try_regex(&input, "^</dt>") )
 			in_dt = false;
 		else if ( !in_table && try_regex(&input, "^<table( [^>]*)?>") )
-			in_table = true;
+			in_table = true, want_column = 0;
 		else if ( in_table && try_regex(&input, "^</table>") )
 			in_table = false, in_following = false;
 		else if ( !in_tbody && try_regex(&input, "^<tbody( [^>]*)?>") )
@@ -939,14 +939,17 @@ void parse(const char* input, const char* path)
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
+			// TODO: For math.h, grab symbolic constant type from header.
 			if ( !strcmp(match, "Name") ||
 			     !strcmp(match, "Identifier") ||
-			     !strcmp(match, "Constant") )
-				want_column = in_column;
+			     !strcmp(match, "Constant") ||
+			     !strcmp(match, "Double") ||
+			     !strcmp(match, "Long Double") )
+				want_column |= 1 << in_column;
 		}
 		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( in_column == want_column )
+			if ( want_column & (1 << in_column)  )
 				add_declaration_mask(match, following_type);
 		}
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
