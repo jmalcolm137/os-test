@@ -623,8 +623,12 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^, which shall be:</p> *<ul> *<li> *<p>Large enough to accommodate all supported protocol-specific address structures</p> *</li> *<li> *<p>Aligned at an appropriate boundary so that pointers to it can be cast as pointers to protocol-specific address structures and used to access the fields of those structures without alignment problems</p> *</li> *</ul> *<p>The <b>sockaddr_storage</b> structure") )
 			;
-		else if ( in_shall_define && try_regex(&input, "^each of the atomic integer types in the following table as a type that has the same representation and alignment requirements as the corresponding direct type") )
-			;
+		else if ( in_shall_define && try_regex(&input, "^each of the atomic integer types in the following table as a type that has the same representation and alignment requirements as the corresponding direct type\\.") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_TYPE);
+			in_following = true;
+			in_shall_define = false;
+		}
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
 		{
 			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
@@ -947,7 +951,8 @@ void parse(const char* input, const char* path)
 			     !strcmp(match, "Constant") ||
 			     !strcmp(match, "Double") ||
 			     !strcmp(match, "Long Double") ||
-			     !strcmp(match, "Signal") )
+			     !strcmp(match, "Signal") ||
+			     !strcmp(match, "Atomic type name") )
 				want_column |= 1 << in_column;
 			if ( !strcmp(match, "Code") ) // Ignore Signal column.
 				want_column = 1 << in_column;
