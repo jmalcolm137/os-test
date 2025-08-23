@@ -940,12 +940,19 @@ void parse(const char* input, const char* path)
 		{
 			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
 			// TODO: For math.h, grab symbolic constant type from header.
+			// TODO: For pthread.h, grab compile-time constant expression type
+			//       from Initializer for Type.
 			if ( !strcmp(match, "Name") ||
 			     !strcmp(match, "Identifier") ||
 			     !strcmp(match, "Constant") ||
 			     !strcmp(match, "Double") ||
-			     !strcmp(match, "Long Double") )
+			     !strcmp(match, "Long Double") ||
+			     !strcmp(match, "Signal") )
 				want_column |= 1 << in_column;
+			if ( !strcmp(match, "Code") ) // Ignore Signal column.
+				want_column = 1 << in_column;
+			if ( !strcmp(match, "Member") ) // Ignore this table.
+				want_column = 0;
 		}
 		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
 		{
