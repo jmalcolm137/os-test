@@ -938,7 +938,8 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_EXTERNAL);
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( !strcmp(match, "Name") )
+			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
+			if ( !strcmp(match, "Name") || !strcmp(match, "Identifier") )
 				want_column = in_column;
 		}
 		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
