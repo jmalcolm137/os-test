@@ -952,7 +952,9 @@ void parse(const char* input, const char* path)
 			     !strcmp(match, "Double") ||
 			     !strcmp(match, "Long Double") ||
 			     !strcmp(match, "Signal") ||
-			     !strcmp(match, "Atomic type name") )
+			     !strcmp(match, "Atomic type name") ||
+			     !strcmp(match, "Canonical Mode") ||
+			     !strcmp(match, "Non-Canonical Mode") )
 				want_column |= 1 << in_column;
 			if ( !strcmp(match, "Code") ) // Ignore Signal column.
 				want_column = 1 << in_column;
@@ -961,7 +963,9 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( want_column & (1 << in_column)  )
+			if ( want_column & (1 << in_column) &&
+			    (!declarations_used ||
+			     strcmp(declarations[declarations_used-1]->name, match) != 0) )
 				add_declaration_mask(match, following_type);
 		}
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
