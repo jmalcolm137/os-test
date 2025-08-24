@@ -327,7 +327,7 @@ void skip_sentence(const char** input_ptr)
 	while ( *input )
 	{
 		char c = *input++;
-		if ( c == '<' && *input != '/' )
+		if ( c == '<' && *input != '/' && strncmp(input, "img", 3) != 0 )
 			depth++;
 		else if ( c == '<' && *input == '/' )
 			depth--;
@@ -584,13 +584,20 @@ void parse(const char* input, const char* path)
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
-		else if ( in_dt && try_regex_match(&input, "^[[{]?([^]<}]+(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)[]}]?", &match) )
+		else if ( in_dt && try_regex_match(&input, "^[[{]?([^]<}]+(<i>N</i>[^]<}]+)?(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)[]}]?", &match) )
 		{
 			if ( !ignore_dl )
 			{
+				char* after_n = NULL;
 				for ( size_t i = 0; match[i]; i++ )
 				{
-					if ( !strncmp(match + i, "<i>", 3) )
+					if ( !strncmp(match + i, "<i>N</i>", strlen("<i>N</i>")) )
+					{
+						match[i] = 0;
+						after_n = match + i + strlen("<i>N</i>");
+						break;
+					}
+					else if ( !strncmp(match + i, "<i>", 3) )
 					{
 						memmove(match+i, match+i+3, strlen(match+i+3)+1);
 						i--;
@@ -601,7 +608,29 @@ void parse(const char* input, const char* path)
 						i--;
 					}
 				}
-				add_declaration_mask(match, following_type);
+				if ( after_n )
+				{
+					// TODO: Some of the CX options are inaccurate for stdint.h.
+					char* name;
+					if ( asprintf(&name, "%s8%s", match, after_n) < 0 )
+						abort();
+					add_declaration_mask(name, following_type);
+					free(name);
+					if ( asprintf(&name, "%s16%s", match, after_n) < 0 )
+						abort();
+					add_declaration_mask(name, following_type);
+					free(name);
+					if ( asprintf(&name, "%s32%s", match, after_n) < 0 )
+						abort();
+					add_declaration_mask(name, following_type);
+					free(name);
+					if ( asprintf(&name, "%s64%s", match, after_n) < 0 )
+						abort();
+					add_declaration_mask(name, following_type);
+					free(name);
+				}
+				else
+					add_declaration_mask(match, following_type);
 				if ( !strcmp(match, "imaxdiv_t") )
 				{
 					add_member("quot", TYPE_STRUCTURE_MEMBER);
@@ -610,7 +639,7 @@ void parse(const char* input, const char* path)
 			}
 		}
 		else if ( in_following && !in_dl &&
-		          try_regex_match(&input, "^<br> *([a-zA-Z0-9_]+)", &match) )
+		          try_regex_match(&input, "^<br> ([a-zA-Z0-9_]+)", &match) )
 		{
 			in_br_definitions = true;
 			add_declaration_mask(match, following_type);
@@ -882,7 +911,7 @@ void parse(const char* input, const char* path)
 			skip_sentence(&input);
 			in_shall_define = false;
 		}
-		else if ( (in_shall_define || in_following_colon) && !in_b &&
+		else if ( (in_shall_define || in_following_colon) &&
 		          (try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<]*)</i>\\(\\)</a>", &match) ||
 		           try_regex_match(&input, "^[[{]?([a-zA-Z0-9_]+)[]}]?", &match)) )
 		{
@@ -919,6 +948,10 @@ void parse(const char* input, const char* path)
 		{
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 			in_definitions = true;
+		}
+		else if ( try_regex_match(&input, "^The following macro expands to an integer constant expression having the value specified by its argument and the type <b>[^<]+</b>: ([a-zA-Z0-9_]+)", &match) )
+		{
+			add_declaration(match, TYPE_DEFINITION);
 		}
 		else if ( try_regex_match(&input, "^The following (optional )?macros?", &match) )
 		{
@@ -1034,6 +1067,22 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_DEFINITION);
 			skip_sentence(&input);
 		}
+		else if ( try_regex(&input, "^The macro <i>INTN_C</i>\\([^)]*\\)") )
+		{
+			add_declaration("INT8_C", TYPE_DEFINITION);
+			add_declaration("INT16_C", TYPE_DEFINITION);
+			add_declaration("INT32_C", TYPE_DEFINITION);
+			add_declaration("INT64_C", TYPE_DEFINITION);
+			skip_sentence(&input);
+		}
+		else if ( try_regex(&input, "^The macro <i>UINTN_C</i>\\([^)]*\\)") )
+		{
+			add_declaration("UINT8_C", TYPE_DEFINITION);
+			add_declaration("UINT16_C", TYPE_DEFINITION);
+			add_declaration("UINT32_C", TYPE_DEFINITION);
+			add_declaration("UINT64_C", TYPE_DEFINITION);
+			skip_sentence(&input);
+		}
 		else if ( in_p &&
 		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
 		           try_regex_match(&input, "^Inclusion of <i>&lt;[^&]*\\.h&gt;</i> (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
@@ -1074,6 +1123,24 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^In addition, a macro to set the bits for all categories set shall be defined:") )
 		{
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			in_following = true;
+			in_following_colon = true;
+			in_following_colon_any = false;
+		}
+		// TODO: Technically int64_t is kinda optional but not really.
+		// TODO: Technically intptr_t is optional unless XSI.
+		else if ( try_regex(&input, "^(The|If an implementation provides integer types with width 64 that meet these requirements, then the) following types are required:( *</p> *<p>)?") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_TYPE);
+			in_following = true;
+			in_following_colon = true;
+			in_following_colon_any = false;
+		}
+		else if ( try_regex(&input, "^The following type designates") )
+		{
+			skip_sentence(&input);
+			fflush(stdout);
+			following_type = REQUIRED_TYPE(TYPE_TYPE);
 			in_following = true;
 			in_following_colon = true;
 			in_following_colon_any = false;
