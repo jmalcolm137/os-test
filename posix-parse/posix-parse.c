@@ -386,6 +386,7 @@ void parse(const char* input, const char* path)
 	bool in_definitions = false;
 	bool in_functions = false;
 	bool in_integer_macros = false;
+	bool in_type_generic = false;
 	bool in_variables = false;
 	bool in_enum = false;
 	bool in_br_definitions = false;
@@ -459,7 +460,8 @@ void parse(const char* input, const char* path)
 		else if ( !in_table && try_regex(&input, "^<table( [^>]*)?>") )
 			in_table = true, want_column = 0;
 		else if ( in_table && try_regex(&input, "^</table>") )
-			in_table = false, in_following = false, in_integer_macros = false;
+			in_table = false, in_following = false, in_integer_macros = false,
+			in_type_generic = false;
 		else if ( !in_tbody && try_regex(&input, "^<tbody( [^>]*)?>") )
 			in_tbody = true;
 		else if ( in_tbody && try_regex(&input, "^</tbody>") )
@@ -889,7 +891,7 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^following generic functions") )
 		{
 			skip_sentence(&input);
-			// TODO: Handle generic functions.
+			// TODO: Handle generic functions for <stdatomic.h>.
 			//following_type = REQUIRED_TYPE(TYPE_FUNCTION);
 			//in_functions = true;
 		}
@@ -979,10 +981,8 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration(match, TYPE_EXTERNAL);
-		else if ( try_regex_match(&input, "^The <a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a> macros for (un)?signed integers are:", &match) )
-		{
+		else if ( try_regex(&input, "^The <a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a> macros for (un)?signed integers are:") )
 			in_integer_macros = true;
-		}
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
@@ -997,7 +997,8 @@ void parse(const char* input, const char* path)
 			     !strcmp(match, "Signal") ||
 			     !strcmp(match, "Atomic type name") ||
 			     !strcmp(match, "Canonical Mode") ||
-			     !strcmp(match, "Non-Canonical Mode") )
+			     !strcmp(match, "Non-Canonical Mode") ||
+			     !strcmp(match, "Type-Generic Macro") )
 				want_column |= 1 << in_column;
 			if ( !strcmp(match, "Code") ) // Ignore Signal column.
 				want_column = 1 << in_column;
@@ -1025,11 +1026,29 @@ void parse(const char* input, const char* path)
 		else if ( in_td && !in_integer_macros &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( want_column & (1 << in_column) &&
-			    (!declarations_used ||
-			     strcmp(declarations[declarations_used-1]->name, match) != 0) )
+			if ( strcmp(match, "()") != 0 &&
+			     want_column & (1 << in_column) &&
+			     (!declarations_used ||
+			      strcmp(declarations[declarations_used-1]->name, match) != 0) )
 				add_declaration_mask(match, following_type);
 		}
+		else if ( try_regex(&input, "^For each unsuffixed function in the +<a [^>]*><i>&lt;math\\.h&gt;</i></a> header") )
+		{
+			skip_sentence(&input);
+			skip_sentence(&input);
+			in_type_generic = true;
+		}
+		else if ( try_regex(&input, "^For each unsuffixed function in the +<a [^>]*><i>&lt;complex\\.h&gt;</i></a> header") )
+		{
+			skip_sentence(&input);
+			skip_sentence(&input);
+			in_following = true;
+			in_functions = true;
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+		}
+		else if ( in_td && in_type_generic &&
+		          try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<]+)</i>\\(\\)</a>", &match) )
+			add_declaration(match, TYPE_DEFINITION);
 		else if ( try_regex_match(&input, "^The tag <b>([^<]+)</b> shall be declared as naming an incomplete structure type", &match) )
 		{
 			add_declaration(match, TYPE_STRUCTURE);
@@ -1086,7 +1105,8 @@ void parse(const char* input, const char* path)
 		else if ( in_p &&
 		          (try_regex_match(&input, "^Inclusion of the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
 		           try_regex_match(&input, "^Inclusion of <i>&lt;[^&]*\\.h&gt;</i> (may|shall)( also)? make( visible)?( all)? symbols (from|defined in)( the)?( headers?)?", &match) ||
-		           try_regex_match(&input, "^In addition, the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match)) )
+		           try_regex_match(&input, "^In addition, the <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match) ||
+		           try_regex_match(&input, "^The <i>&lt;[^&]*\\.h&gt;</i> header (may|shall) include the ", &match)) )
 		{
 			following_optional = !strcmp(match, "may");
 #ifdef DEBUG
@@ -1105,7 +1125,9 @@ void parse(const char* input, const char* path)
 					add_declaration(match, TYPE_INCLUDE);
 				else if ( try_regex(&input, "^and")  )
 					;
-				else if ( try_regex(&input, "^header")  )
+				else if ( try_regex(&input, "^headers?")  )
+					;
+				else if ( try_regex(&input, "^shall define several type-generic macros")  )
 					;
 				else
 					break;
