@@ -385,6 +385,7 @@ void parse(const char* input, const char* path)
 	bool in_union_members = false;
 	bool in_definitions = false;
 	bool in_functions = false;
+	bool in_integer_macros = false;
 	bool in_variables = false;
 	bool in_enum = false;
 	bool in_br_definitions = false;
@@ -458,7 +459,7 @@ void parse(const char* input, const char* path)
 		else if ( !in_table && try_regex(&input, "^<table( [^>]*)?>") )
 			in_table = true, want_column = 0;
 		else if ( in_table && try_regex(&input, "^</table>") )
-			in_table = false, in_following = false;
+			in_table = false, in_following = false, in_integer_macros = false;
 		else if ( !in_tbody && try_regex(&input, "^<tbody( [^>]*)?>") )
 			in_tbody = true;
 		else if ( in_tbody && try_regex(&input, "^</tbody>") )
@@ -601,6 +602,11 @@ void parse(const char* input, const char* path)
 					}
 				}
 				add_declaration_mask(match, following_type);
+				if ( !strcmp(match, "imaxdiv_t") )
+				{
+					add_member("quot", TYPE_STRUCTURE_MEMBER);
+					add_member("rem", TYPE_STRUCTURE_MEMBER);
+				}
 			}
 		}
 		else if ( in_following && !in_dl &&
@@ -940,6 +946,10 @@ void parse(const char* input, const char* path)
 			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration(match, TYPE_EXTERNAL);
+		else if ( try_regex_match(&input, "^The <a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a> macros for (un)?signed integers are:", &match) )
+		{
+			in_integer_macros = true;
+		}
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
@@ -961,7 +971,26 @@ void parse(const char* input, const char* path)
 			if ( !strcmp(match, "Member") ) // Ignore this table.
 				want_column = 0;
 		}
-		else if ( in_td && try_regex_match(&input, "^([^<]+)", &match) )
+		else if ( in_td && in_integer_macros &&
+		          try_regex_match(&input, "^([^<]+(<i>N</i>)?)", &match) )
+		{
+			size_t offset = strcspn(match, "<");
+			if ( match[offset] == '<' )
+			{
+				strcpy(match + offset, "8");
+				add_declaration(match, TYPE_DEFINITION);
+				strcpy(match + offset, "16");
+				add_declaration(match, TYPE_DEFINITION);
+				strcpy(match + offset, "32");
+				add_declaration(match, TYPE_DEFINITION);
+				strcpy(match + offset, "64");
+				add_declaration(match, TYPE_DEFINITION);
+			}
+			else
+				add_declaration(match, TYPE_DEFINITION);
+		}
+		else if ( in_td && !in_integer_macros &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			if ( want_column & (1 << in_column) &&
 			    (!declarations_used ||
