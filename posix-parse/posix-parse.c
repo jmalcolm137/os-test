@@ -406,7 +406,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <unistd.h> split opterr, optind, optopt
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -1022,7 +1021,16 @@ void parse(const char* input, const char* path)
 		else if ( in_pre && in_tt && in_enum && try_regex_match(&input, "^([^<;]+);", &match) )
 			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
-			add_declaration(match, TYPE_EXTERNAL);
+		{
+			if ( !strcmp(match, "extern int    opterr, optind, optopt") )
+			{
+				add_declaration("extern int opterr", TYPE_EXTERNAL);
+				add_declaration("extern int optind", TYPE_EXTERNAL);
+				add_declaration("extern int optopt", TYPE_EXTERNAL);
+			}
+			else
+				add_declaration(match, TYPE_EXTERNAL);
+		}
 		else if ( try_regex(&input, "^The <a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a> macros for (un)?signed integers are:") )
 			in_integer_macros = true;
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
