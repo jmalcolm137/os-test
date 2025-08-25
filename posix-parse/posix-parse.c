@@ -401,8 +401,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <limits.h> many definitions are optional.
-	// TODO: <float.h> FLT_EVAL_METHOD, FLT_ROUNDS, FLT_HAS_SUBNORM, DBL_HAS_SUBNORM, and LDBL_HAS_SUBNORM.
 	// TODO: <math.h> MATH_ERRNO, MATH_ERREXCEPT.
 	// TODO: <mqueue.h> struct mq_attr has members.
 	// TODO: <sys/stat.h> st_atime, st_ctime, st_mtime
@@ -413,7 +411,7 @@ void parse(const char* input, const char* path)
 			input++;
 		else if ( try_regex(&input, "^&nbsp;") )
 			;
-		else if ( try_regex(&input, "^<p>The characteristics of floating types are defined in terms of a model.*even if the type format includes representations of subnormal numbers\\. *</dd> *</dl>") )
+		else if ( try_regex(&input, "^<p>The characteristics of floating types are defined in terms of a model.*The floating-point model representation is provided for all values except FLT_EVAL_METHOD and FLT_ROUNDS.</p>") )
 			;
 		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*SYNOPSIS</h4>") )
 			state = STATE_SYNOPSIS;
@@ -465,7 +463,7 @@ void parse(const char* input, const char* path)
 			in_dd = false;
 		else if ( !in_dl && try_regex(&input, "^<dl( [^>]*)?>") )
 		{
-			if ( !in_following )
+			if ( !in_following && !ignore_dl )
 				printf(WARNING_COLOR "warning: dl without recognized following type: %s" END_COLOR "\n", path);
 			in_dl = true;
 		}
@@ -1254,6 +1252,23 @@ void parse(const char* input, const char* path)
 				     !strcmp(declarations[i]->name, "_Imaginary_I") )
 					declarations[i]->optional = true;
 			}
+		}
+		else if ( try_regex_match(&input, "^The rounding mode for floating-point addition is characterized by the implementation-defined value of (FLT_ROUNDS):", &match) )
+		{
+			add_declaration(match, TYPE_DEFINITION);
+			ignore_dl = true;
+		}
+		else if ( try_regex_match(&input, "^The use of evaluation formats is characterized by the implementation-defined value of (FLT_EVAL_METHOD):", &match) )
+		{
+			add_declaration(match, TYPE_DEFINITION);
+			ignore_dl = true;
+		}
+		else if ( try_regex(&input, "^The presence or absence of subnormal numbers is characterized by the implementation-defined values of FLT_HAS_SUBNORM, DBL_HAS_SUBNORM, and LDBL_HAS_SUBNORM:") )
+		{
+			add_declaration("FLT_HAS_SUBNORM", TYPE_DEFINITION);
+			add_declaration("DBL_HAS_SUBNORM", TYPE_DEFINITION);
+			add_declaration("LDBL_HAS_SUBNORM", TYPE_DEFINITION);
+			ignore_dl = true;
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		else if ( state == STATE_DESCRIPTION && !in_dd )
