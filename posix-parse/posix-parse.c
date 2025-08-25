@@ -400,7 +400,6 @@ void parse(const char* input, const char* path)
 	bool in_enum = false;
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
-	// TODO: <complex.h> _Imaginary_I and imaginary definitions are optional.
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
 	// TODO: <libintl.h> TEXTDOMAINMAX is optional.
 	// TODO: <limits.h> many definitions are optional.
@@ -1245,6 +1244,16 @@ void parse(const char* input, const char* path)
 		{
 			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 			in_following = true;
+		}
+		else if ( try_regex(&input, "^The macros imaginary and _Imaginary_I shall be defined if and only if the implementation supports imaginary types.") )
+		{
+			// TODO: Technically they are optional, unless the MXC option.
+			for ( size_t i = 0; i < declarations_used; i++ )
+			{
+				if ( !strcmp(declarations[i]->name, "imaginary") ||
+				     !strcmp(declarations[i]->name, "_Imaginary_I") )
+					declarations[i]->optional = true;
+			}
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		else if ( state == STATE_DESCRIPTION && !in_dd )
