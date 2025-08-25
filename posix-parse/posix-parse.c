@@ -406,7 +406,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <sys/stat.h> st_atime, st_ctime, st_mtime
 	// TODO: <unistd.h> split opterr, optind, optopt
 	while ( *input )
 	{
@@ -1272,6 +1271,12 @@ void parse(const char* input, const char* path)
 			add_declaration("DBL_HAS_SUBNORM", TYPE_DEFINITION);
 			add_declaration("LDBL_HAS_SUBNORM", TYPE_DEFINITION);
 			ignore_dl = true;
+		}
+		else if ( try_regex(&input, "^For compatibility with earlier versions of this standard, the <i>st_atime</i> macro shall be defined with the value <i>st_atim.tv_sec</i>. Similarly, <i>st_ctime</i> and <i>st_mtime</i> shall be defined as macros with the values <i>st_ctim.tv_sec</i> and <i>st_mtim.tv_sec</i>, respectively.") )
+		{
+			add_declaration("st_atime", TYPE_DEFINITION);
+			add_declaration("st_ctime", TYPE_DEFINITION);
+			add_declaration("st_mtime", TYPE_DEFINITION);
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
 		else if ( state == STATE_DESCRIPTION && !in_dd )
