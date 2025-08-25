@@ -42,6 +42,7 @@ enum type
 	TYPE_DEFINITION,
 	TYPE_FUNCTION,
 	TYPE_EXTERNAL,
+	TYPE_SYMBOLIC_CONSTANT,
 	TYPE_ENUMERATION,
 	TYPE_ENUMERATION_MEMBER,
 	TYPE_UNION,
@@ -60,6 +61,7 @@ const char* type_names[] =
         [TYPE_DEFINITION] = "define",
         [TYPE_FUNCTION] = "function",
         [TYPE_EXTERNAL] = "external",
+        [TYPE_SYMBOLIC_CONSTANT] = "symbolic constant",
         [TYPE_ENUMERATION] = "enum",
         [TYPE_ENUMERATION_MEMBER] = "enum member",
         [TYPE_UNION] = "union",
@@ -93,6 +95,7 @@ static size_t declarations_used = 0;
 static size_t parent_id = 0;
 static int following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 static bool following_optional = false;
+static bool following_actually_definitions = false;
 static char* following_options = NULL;
 static size_t in_shall_define_from = 0;
 
@@ -135,6 +138,12 @@ static struct declaration* add_declaration_to_parent(const char* sig,
                                                      int type_mask,
                                                      const char* parent)
 {
+	if ( following_actually_definitions )
+	{
+		if ( type_mask & REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT) )
+			type_mask |= REQUIRED_TYPE(TYPE_DEFINITION);
+		type_mask &= ~REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+	}
 	struct declaration** new_declarations =
 		realloc(declarations,
 		        sizeof(struct declaration) * (declarations_used + 1));
@@ -391,6 +400,15 @@ void parse(const char* input, const char* path)
 	bool in_enum = false;
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
+	// TODO: <complex.h> _Imaginary_I and imaginary definitions are optional.
+	// TODO: <dlfcn.h> Dl_info_t was typo'd.
+	// TODO: <libintl.h> TEXTDOMAINMAX is optional.
+	// TODO: <limits.h> many definitions are optional.
+	// TODO: <float.h> FLT_EVAL_METHOD, FLT_ROUNDS, FLT_HAS_SUBNORM, DBL_HAS_SUBNORM, and LDBL_HAS_SUBNORM.
+	// TODO: <math.h> MATH_ERRNO, MATH_ERREXCEPT.
+	// TODO: <mqueue.h> struct mq_attr has members.
+	// TODO: <sys/stat.h> st_atime, st_ctime, st_mtime
+	// TODO: <unistd.h> split opterr, optind, optopt
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -406,7 +424,11 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*</h4>") )
 			state = STATE_OTHER;
 		else if ( try_regex(&input, "^<h5> *<a +[^>]*> *</a>[^<]*</h5>") )
-			;
+			in_enum_members = false, in_struct_members = false,
+			in_union_members = false, in_definitions = false,
+			in_functions = false, in_variables = false, in_enum = false,
+			in_following = false, in_following_colon = false,
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		else if ( try_regex(&input, "^<hr>") )
 			;
 		else if ( try_regex(&input, "^<div class=\"box\"><em>The following sections are informative.</em></div>") )
@@ -549,8 +571,13 @@ void parse(const char* input, const char* path)
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
-		else if ( in_p && try_regex(&input, "^The <i>&lt;(cpio|langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
+		else if ( in_p && try_regex(&input, "^The <i>&lt;(langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
+		else if ( in_p && try_regex(&input, "^The <i>&lt;cpio\\.h&gt;</i> header shall define the symbolic constants needed by the <i>c_mode</i> field of the <i>cpio</i> archive format, with the names and values given in the following table:") )
+		{
+			in_following = true;
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+		}
 		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
 		{
 			in_shall_define = true;
@@ -567,9 +594,10 @@ void parse(const char* input, const char* path)
 		else if ( in_p && try_regex(&input, "^(If any of the following symbolic constants are not defined in the|If the following symbolic constants are defined in the)") )
 		{
 			following_optional = true;
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 			skip_sentence(&input);
 		}
-		// TODO: _POSIX_V[78] constants are optional.
+		// TODO: _POSIX_V[78] constants are optional. Plus _POSIX2_CHAR_TERM, _POSIX2_LOCALEDEF, and maybe more.
 		else if ( !in_shall_define && try_regex(&input, "^and the structure") )
 		{
 			in_shall_define = true;
@@ -683,6 +711,7 @@ void parse(const char* input, const char* path)
 			in_following = true;
 			in_definitions = true;
 			in_shall_define = false;
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 		}
 		else if ( in_shall_define && try_regex(&input, "^for variables used to traverse the list\\.") )
 			in_shall_define = false;
@@ -737,10 +766,8 @@ void parse(const char* input, const char* path)
 			apply_shall_define_type(TYPE_DEFINITION);
 		else if ( in_shall_define && try_regex(&input, "^macros?") )
 			apply_shall_define_type(TYPE_DEFINITION);
-		// TODO: Symbolic constants need not be definitions, might also be enums
-		//       or another kind of constant.
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants?") )
-			apply_shall_define_type(TYPE_DEFINITION);
+			apply_shall_define_type(TYPE_SYMBOLIC_CONSTANT);
 		else if ( in_shall_define && try_regex(&input, "^(types? )?(as )?(an )?(enumeration|enumerated) (data )?types?") )
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^enumeration constants?") )
@@ -818,18 +845,22 @@ void parse(const char* input, const char* path)
 			in_struct_members = true;
 		else if ( in_shall_define && try_regex(&input, "^at least the") )
 			;
+		// TODO: The ISO&nbsp;C standard only requires the signal names SIGABRT, SIGFPE, SIGILL, SIGINT, SIGSEGV, and SIGTERM to be defined.
 		// TODO: The ISO&nbsp;C standard only requires the symbols [EDOM], [EILSEQ], and [ERANGE] to be defined.
 		else if ( in_shall_define && try_regex(&input, "^which shall expand to a modifiable lvalue of type <b>int</b> and thread local storage duration. If the macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>errno</i>, the behavior is undefined.") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^describing a file lock. It shall include the following members:") )
 			in_struct_members = true;
 		// TODO: Refactor parsing 'following' as its own word.
-		else if ( in_shall_define && try_regex(&input, "^(following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows|following as described)") )
+		else if ( in_shall_define && try_regex_match(&input, "^((following (as )?(eleven )?(values?|macros?|symbolic constants?|compile-time constant expressions?)|through type definitions as follows|following as described))", &match) )
 		{
 			in_following = true;
-			if ( !strncmp(input - strlen("through type definitions as follows"),
-			             "through type definitions as follows",
-			              strlen("through type definitions as follows")) )
+			if ( strstr(match, "symbolic constant") )
+			{
+				following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+				in_definitions = true;
+			}
+			else if ( strstr(input, "through type definitions as follows") )
 			{
 				following_type = REQUIRED_TYPE(TYPE_ENUMERATION);
 				in_enum = true;
@@ -840,7 +871,10 @@ void parse(const char* input, const char* path)
 				in_definitions = true;
 			}
 			in_shall_define = false;
-			if ( try_regex(&input, "^ if and only if the implementation supports") )
+			// There's a suitable for #if requirement after the c_cc table.
+			if ( try_regex(&input, "^ for use as subscripts for the array <i>c_cc</i>") )
+				following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			else if ( try_regex(&input, "^ if and only if the implementation supports") )
 				following_optional = true;
 			else
 				following_optional = false;
@@ -897,9 +931,10 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
-		else if ( try_regex(&input, "^(If defined, its value|The values?) (shall be (distinct|unique|bitwise-distinct))?( and )?shall be suitable for use in <b>#if</b> preprocessing directives[.,:]") )
+		else if ( try_regex(&input, "^(If defined, (its value|they)|The values?) ((shall be (distinct|unique|bitwise-distinct))?( and )?shall be|shall have values) suitable for use in <b>#if</b> preprocessing directives[.,:]") )
 		{
 			//printf(OUTPUT_COLOR  "usable in #if" END_COLOR "\n");
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		}
 		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))[.,:]") )
 			;
@@ -973,10 +1008,18 @@ void parse(const char* input, const char* path)
 			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
 			add_declaration_mask(match, following_type);
+		else if ( in_pre && in_tt && in_definitions && try_regex_match(&input, "^([^<; ]+) *\"[^\"]*\"", &match) )
+		{
+			char* sig;
+			if ( asprintf(&sig, "const char *%s", match) < 0 )
+				abort();
+			add_declaration_mask(sig, following_type);
+			free(sig);
+		}
 		else if ( in_pre && in_tt && in_definitions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
-			add_declaration(match, TYPE_DEFINITION);
+			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_definitions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
-			add_declaration(match, TYPE_DEFINITION);
+			add_declaration_mask(match, following_type);
 		else if ( in_pre && in_tt && in_enum && try_regex_match(&input, "^([^<;]+);", &match) )
 			add_declaration(match, TYPE_ENUMERATION);
 		else if ( in_pre && in_tt && in_variables && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
@@ -1139,7 +1182,7 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^The following symbolic constants, if defined in <i>&lt;unistd\\.h&gt;</i>.*for further information about the conformance requirements of these three categories of support\\.") )
 		{
-			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			following_type = REQUIRED_TYPE(TYPE_DEFINITION); // suitable for #if
 			in_following = true;
 		}
 		else if ( try_regex(&input, "^In addition, a macro to set the bits for all categories set shall be defined:") )
@@ -1176,7 +1219,31 @@ void parse(const char* input, const char* path)
 			ignore_dl = true;
 		else if ( try_regex(&input, "^The following symbolic constants are reserved for compatibility with Issue [0-9]+:") )
 		{
-			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+			in_following = true;
+		}
+		else if ( try_regex(&input, "^All macros and symbolic constants defined in this header shall be suitable for use in <b>#if</b> preprocessing directives.") )
+			following_actually_definitions = true;
+		else if ( try_regex(&input, "^A definition of one of the symbolic constants in the following list shall be omitted from <i>&lt;limits.h&gt;</i> on specific implementations where the corresponding value is equal to or greater than the stated minimum, but is unspecified.") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+			in_following = true;
+			following_optional = true;
+		}
+		else if ( try_regex(&input, "^A definition of one of the symbolic constants in the following list shall be omitted from the <i>&lt;limits.h&gt;</i> header on specific implementations where the corresponding value is equal to or greater than the stated minimum, but where the value can vary depending on the file to which it is applied.") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+			in_following = true;
+			following_optional = true;
+		}
+		else if ( try_regex(&input, "^An application should assume that the value of the symbolic constant defined by <i>&lt;limits.h&gt;</i> in a specific implementation is the minimum that pertains whenever the application is run under that implementation.") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+			in_following = true;
+		}
+		else if ( try_regex(&input, "^Four scheduling policies are defined; others may be defined by the implementation. The four standard policies are indicated by the values of the following symbolic constants:") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 			in_following = true;
 		}
 		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
