@@ -404,6 +404,7 @@ void parse(const char* input, const char* path)
 	bool in_variables = false;
 	bool in_enum = false;
 	bool in_br_definitions = false;
+	bool in_unistd_options = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
 	while ( *input )
@@ -457,7 +458,6 @@ void parse(const char* input, const char* path)
 				in_following = false, in_following_colon = false,
 				in_following_colon_any = false, in_br_definitions = false;
 		}
-		// TODO: Nested <dd> in termios.h.
 		else if ( !in_dd && try_regex(&input, "^<dd( [^>]*)?>") )
 			in_dd = true;
 		else if ( in_dd && try_regex(&input, "^</dd>") )
@@ -471,7 +471,7 @@ void parse(const char* input, const char* path)
 		else if ( in_dl && try_regex(&input, "^</dl>") )
 			in_dl = false, in_following = false, in_following_colon = false,
 			in_following_colon_any = false, ignore_dl = false,
-			following_optional = false;
+			following_optional = false, in_unistd_options = false;
 		else if ( !in_dt && try_regex(&input, "^<dt( [^>]*)?>") )
 			in_dt = true;
 		else if ( in_dt && try_regex(&input, "^</dt>") )
@@ -595,7 +595,6 @@ void parse(const char* input, const char* path)
 			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 			skip_sentence(&input);
 		}
-		// TODO: _POSIX_V[78] constants are optional. Plus _POSIX2_CHAR_TERM, _POSIX2_LOCALEDEF, and maybe more.
 		else if ( !in_shall_define && try_regex(&input, "^and the structure") )
 		{
 			in_shall_define = true;
@@ -606,9 +605,23 @@ void parse(const char* input, const char* path)
 		//       if the whole definition is covered in it. There may be multiple
 		//       overlapping clauses, e.g. see TMP_MAX. Also there may be a
 		//       nested dd inside the options.
-		// TODO: Be careful if dd happens without in_following.
 		else if ( in_dd && try_regex_match(&input, "^([^<]+)", &match) )
-			;
+		{
+			if ( in_unistd_options && !following_options &&
+			     !strstr(match, "This symbol shall always be") &&
+			     !strstr(match, "This symbol shall be defined") &&
+			     !strstr(match, "The use of") )
+			{
+				if ( !declarations_used )
+					abort();
+				declarations[declarations_used-1]->optional = true;
+			}
+			else if ( in_unistd_options )
+			{
+				if ( strstr(match, "The use of") )
+					skip_sentence(&input);
+			}
+		}
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
@@ -962,7 +975,6 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex_match(&input, "^The following (shall|may) be declared as (a function|functions) and may also be defined as (a macro|macros)[.:]", &match) )
 		{
-			// TODO: printf(OUTPUT_COLOR  "following as function and may be macro" END_COLOR "\n");
 			following_type = (!strcmp(match, "shall") ?
 			                  REQUIRED_TYPE(TYPE_FUNCTION) :
 			                  OPTIONAL_TYPE(TYPE_FUNCTION)) |
@@ -970,9 +982,7 @@ void parse(const char* input, const char* path)
 			in_functions = true;
 		}
 		else if ( try_regex(&input, "^(A function prototype|Function prototypes) shall be provided\\.") )
-		{
-			// TODO: printf(OUTPUT_COLOR  "with prototype" END_COLOR "\n");
-		}
+			;
 		else if ( try_regex(&input, "^The following (shall|may) be declared as (a function|functions), (or )?defined as (a macro|macros), or both[.:]") )
 		{
 			following_type = OPTIONAL_TYPE(TYPE_FUNCTION) |
@@ -996,12 +1006,9 @@ void parse(const char* input, const char* path)
 			skip_sentence(&input);
 		}
 		else if ( try_regex(&input, "^If functions are declared, function prototypes shall be provided\\.") )
-		{
-			// TODO: printf(OUTPUT_COLOR  "with prototype if function" END_COLOR "\n");
-		}
+			;
 		else if ( try_regex(&input, "^Function prototypes shall be provided for use with ISO&nbsp;C standard compilers\\.") )
 			;
-		// TODO: dprintf doesn't end with a semicolon, but does have an option end after it.
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
@@ -1191,6 +1198,7 @@ void parse(const char* input, const char* path)
 		{
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION); // suitable for #if
 			in_following = true;
+			in_unistd_options = true;
 		}
 		else if ( try_regex(&input, "^In addition, a macro to set the bits for all categories set shall be defined:") )
 		{
