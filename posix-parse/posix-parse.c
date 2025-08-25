@@ -335,6 +335,11 @@ void skip_sentence(const char** input_ptr)
 	size_t inside = 0;
 	while ( *input )
 	{
+		if ( !strncmp(input, "&nbsp;", 6) )
+		{
+			input += 6;
+			continue;
+		}
 		char c = *input++;
 		if ( c == '<' && *input != '/' && strncmp(input, "img", 3) != 0 )
 			depth++;
@@ -344,7 +349,7 @@ void skip_sentence(const char** input_ptr)
 			inside++;
 		if ( c == '>' )
 			inside--;
-		if ( !depth && !inside && (c == '.' || c == ':') )
+		if ( !depth && !inside && (c == '.' || c == ':' || c == ';') )
 			break;
 	}
 #ifdef DEBUG
@@ -401,7 +406,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <math.h> MATH_ERRNO, MATH_ERREXCEPT.
 	// TODO: <mqueue.h> struct mq_attr has members.
 	// TODO: <sys/stat.h> st_atime, st_ctime, st_mtime
 	// TODO: <unistd.h> split opterr, optind, optopt
