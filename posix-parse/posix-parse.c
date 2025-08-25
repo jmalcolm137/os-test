@@ -406,7 +406,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <mqueue.h> struct mq_attr has members.
 	// TODO: <sys/stat.h> st_atime, st_ctime, st_mtime
 	// TODO: <unistd.h> split opterr, optind, optopt
 	while ( *input )
@@ -683,8 +682,8 @@ void parse(const char* input, const char* path)
 			;
 		else if ( in_shall_define && try_regex(&input, "^a special locale object descriptor used by the <a +href= *\"[^\"]*\"><i>duplocale</i>\\(\\)</a> and <a +href= *\"[^\"]*\"><i>uselocale</i>\\(\\)</a> functions") )
 			;
-		else if ( in_shall_define && try_regex(&input, "^which is used in getting and setting the attributes of a message queue") )
-			;
+		else if ( in_shall_define && try_regex(&input, "^, which is used in getting and setting the attributes of a message queue. Attributes are initially set when the message queue is created. An <b>mq_attr</b> structure shall have at least the following fields:") )
+			in_struct_members = true;
 		else if ( in_shall_define && try_regex(&input, "^, which is returned by <a +href= *\"[^\"]*\"><i>times</i>\\(\\)</a>") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, which shall be:</p> *<ul> *<li> *<p>Large enough to accommodate all supported protocol-specific address structures</p> *</li> *<li> *<p>Aligned at an appropriate boundary so that pointers to it can be cast as pointers to protocol-specific address structures and used to access the fields of those structures without alignment problems</p> *</li> *</ul> *<p>The <b>sockaddr_storage</b> structure") )
