@@ -663,8 +663,8 @@ void parse(const char* input, const char* path)
 					add_declaration_mask(match, following_type);
 				if ( !strcmp(match, "imaxdiv_t") )
 				{
-					add_member("quot", TYPE_STRUCTURE_MEMBER);
-					add_member("rem", TYPE_STRUCTURE_MEMBER);
+					add_member("intmax_t quot", TYPE_STRUCTURE_MEMBER);
+					add_member("intmax_t rem", TYPE_STRUCTURE_MEMBER);
 				}
 			}
 		}
