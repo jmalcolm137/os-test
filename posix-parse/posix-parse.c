@@ -821,10 +821,9 @@ void parse(const char* input, const char* path)
 		else if ( in_following && in_pre && (!in_tt || in_enum_members) &&
 		          try_regex_match(&input, "^([a-zA-Z_][a-zA-Z_0-9]*)", &match) )
 			add_declaration_mask(match, following_type);
-		// TODO: Make this into a compile time constant expression for pthread_t.
 		else if ( in_following && in_p && !in_pre && !in_tt &&
 		          try_regex_match(&input, "^(PTHREAD_NULL)", &match) )
-			add_declaration_mask(match, following_type);
+			add_declaration_mask("pthread_t PTHREAD_NULL", REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT));
 		else if ( in_following && !in_p && in_pre && in_tt &&
 		          try_regex(&input, "^enum \\{ FIND, ENTER \\} ACTION;") )
 		{
