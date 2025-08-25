@@ -401,7 +401,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool ignore_dl = false;
 	// TODO: <dlfcn.h> Dl_info_t was typo'd.
-	// TODO: <libintl.h> TEXTDOMAINMAX is optional.
 	// TODO: <limits.h> many definitions are optional.
 	// TODO: <float.h> FLT_EVAL_METHOD, FLT_ROUNDS, FLT_HAS_SUBNORM, DBL_HAS_SUBNORM, and LDBL_HAS_SUBNORM.
 	// TODO: <math.h> MATH_ERRNO, MATH_ERREXCEPT.
@@ -577,11 +576,12 @@ void parse(const char* input, const char* path)
 			in_following = true;
 			following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 		}
-		else if ( in_p && try_regex(&input, "^(and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? ") )
+		else if ( in_p && try_regex_match(&input, "^((and|It|(The|In addition, the) <i>&lt;[^&]*\\.h&gt;</i> header) (shall |may )?(also )?(define|declare|provide|contain)s? )", &match) )
 		{
 			in_shall_define = true;
 			in_shall_define_from = declarations_used;
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			following_optional = strstr(match, "may");
 		}
 		else if ( in_shall_define && in_b &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
