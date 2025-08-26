@@ -41,6 +41,7 @@ enum type
 {
 	TYPE_DEFINITION,
 	TYPE_FUNCTION,
+	TYPE_GENERIC,
 	TYPE_EXTERNAL,
 	TYPE_SYMBOLIC_CONSTANT,
 	TYPE_ENUMERATION,
@@ -60,6 +61,7 @@ const char* type_names[] =
 {
         [TYPE_DEFINITION] = "define",
         [TYPE_FUNCTION] = "function",
+        [TYPE_GENERIC] = "generic",
         [TYPE_EXTERNAL] = "external",
         [TYPE_SYMBOLIC_CONSTANT] = "symbolic constant",
         [TYPE_ENUMERATION] = "enum",
@@ -399,6 +401,7 @@ void parse(const char* input, const char* path)
 	bool in_union_members = false;
 	bool in_definitions = false;
 	bool in_functions = false;
+	bool in_generic = false;
 	bool in_integer_macros = false;
 	bool in_type_generic = false;
 	bool in_variables = false;
@@ -424,8 +427,8 @@ void parse(const char* input, const char* path)
 		else if ( try_regex(&input, "^<h5> *<a +[^>]*> *</a>[^<]*</h5>") )
 			in_enum_members = false, in_struct_members = false,
 			in_union_members = false, in_definitions = false,
-			in_functions = false, in_variables = false, in_enum = false,
-			in_following = false, in_following_colon = false,
+			in_functions = false, in_generic = false, in_variables = false,
+			in_enum = false, in_following = false, in_following_colon = false,
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		else if ( try_regex(&input, "^<hr>") )
 			;
@@ -435,17 +438,17 @@ void parse(const char* input, const char* path)
 			in_ul = true;
 		else if ( in_ul && try_regex(&input, "^</ul>") )
 			in_ul = false;
-		else if ( !in_b && try_regex(&input, "^<b( [^>]*)?>") )
+		else if ( !in_b && !in_generic && try_regex(&input, "^<b( [^>]*)?>") )
 			in_b = true;
-		else if ( in_b && try_regex(&input, "^</b>") )
+		else if ( in_b && !in_generic && try_regex(&input, "^</b>") )
 			in_b = false;
 		else if ( !in_center && try_regex(&input, "^<center( [^>]*)?>") )
 			in_center = true;
 		else if ( in_center && try_regex(&input, "^</center>") )
 			in_center = false;
-		else if ( !in_i && try_regex(&input, "^<i( [^>]*)?>") )
+		else if ( !in_i && !in_generic && try_regex(&input, "^<i( [^>]*)?>") )
 			in_i = true;
-		else if ( in_i && try_regex(&input, "^</i>") )
+		else if ( in_i && !in_generic && try_regex(&input, "^</i>") )
 			in_i = false;
 		else if ( !in_p && try_regex(&input, "^<p( [^>]*)?>") )
 			in_p = true;
@@ -510,8 +513,8 @@ void parse(const char* input, const char* path)
 		else if ( in_pre && try_regex(&input, "^</pre>") )
 			in_pre = false, in_enum_members = false, in_struct_members = false,
 			in_union_members = false, in_definitions = false,
-			in_functions = false, in_variables = false, in_enum = false,
-			following_type = REQUIRED_TYPE(TYPE_DEFINITION);
+			in_functions = false, in_generic = false, in_variables = false,
+			in_enum = false, following_type = REQUIRED_TYPE(TYPE_DEFINITION);
 		else if ( try_regex(&input, "^<blockquote( [^>]*)?>") )
 			in_blockquote++;
 		else if ( in_blockquote && try_regex(&input, "^</blockquote>") )
@@ -938,9 +941,8 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^following generic functions") )
 		{
 			skip_sentence(&input);
-			// TODO: Handle generic functions for <stdatomic.h>.
-			//following_type = REQUIRED_TYPE(TYPE_FUNCTION);
-			//in_functions = true;
+			following_type = REQUIRED_TYPE(TYPE_GENERIC);
+			in_generic = true;
 		}
 		else if ( in_shall_define && try_regex(&input, "^representing a locale object") )
 			;
@@ -1006,6 +1008,32 @@ void parse(const char* input, const char* path)
 			;
 		else if ( try_regex(&input, "^Function prototypes shall be provided for use with ISO&nbsp;C standard compilers\\.") )
 			;
+		else if ( in_pre && in_generic && try_regex_match(&input, "^([^;\n]+)[;\n]", &match) )
+		{
+			in_b = false;
+			in_i = false;
+			in_tt = true;
+			size_t o = 0;
+			for ( size_t i = 0; match[i]; i++ )
+			{
+				if ( !strncmp(match + i, "<tt>", strlen("<tt>")) )
+					i += strlen("<tt>") - 1;
+				else if ( !strncmp(match + i, "</tt>", strlen("</tt>")) )
+					i += strlen("</tt>") - 1;
+				else if ( !strncmp(match + i, "<b>", strlen("<b>")) )
+					i += strlen("<b>") - 1;
+				else if ( !strncmp(match + i, "</b>", strlen("</b>")) )
+					i += strlen("</b>") - 1;
+				else if ( !strncmp(match + i, "<i>", strlen("<i>")) )
+					i += strlen("<i>") - 1, match[o++] = '<';
+				else if ( !strncmp(match + i, "</i>", strlen("</i>")) )
+					i += strlen("</i>") - 1, match[o++] = '>';
+				else
+					match[o++] = match[i];
+			}
+			match[o] = '\0';
+			add_declaration_mask(match, following_type);
+		}
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
