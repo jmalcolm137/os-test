@@ -726,6 +726,9 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^for variables used to traverse the list\\.") )
 			in_shall_define = false;
+		else if ( in_shall_define && try_regex(&input, "^a declaration or definition for <i>getdate_err</i>\\. The <i>getdate_err</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>getdate_err</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>getdate_err</i>, the behavior is undefined\\.") )
+			add_declaration_to_parent("int getdate_err",
+			                          REQUIRED_TYPE(TYPE_EXPRESSION), NULL);
 		else if ( in_shall_define && try_regex(&input, "^the ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, ") )
@@ -948,11 +951,6 @@ void parse(const char* input, const char* path)
 		}
 		else if ( try_regex(&input, "^The values? (shall be (distinct|unique|bitwise-distinct))[.,:]") )
 			;
-		else if ( in_shall_define && try_regex_match(&input, "^a declaration or definition for <i>([a-zA-Z0-9_]+)</i>\\. The <i>[a-zA-Z0-9_]+</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>[a-zA-Z0-9_]+</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>[a-zA-Z0-9_]+</i>, the behavior is undefined\\.", &match) )
-		{
-			// TODO: int type.
-			add_declaration_to_parent(match, OPTIONAL_TYPE(TYPE_DEFINITION) | OPTIONAL_TYPE(TYPE_EXTERNAL), NULL);
-		}
 		else if ( in_shall_define && try_regex(&input, "^(with|that can|which|in the) ") )
 		{
 			skip_sentence(&input);
