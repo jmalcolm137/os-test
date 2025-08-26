@@ -1,0 +1,2 @@
+#include <netinet/tcp.h>
+symbolic_constant TCP_NODELAY;
