@@ -1419,7 +1419,15 @@ void parse(const char* input, const char* path)
 			add_declaration("st_ctime", TYPE_DEFINITION);
 			add_declaration("st_mtime", TYPE_DEFINITION);
 		}
-		// TODO: <netinet/in.h> "The htonl(), htons(), ntohl(), and ntohs() functions shall be available as described in <arpa/inet.h>."
+		else if ( try_regex(&input, "^The <a +href= *\"../functions/htonl.html\"><i>htonl</i>\\(\\)</a>, <a +href= *\"../functions/htons.html\"><i>htons</i>\\(\\)</a>, <a href= *\"../functions/ntohl.html\"><i>ntohl</i>\\(\\)</a>, and <a +href= *\"../functions/ntohs.html\"><i>ntohs</i>\\(\\)</a> functions shall be available as described in <a +href= *\"../basedefs/arpa_inet.h.html\"><i>&lt;arpa/inet.h&gt;</i></a>.") )
+		{
+			int mask = OPTIONAL_TYPE(TYPE_DEFINITION) |
+			           OPTIONAL_TYPE(TYPE_FUNCTION);
+			add_declaration_mask("uint32_t htonl(uint32_t)", mask);
+			add_declaration_mask("uint16_t htons(uint16_t)", mask);
+			add_declaration_mask("uint32_t ntohl(uint32_t)", mask);
+			add_declaration_mask("uint16_t ntohs(uint16_t)", mask);
+		}
 		else if ( state == STATE_DESCRIPTION && !in_dd )
 		{
 			if ( in_shall_define )
