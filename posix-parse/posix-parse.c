@@ -710,11 +710,61 @@ void parse(const char* input, const char* path)
 		}
 		else if ( in_shall_define && try_regex(&input, "^symbolic constants for file modes for use as values of <b>mode_t</b>") )
 		{
-			// TODO: All the S_ symbolic constants (maybe not the macros, presumably) from <sys/stat.h> are required here.
+			// fnctl.h
+			add_declaration("S_IRWXU", TYPE_DEFINITION);
+			add_declaration("S_IRUSR", TYPE_DEFINITION);
+			add_declaration("S_IWUSR", TYPE_DEFINITION);
+			add_declaration("S_IXUSR", TYPE_DEFINITION);
+			add_declaration("S_IRWXG", TYPE_DEFINITION);
+			add_declaration("S_IRGRP", TYPE_DEFINITION);
+			add_declaration("S_IWGRP", TYPE_DEFINITION);
+			add_declaration("S_IXGRP", TYPE_DEFINITION);
+			add_declaration("S_IRWXO", TYPE_DEFINITION);
+			add_declaration("S_IROTH", TYPE_DEFINITION);
+			add_declaration("S_IWOTH", TYPE_DEFINITION);
+			add_declaration("S_IXOTH", TYPE_DEFINITION);
+			add_declaration("S_ISUID", TYPE_DEFINITION);
+			add_declaration("S_ISGID", TYPE_DEFINITION);
+			char* old_options = following_options;
+			following_options = (char*) "XSI";
+			add_declaration("S_ISVTX", TYPE_DEFINITION);
+			following_options = old_options;
 		}
 		else if ( in_shall_define && try_regex(&input, "^symbolic names for <i>st_mode</i> and the file type test macros") )
 		{
-			// TODO: All the S_ symbolic constants and macros from <sys/stat.h> are required here.
+			// ftw.h
+			add_declaration("S_IRWXU", TYPE_DEFINITION);
+			add_declaration("S_IRUSR", TYPE_DEFINITION);
+			add_declaration("S_IWUSR", TYPE_DEFINITION);
+			add_declaration("S_IXUSR", TYPE_DEFINITION);
+			add_declaration("S_IRWXG", TYPE_DEFINITION);
+			add_declaration("S_IRGRP", TYPE_DEFINITION);
+			add_declaration("S_IWGRP", TYPE_DEFINITION);
+			add_declaration("S_IXGRP", TYPE_DEFINITION);
+			add_declaration("S_IRWXO", TYPE_DEFINITION);
+			add_declaration("S_IROTH", TYPE_DEFINITION);
+			add_declaration("S_IWOTH", TYPE_DEFINITION);
+			add_declaration("S_IXOTH", TYPE_DEFINITION);
+			add_declaration("S_ISUID", TYPE_DEFINITION);
+			add_declaration("S_ISGID", TYPE_DEFINITION);
+			char* old_options = following_options;
+			following_options = (char*) "XSI";
+			add_declaration("S_ISVTX", TYPE_DEFINITION);
+			following_options = old_options;
+			add_declaration("S_ISBLK(m)", TYPE_DEFINITION);
+			add_declaration("S_ISCHR(m)", TYPE_DEFINITION);
+			add_declaration("S_ISDIR(m)", TYPE_DEFINITION);
+			add_declaration("S_ISFIFO(m)", TYPE_DEFINITION);
+			add_declaration("S_ISREG(m)", TYPE_DEFINITION);
+			add_declaration("S_ISLNK(m)", TYPE_DEFINITION);
+			add_declaration("S_ISSOCK(m)", TYPE_DEFINITION);
+			add_declaration("S_TYPEISMQ(buf)", TYPE_DEFINITION);
+			add_declaration("S_TYPEISSEM(buf)", TYPE_DEFINITION);
+			add_declaration("S_TYPEISSHM(buf)", TYPE_DEFINITION);
+			old_options = following_options;
+			following_options = (char*) "XSI TYM";
+			add_declaration("S_TYPEISTMO(buf)", TYPE_DEFINITION);
+			following_options = old_options;
 		}
 		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
 			;
