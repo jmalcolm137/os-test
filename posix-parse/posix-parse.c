@@ -63,13 +63,13 @@ const char* type_names[] =
         [TYPE_FUNCTION] = "function",
         [TYPE_GENERIC] = "generic",
         [TYPE_EXTERNAL] = "external",
-        [TYPE_SYMBOLIC_CONSTANT] = "symbolic constant",
+        [TYPE_SYMBOLIC_CONSTANT] = "symbolic_constant",
         [TYPE_ENUMERATION] = "enum",
-        [TYPE_ENUMERATION_MEMBER] = "enum member",
+        [TYPE_ENUMERATION_MEMBER] = "enum_member",
         [TYPE_UNION] = "union",
-        [TYPE_UNION_MEMBER] = "union member",
+        [TYPE_UNION_MEMBER] = "union_member",
         [TYPE_STRUCTURE] = "struct",
-        [TYPE_STRUCTURE_MEMBER] = "struct member",
+        [TYPE_STRUCTURE_MEMBER] = "struct_member",
         [TYPE_TYPE] = "typedef",
         [TYPE_EXPRESSION] = "expression",
         [TYPE_INCLUDE] = "include",
@@ -107,8 +107,123 @@ static bool is_identifier(char c)
 	       ('0' <= c && c <= '9') || c == '_';
 }
 
+static bool next_is_token(const char* input, const char* token)
+{
+	return !strncmp(input, token, strlen(token)) &&
+	       (!input[strlen(token)] ||
+	        isspace((unsigned char) input[strlen(token)]));
+}
+
+static struct declaration* parse_declaration(const char* input)
+{
+	struct declaration* declaration = calloc(1, sizeof(struct declaration));
+	if ( !declaration )
+		abort();
+	while ( isspace((unsigned char) input[0]) )
+		input++;
+	if ( input[0] == '[' )
+	{
+		input++;
+		size_t length = 0;
+		while ( input[length] && input[length] != ']' )
+			length++;
+		if ( input[length] != ']' )
+			abort();
+		if ( !(declaration->options = strndup(input, length)) )
+			abort();
+		input += length + 1;
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+	}
+	if ( next_is_token(input, "optional") )
+	{
+		declaration->optional = true;
+		input += strlen("optional");
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+	}
+	if ( next_is_token(input, "incomplete") )
+	{
+		declaration->incomplete = true;
+		input += strlen("incomplete");
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+	}
+	if ( next_is_token(input, "parent") )
+	{
+		input += strlen("parent");
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+		size_t length = 0;
+		if ( next_is_token(input, "struct") )
+			length += strlen("struct");
+		else if ( next_is_token(input, "union") )
+			length += strlen("union");
+		while ( isspace((unsigned char) input[length]) )
+			length++;
+		while ( input[length] && !isspace((unsigned char) input[length]) )
+			length++;
+		if ( !length )
+			abort();
+		if ( !(declaration->parent = strndup(input, length)) )
+			abort();
+		input += length;
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+	}
+	for ( enum type type = TYPE_FIRST; type < TYPE_COUNT; type++ )
+	{
+		if ( !strncmp(input, "maybe_", strlen("maybe_")) &&
+		     next_is_token(input + strlen("maybe_"), type_names[type]) )
+		{
+			input += strlen("maybe_") + strlen(type_names[type]);
+			declaration->type_mask |= OPTIONAL_TYPE(type);
+		}
+		else if ( next_is_token(input, type_names[type]) )
+		{
+			input += strlen(type_names[type]);
+			declaration->type_mask |= REQUIRED_TYPE(type);
+		}
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+	}
+	if ( !declaration->type_mask )
+		abort();
+	size_t length = 0;
+	while ( input[length] && !isspace((unsigned char) input[length]) &&
+	        input[length] != ';' && input[length] != ':' )
+		length++;
+	if ( !length )
+		abort();
+	if ( !(declaration->name = strndup(input, length)) )
+		abort();
+	input += length;
+	while ( isspace((unsigned char) input[0]) )
+		input++;
+	if ( input[0] == ':' )
+	{
+		input++;
+		while ( isspace((unsigned char) input[0]) )
+			input++;
+		length = 0;
+		while ( input[length] && input[length] != ';' )
+			length++;
+		if ( input[length] != ';' )
+			abort();
+		if ( !(declaration->sig = strndup(input, length)) )
+			abort();
+		input += length;
+	}
+	else if ( !(declaration->sig = strdup(declaration->name)) )
+		abort();
+	if ( strcmp(input, ";") != 0 )
+		abort();
+	return declaration;
+}
+
 static void output_declaration(struct declaration* declaration, FILE* fp)
 {
+	(void) parse_declaration;
 	if ( declaration->options )
 		fprintf(fp, "[%s] ", declaration->options);
 	if ( declaration->optional )
@@ -121,19 +236,21 @@ static void output_declaration(struct declaration* declaration, FILE* fp)
 	for ( enum type type = TYPE_FIRST; type < TYPE_COUNT; type++ )
 	{
 		if ( declaration->type_mask & OPTIONAL_TYPE(type) )
-			fprintf(fp, "%soptionally %s", s, type_names[type]),
+			fprintf(fp, "%smaybe_%s", s, type_names[type]),
 			s = " ";
 		else if ( declaration->type_mask & REQUIRED_TYPE(type) )
 			fprintf(fp, "%s%s", s, type_names[type]),
 			s = " ";
 	}
-	if ( declaration->type_mask & (REQUIRED_TYPE(TYPE_FUNCTION) |
-	                               OPTIONAL_TYPE(TYPE_FUNCTION)) ||
-	     declaration->parent )
-		fputc(':', fp);
-	if ( strcmp(declaration->name, declaration->sig) != 0 )
-		fprintf(fp, " %s:", declaration->name);
-	fprintf(fp, " %s;\n", declaration->sig);
+	if ( declaration->type_mask == REQUIRED_TYPE(TYPE_STRUCTURE) ||
+	     declaration->type_mask == REQUIRED_TYPE(TYPE_UNION) )
+		fprintf(fp, " %s;\n", declaration->name);
+	else
+	{
+	     if ( strcmp(declaration->name, declaration->sig) != 0 )
+			fprintf(fp, " %s:", declaration->name);
+		fprintf(fp, " %s;\n", declaration->sig);
+	}
 }
 
 static struct declaration* add_declaration_to_parent(const char* sig,
@@ -189,6 +306,14 @@ static struct declaration* add_declaration_to_parent(const char* sig,
 		if ( declaration->sig[i] == '\n' )
 			declaration->sig[i] = ' ';
 	sig = declaration->sig;
+	size_t o = 0;
+	for ( size_t i = 0; sig[i]; i++ )
+	{
+		if ( i && (sig[i-1] == ' ' || sig[i-1] == '*') && sig[i] == ' ' )
+			continue;
+		declaration->sig[o++] = sig[i];
+	}
+	declaration->sig[o] = '\0';
 	const char* name_str = sig;
 	size_t parens = 0;
 	for ( size_t i = 0; sig[i]; i++ )
@@ -362,6 +487,7 @@ void skip_sentence(const char** input_ptr)
 
 void parse(const char* input, const char* path)
 {
+	(void) path;
 	total += strlen(input);
 	enum state
 	{
@@ -470,8 +596,10 @@ void parse(const char* input, const char* path)
 			in_dd = false;
 		else if ( !in_dl && try_regex(&input, "^<dl( [^>]*)?>") )
 		{
+#if defined(DEBUG) || defined(MISUNDERSTOOD)
 			if ( !in_following && !ignore_dl )
 				printf(WARNING_COLOR "warning: dl without recognized following type: %s" END_COLOR "\n", path);
+#endif
 			in_dl = true;
 		}
 		else if ( in_dl && try_regex(&input, "^</dl>") )
@@ -1341,7 +1469,7 @@ void parse(const char* input, const char* path)
 				// intptr_t/uintptr_t are optional unless XSI.
 				free(following_options);
 				if ( !(following_options = strdup("XSI")) )
-					abort;
+					abort();
 			}
 			skip_sentence(&input);
 			fflush(stdout);
@@ -1432,20 +1560,29 @@ void parse(const char* input, const char* path)
 		{
 			if ( in_shall_define )
 			{
+#if defined(DEBUG) || defined(MISUNDERSTOOD)
 				printf("/* shall define ??? */");
+#endif
 				in_shall_define = false;
 			}
 			const char* old_input = input;
+#if defined(DEBUG) || defined(MISUNDERSTOOD)
 			printf("\t// ");
+#endif
 			if ( *input != '\n' )
-				putchar(*input++);
+				input++;
 			while ( *input != '\n' && *input != '<' && *input != '.' )
-				putchar(*input++);
+				input++;
 			if ( *input == '.' )
-				putchar(*input++);
+				input++;
+#if defined(DEBUG) || defined(MISUNDERSTOOD)
+			fwrite(old_input, input - old_input, 1, stdout);
+#endif
 			if ( *input == '\n' )
 				input++;
+#if defined(DEBUG) || defined(MISUNDERSTOOD)
 			printf("\n");
+#endif
 			skipped += input - old_input;
 		}
 		else
