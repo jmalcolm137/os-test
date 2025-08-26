@@ -1327,8 +1327,6 @@ void parse(const char* input, const char* path)
 			in_following_colon = true;
 			in_following_colon_any = false;
 		}
-		// TODO: Technically int64_t is kinda optional but not really.
-		// TODO: Technically intptr_t is optional unless XSI.
 		else if ( try_regex(&input, "^(The|If an implementation provides integer types with width 64 that meet these requirements, then the) following types are required:( *</p> *<p>)?") )
 		{
 			following_type = REQUIRED_TYPE(TYPE_TYPE);
@@ -1336,8 +1334,15 @@ void parse(const char* input, const char* path)
 			in_following_colon = true;
 			in_following_colon_any = false;
 		}
-		else if ( try_regex(&input, "^The following type designates") )
+		else if ( try_regex(&input, "^The following type designates ") )
 		{
+			if ( try_regex(&input, "^(a signed|an unsigned) integer type with the property") )
+			{
+				// intptr_t/uintptr_t are optional unless XSI.
+				free(following_options);
+				if ( !(following_options = strdup("XSI")) )
+					abort;
+			}
 			skip_sentence(&input);
 			fflush(stdout);
 			following_type = REQUIRED_TYPE(TYPE_TYPE);
