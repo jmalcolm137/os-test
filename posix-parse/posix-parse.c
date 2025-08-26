@@ -392,6 +392,9 @@ void parse(const char* input, const char* path)
 	size_t in_blockquote = 0;
 	size_t in_column = 0;
 	size_t want_column = 0;
+	size_t type_column = 0;
+	char* type_from_column = NULL;
+	bool type_from_column_header = false;
 	bool in_shall_define = false;
 	bool in_following_colon = false;
 	bool in_following_colon_any = false;
@@ -499,7 +502,24 @@ void parse(const char* input, const char* path)
 		else if ( !in_tr && try_regex(&input, "^<tr( [^>]*)?>") )
 			in_tr = true, in_column = 0;
 		else if ( in_tr && try_regex(&input, "^</tr>") )
+		{
+			if ( type_from_column )
+			{
+				if ( !declarations_used )
+					abort();
+				struct declaration* declaration =
+					declarations[declarations_used - 1];
+				char* sig;
+				if ( asprintf(&sig, "%s %s", type_from_column,
+				              declaration->name) < 0 )
+					abort();
+				free(declaration->sig);
+				declaration->sig = sig;
+				free(type_from_column);
+				type_from_column = NULL;
+			}
 			in_tr = false;
+		}
 		else if ( !in_tt && try_regex(&input, "^<tt( [^>]*)?>") )
 			in_tt = true;
 		else if ( in_tt && try_regex(&input, "^</tt>") )
@@ -926,6 +946,11 @@ void parse(const char* input, const char* path)
 				following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
 				in_definitions = true;
 			}
+			else if ( strstr(match, "compile-time constant expressions") )
+			{
+				following_type = REQUIRED_TYPE(TYPE_SYMBOLIC_CONSTANT);
+				in_definitions = true;
+			}
 			else if ( strstr(input, "through type definitions as follows") )
 			{
 				following_type = REQUIRED_TYPE(TYPE_ENUMERATION);
@@ -1117,10 +1142,11 @@ void parse(const char* input, const char* path)
 			in_integer_macros = true;
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			// TODO: For fmtmsg.h, grab the symbolic constant type from Type.
-			// TODO: For math.h, grab symbolic constant type from header.
-			// TODO: For pthread.h, grab compile-time constant expression type
-			//       from Initializer for Type.
+			if ( !strcmp(match, "Type") ||
+			     !strcmp(match, "Initializer for Type") )
+					type_column = in_column;
+			if ( !strcmp(match, "Double") )
+				type_from_column_header = true;
 			if ( !strcmp(match, "Name") ||
 			     !strcmp(match, "Identifier") ||
 			     !strcmp(match, "Constant") ||
@@ -1162,7 +1188,26 @@ void parse(const char* input, const char* path)
 			     want_column & (1 << in_column) &&
 			     (!declarations_used ||
 			      strcmp(declarations[declarations_used-1]->name, match) != 0) )
-				add_declaration_mask(match, following_type);
+			{
+				if ( type_from_column_header )
+				{
+					char* sig;
+					if ( asprintf(&sig, "%s %s",
+					              in_column == 1 ? "double" : "long double",
+					              match) < 0 )
+						abort();
+					add_declaration_mask(sig, following_type);
+					free(sig);
+				}
+				else
+					add_declaration_mask(match, following_type);
+			}
+			else if ( in_column == type_column )
+			{
+				free(type_from_column);
+				if ( !(type_from_column = strdup(match)) )
+					abort();
+			}
 		}
 		else if ( try_regex(&input, "^For each unsuffixed function in the +<a [^>]*><i>&lt;math\\.h&gt;</i></a> header") )
 		{
