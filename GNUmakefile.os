@@ -26,10 +26,11 @@ clean:
 	rm -rf out
 	rm -rf html
 	rm -rf tmp
+	rm -f misc/html
 
 .PHONY: distclean
 distclean: clean
 
 .PHONY: html
-html: test
-	misc/html.sh --enable-legend --html-directory=html --os-list "$(OS_LIST)" --suite-list "$(SUITE_LIST)"
+html: test misc/html
+	misc/html --os-list="$(OS_LIST)"

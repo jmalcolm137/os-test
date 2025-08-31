@@ -23,6 +23,7 @@ test: $(OUT_PATH)/uname.out $(SUITE_LIST:=-test)
 .PHONY: clean
 clean: $(SUITE_LIST:=-clean) 
 	rm -rf tmp
+	rm -f misc/html
 
 .PHONY: clean-html
 clean-html:
@@ -46,5 +47,5 @@ clean-susv5:
 distclean: clean clean-test clean-html posix-parse-clean clean-susv5
 
 .PHONY: html
-html: test
-	misc/html.sh --enable-legend --html-directory=html --suite-list "$(SUITE_LIST)"
+html: test misc/html
+	misc/html
