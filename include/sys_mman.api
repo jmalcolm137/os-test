@@ -13,7 +13,7 @@ symbolic_constant MAP_SHARED;
 [XSI|SIO] symbolic_constant MS_SYNC;
 [ML] symbolic_constant MCL_CURRENT;
 [ML] symbolic_constant MCL_FUTURE;
-symbolic_constant MAP_FAILED;
+symbolic_constant MAP_FAILED: void * MAP_FAILED;
 [ADV] symbolic_constant POSIX_MADV_DONTNEED;
 [ADV] symbolic_constant POSIX_MADV_NORMAL;
 [ADV] symbolic_constant POSIX_MADV_RANDOM;

@@ -2,7 +2,7 @@
 [XSI] symbolic_constant SHM_RDONLY;
 [XSI] symbolic_constant SHM_RND;
 [XSI] symbolic_constant SHMLBA;
-[XSI] symbolic_constant SHM_FAILED;
+[XSI] symbolic_constant SHM_FAILED: void *SHM_FAILED;
 [XSI] typedef intptr_t;
 [XSI] typedef shmatt_t;
 [XSI] struct shmid_ds;

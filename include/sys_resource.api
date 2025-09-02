@@ -3,9 +3,9 @@
 [XSI] symbolic_constant PRIO_PGRP;
 [XSI] symbolic_constant PRIO_USER;
 typedef rlim_t;
-symbolic_constant RLIM_INFINITY;
-symbolic_constant RLIM_SAVED_MAX;
-symbolic_constant RLIM_SAVED_CUR;
+symbolic_constant RLIM_INFINITY: rlim_t RLIM_INFINITY;
+symbolic_constant RLIM_SAVED_MAX: rlim_t RLIM_SAVED_MAX;
+symbolic_constant RLIM_SAVED_CUR: rlim_t RLIM_SAVED_CUR;
 [XSI] symbolic_constant RUSAGE_SELF;
 [XSI] symbolic_constant RUSAGE_CHILDREN;
 struct rlimit;

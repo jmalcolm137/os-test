@@ -1,7 +1,7 @@
 #include <semaphore.h>
 typedef sem_t;
 struct timespec;
-symbolic_constant SEM_FAILED;
+symbolic_constant SEM_FAILED: sem_t * SEM_FAILED;
 define O_CREAT;
 define O_EXCL;
 maybe_define function sem_clockwait: int sem_clockwait(sem_t *restrict, clockid_t, const struct timespec *restrict);

@@ -766,6 +766,16 @@ void parse(const char* input, const char* path)
 			in_shall_define_from = declarations_used;
 			following_type = REQUIRED_TYPE(TYPE_STRUCTURE);
 		}
+		else if ( in_dd && try_regex_match(&input, "^A value of t?y?p?e? ?<b>([^<]+)</b> ([^<]+)", &match) )
+		{
+			if ( !declarations_used )
+				abort();
+			struct declaration* declaration = declarations[declarations_used-1];
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "%s %s", match,
+			              declaration->name) < 0 )
+				abort();
+		}
 		// NOTE: Options for definitions can be declared inside <dd>. But only
 		//       if the whole definition is covered in it. There may be multiple
 		//       overlapping clauses, e.g. see TMP_MAX. Also there may be a
@@ -848,7 +858,12 @@ void parse(const char* input, const char* path)
 		          try_regex_match(&input, "^<br> ([a-zA-Z0-9_]+)", &match) )
 		{
 			in_br_definitions = true;
-			add_declaration_mask(match, following_type);
+			if ( !strcmp(match, "PTHREAD_CANCELED") )
+				add_declaration_mask("void *PTHREAD_CANCELED", following_type);
+			else if ( !strcmp(match, "PTHREAD_ONCE_INIT") )
+				add_declaration_mask("pthread_once_t PTHREAD_ONCE_INIT", following_type);
+			else
+				add_declaration_mask(match, following_type);
 		}
 		else if ( try_regex(&input, "^<br>") )
 			;
@@ -944,6 +959,28 @@ void parse(const char* input, const char* path)
 		else if ( in_shall_define && try_regex(&input, "^a declaration or definition for <i>getdate_err</i>\\. The <i>getdate_err</i> symbol shall expand to an expression of type <b>int</b>\\. It is unspecified whether <i>getdate_err</i> is a macro or an identifier declared with external linkage, and whether or not it is a modifiable lvalue\\. If a macro definition is suppressed in order to access an actual object, or a program defines an identifier with the name <i>getdate_err</i>, the behavior is undefined\\.") )
 			add_declaration_to_parent("int getdate_err",
 			                          REQUIRED_TYPE(TYPE_EXPRESSION), NULL);
+		else if ( in_shall_define && try_regex_match(&input, "^which shall have type <b>([^<]+)</b>", &match) )
+		{
+			if ( !declarations_used )
+				abort();
+			struct declaration* declaration = declarations[declarations_used-1];
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "%s %s", match,
+			              declaration->name) < 0 )
+				abort();
+			in_shall_define = false;
+			skip_sentence(&input);
+		}
+		else if ( in_shall_define && try_regex_match(&input, "^which shall evaluate to the same value as \\(\\(<b>void \\*</b>)\\(<b>intptr_t</b>\\)-1\\)", &match) )
+		{
+			if ( !declarations_used )
+				abort();
+			struct declaration* declaration = declarations[declarations_used-1];
+			free(declaration->sig);
+			if ( asprintf(&declaration->sig, "void *%s",
+			              declaration->name) < 0 )
+				abort();
+		}
 		else if ( in_shall_define && try_regex(&input, "^the ") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^, ") )
@@ -1254,7 +1291,14 @@ void parse(const char* input, const char* path)
 		else if ( in_pre && in_tt && in_functions && try_regex_match(&input, "^([^<;]+)[;\n]", &match) )
 			add_declaration_mask(match, following_type);
 		else if ( in_pre && !in_tt && in_functions && try_regex_match(&input, "^<a +href= *\"[^\"]*\"><i>([^<(]+)</i>\\(\\)</a>", &match) )
-			add_declaration_mask(match, following_type);
+		{
+			if ( !strcmp(match, "pthread_cleanup_pop") )
+				add_declaration_mask("void pthread_cleanup_pop(int)", following_type);
+			else if ( !strcmp(match, "pthread_cleanup_push") )
+				add_declaration_mask("void pthread_cleanup_push(void (*)(void*), void *)", following_type);
+			else
+				add_declaration_mask(match, following_type);
+		}
 		else if ( in_pre && in_tt && in_definitions && try_regex_match(&input, "^([^<; ]+) *\"[^\"]*\"", &match) )
 		{
 			char* sig;
@@ -1285,7 +1329,8 @@ void parse(const char* input, const char* path)
 		else if ( in_th && try_regex_match(&input, "^([^<]+)", &match) )
 		{
 			if ( !strcmp(match, "Type") ||
-			     !strcmp(match, "Initializer for Type") )
+			     !strcmp(match, "Initializer for Type") ||
+			     (!strcmp(match, "Value") && !strcmp(header, "tar.h")) )
 					type_column = in_column;
 			if ( !strcmp(match, "Double") )
 				type_from_column_header = true;
@@ -1347,7 +1392,14 @@ void parse(const char* input, const char* path)
 			else if ( in_column == type_column )
 			{
 				free(type_from_column);
-				if ( !(type_from_column = strdup(match)) )
+				const char* type = match;
+				if ( match[0] == '"' )
+					type = "char *";
+				else if ( match[0] == '\'' )
+					type = "char";
+				else if ( isdigit((unsigned char) match[0]) )
+					type = "int";
+				if ( !(type_from_column = strdup(type)) )
 					abort();
 			}
 		}
