@@ -689,7 +689,7 @@ void parse(const char* input, const char* path)
 			}
 			free(following_options);
 			if ( header_options ?
-			     asprintf(&following_options, "%s|%s", header_options,
+			     asprintf(&following_options, "%s %s", header_options,
 			              match) < 0 :
 			     !(following_options = strdup(match)) )
 				abort();
