@@ -1,4 +1,6 @@
 #include <stdio.h>
+[CX] maybe_define function asprintf: int asprintf(char **restrict, const char *restrict, ...);
+[CX] maybe_define function vasprintf: int vasprintf(char **restrict, const char *restrict, va_list);
 typedef FILE;
 typedef fpos_t;
 typedef off_t;

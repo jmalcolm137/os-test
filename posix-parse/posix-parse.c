@@ -718,7 +718,21 @@ void parse(const char* input, const char* path)
 		}
 		else if ( state == STATE_SYNOPSIS &&
 		          try_regex_match(&input, "^#include &lt;([^&]*\\.h)&gt;", &header) )
+		{
 			printf(OUTPUT_COLOR  "#include <%s>" END_COLOR "\n", header);
+			// POSIX forgot to say stdio.h declares asprintf and vasprintf.
+			// TODO: Only do this if a POSIX 2024 edition with this mistake.
+			if ( !strcmp(header, "stdio.h") )
+			{
+				char* old_options = following_options;
+				following_options = "CX";
+				int type = OPTIONAL_TYPE(TYPE_DEFINITION) |
+				           REQUIRED_TYPE(TYPE_FUNCTION);
+				add_declaration_mask("int asprintf(char **restrict, const char *restrict, ...)", type);
+				add_declaration_mask("int vasprintf(char **restrict, const char *restrict, va_list)", type);
+				following_options = old_options;
+			}
+		}
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
 		else if ( in_p && try_regex(&input, "^The <i>&lt;cpio\\.h&gt;</i> header shall define the symbolic constants needed by the <i>c_mode</i> field of the <i>cpio</i> archive format, with the names and values given in the following table:") )
