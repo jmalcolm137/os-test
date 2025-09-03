@@ -1,2 +1,2 @@
 #!/bin/sh
-${MAKE-make} clean && ${MAKE-make} test
+${MAKE-make} clean clean-test && ${MAKE-make} test
