@@ -40,7 +40,7 @@ Every suite has a `README` file in its subdirectory. You should read this file
 before running the suite to understand the consequences of running the suite.
 The list of suites is stored in `misc/suites.list`.
 
-## Running on multiple operating systems ###
+## Running on multiple operating systems ##
 
 os-test can run tests on multiple operating systems automatically. Each file in
 the `os' directory is an executable script that is run inside a fresh checkout
@@ -95,3 +95,106 @@ contents:
     host=192.0.2.01
     directory=/path/to/place/os-test
     . "$(dirname -- "$(which -- "$0")")/../os-available/ssh-template"
+
+## Cross-compilation ##
+
+Cross-compiling tests is supported, although you will still need to execute the
+tests on the host system to obtain the test results. The
+`misc/BSDmakefile.shared` and `misc/GNUmakefile.shared` files contains
+per-operating-system logic that you can use or amend, if you wish, or you can
+manually force the following variables when invoking `make`:
+
+* `OS` - The name of the host OS, as the output of `uname -s`, which is used to
+  default the following variables (except `CC`) if recognized. It controls the
+  logic in `misc/BSDmakefile.shared` and `misc/GNUmakefile.shared`. If you have
+  a new operating system not listed here, feel free to submit the logic for your
+  system. In the future, the compiler features and libraries may just be
+  detected automatically instead.
+
+* `CC` - The C compiler that runs on the build system and produces executables
+  for the host system.
+
+* `CFLAGS` - The required options to the C compiler that makes it function
+  correctly for the host system environment. Typically this will include
+  `-pthread` to turn on threading support. Warnings should be omitted as some
+  tests are compiled with `-Werror` to detect incompatible system headers and
+  false positives will cause invalid results.
+
+* `CPPFLAGS` - Additional C preprocessor options for the C compiler. This
+  variable must typically not contain any feature macros, or the test results
+  will be invalid, as the feature macros are added by the compile scripts in
+  `misc/` as needed to measure compliance.
+
+* `LDFLAGS` - The options required to link with the POSIX standard library,
+  which may only include `-lc -lpthread -lm -lrt -lxnet` or the test results
+  will be invalid. Use `EXTRA_LDFLAGS` for additional libraries.
+
+* `EXTRA_LDFLAGS` - Additional link options for non-standard libraries that are
+  required by the implementation. These could be e.g.
+  `-liconv -lcrypt -liconv -latomic` and such.
+
+A full example that cross-compiles to a new unknown operating system and forces
+all settings manaully:
+
+    make OS=MyOS CC=x86_64-myos-gcc CFLAGS='-pthread' CPPFLAGS='' \
+         LDFLAGS='-lpthread -lm -lrt' EXTRA_LDFLAGS='-latomic' all
+
+This command will produce all the compile-time results in `out/myos`. You will
+have to transfer the whole os-test directory, including `out`, to the host
+system to finish the job, and then run:
+
+    make test
+
+All the tests that are already compiled shouldn't need to be recompiled, and the
+`OS` variable shouldn't be needed since it already matches the `uname -s`
+output. Alternatively you can arrange to manually run `../misc/run.sh` on every
+test program that doesn't have a test result already if you are unable to run
+the makefile. If you're unable to execute `run.sh`, you will need to replace its
+logic somehow with your own.
+
+You can collect the test results in the `out/myos` directory afterwards:
+
+1. You can produce a html report on the host system if it's capable enough by
+   running `make html`; or
+
+2. You can transfer the tests results back to your host system in `out/myos` and
+   run `make html` to compare the test results for your build system and the
+   host system; or
+
+3. You can transfer the tests results back to your host system in `out/myos` and
+   run `make misc/html && misc/html` to just produce a report for just your host
+   system.
+
+However, note the powerful `Makefile.os` feature above, and consider automating
+the process `os/myos` script that that cross-compiles os-test, somehow transfers
+os-test into an instance of MyOS, somehow runs the tests, and somehow transfers
+the the `out` directory back to the build system.
+
+The `os-available/cross-ssh-template` example cross-compiles the tests and uses
+`ssh` to execute them and transfer the results out. Set the `cross_make`
+variable to e.g. `make OS=MyOS CC=x86_64-myos-gcc` to do the cross-compilation.
+You can make a modified copy if you wish to use another execution method.
+
+## Skipping tests ##
+
+You may experience that tests cause a panic or hang on new unknown operating
+systems that have not run os-test before. No such behaviors are known on any
+systems where os-test has published results for.
+
+If a test cause the operating system to panic, congratulations on os-test
+finding a major operating system bug. If a test hangs forever, you may have
+found a bug in the operating _and_ os-test. Please report any hangs you
+experience. We may fix bugs and/or amend tests with an appropriate timeout.
+
+You can disable tests by simply making failing test results ahead of time, and
+copying them into your results before doing a fresh test execution.
+
+    mkdir -p out.known/myos
+    echo panic > out.known/myos/foo/bar.out
+    cp -t out -R out.known/myos
+    make test
+
+The html report will show these outcomes as failures, so you don't forget about
+them. Alternatively you can delete the appropriate source files or edit the
+test source code, but this approach creates an alterate os-test that you may
+need to maintain and you risk forgetting about these tests.

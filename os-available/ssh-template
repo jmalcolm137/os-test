@@ -9,9 +9,7 @@ directory=$DIRECTORY
 EOF
   exit 1
 fi
-if [ -z "$make" ]; then
-  make=make
-fi
+make=${make-make}
 tar -cf - . |
 ssh $host "rm -rf -- \"$directory\" &&
 mkdir -p -- \"$directory\" &&

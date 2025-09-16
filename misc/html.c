@@ -1543,23 +1543,24 @@ static void report_suite(const char* suite,
 					if ( getdelim(&result, &size, '\0', result_fp) < 0 )
 						err(1, "read: %s", result_path);
 					size_t length = strlen(result);
-					if ( !has_expectations )
-					{
-						if ( length && result[length - 1] == '\n' )
-							result[length - 1] = '\0';
-						result_for_os[o] = NULL;
-						outcome_for_os[o] = outcome_parse(result);
-						if ( outcome_for_os[o] == OUTCOME_MAX )
-							errx(1, "unknown outcome: %s", result);
+					bool had_newline = length && result[length - 1] == '\n';
+					if ( had_newline )
+						result[length - 1] = '\0';
+					result_for_os[o] = NULL;
+					outcome_for_os[o] = outcome_parse(result);
+					if ( had_newline )
+						result[length - 1] = '\n';
+					if ( outcome_for_os[o] != OUTCOME_MAX )
 						free(result);
-					}
-					else
+					else if ( has_expectations )
 					{
 						result_for_os[o] = result;
 						outcome_for_os[o] =
 							classify(test, result, expectations_count,
 								     expectations_entries, expectations);
 					}
+					else
+						errx(1, "unknown outcome: %s", result);
 					struct statistics* statistics =
 						&all_statistics[option_i * oss_count + o];
 					statistics->counters[outcome_for_os[o]]++;

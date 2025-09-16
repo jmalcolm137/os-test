@@ -1,30 +1,17 @@
-TEST_SOURCES != ls | grep -E '\.c$$'
-TESTS := $(TEST_SOURCES:.c=)
-OS != uname -s
-OUT_DIRECTORY ?= ../out
-OUT_SUITE != basename "$$(pwd)"
-OUT_OS != echo "$(OS)" | tr '[:upper:]' '[:lower:]'
-OUT_PATH = $(OUT_DIRECTORY)/$(OUT_OS)/$(OUT_SUITE)
-
-.if ${OS} != SunOS
-  CFLAGS += -Wall -Wextra
-.endif
-CFLAGS += -D_GNU_SOURCE -D_ALL_SOURCE
-.if ${OS} == Haiku
-  LDFLAGS += -lnetwork
-.endif
-.if ${OS} == SunOS
-  LDFLAGS += -lsocket
-.endif
+.include "../misc/BSDmakefile.shared"
 
 .PHONY: all
 all: $(TESTS)
 
+.c:
+	../misc/compile.sh "$(CC) $(CFLAGS) $(CPPFLAGS)" $* "$(LDFLAGS)" "$(EXTRA_LDFLAGS)" "$(OS)" "$(OUT_PATH)"
+
 .PHONY: test
-test: $(TESTS)
-	mkdir -p $(OUT_PATH)
-.for TEST in $(TESTS)
-	set +e; if [ ! -e $(OUT_PATH)/$(TEST).out ]; then ./$(TEST) > $(OUT_PATH)/$(TEST).out 2>&1; CODE=$$?; if [ ! -s $(OUT_PATH)/$(TEST).out ] || [ 2 -le $$CODE ]; then echo "exit: $$CODE" >> $(OUT_PATH)/$(TEST).out; fi; fi; true
+test: $(TEST_RESULTS)
+
+.for TEST in $(TEST_SOURCES)
+$(OUT_PATH)/$(TEST:.c=.out): $(TEST:.c=)
+	../misc/run.sh $* $@
 .endfor
 
 .PHONY: clean
