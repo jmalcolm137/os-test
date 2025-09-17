@@ -13,7 +13,7 @@
 #include <endian.h>
 #endif
 #include <errno.h>
-#if !defined(__sortix__) && !defined(_AIX)
+#if !defined(__sortix__) && !defined(_AIX) && !defined(__redox__)
 #include <ifaddrs.h>
 #endif
 #include <fcntl.h>
@@ -52,7 +52,7 @@ static void sigpipe(int signum)
 __attribute__((unused))
 static in_addr_t subnet_mask_of(in_addr_t address)
 {
-#if !defined(__sortix__) && !defined(_AIX)
+#if !defined(__sortix__) && !defined(_AIX) && !defined(__redox__)
 	in_addr_t result = 0;
 	struct ifaddrs* ifa;
 	if ( getifaddrs(&ifa) < 0 )
@@ -94,7 +94,7 @@ static in_addr_t subnet_mask_of(in_addr_t address)
 __attribute__((unused))
 static int is_on_lan(in_addr_t address)
 {
-#if !defined(__sortix__) && !defined(_AIX)
+#if !defined(__sortix__) && !defined(_AIX) && !defined(__redox__)
 	int result = 0;
 	struct ifaddrs* ifa;
 	if ( getifaddrs(&ifa) < 0 )
