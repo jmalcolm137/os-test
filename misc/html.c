@@ -163,26 +163,21 @@ static int format_string(char** restrict result_ptr,
                          const char* restrict format,
                          ...)
 {
-	va_list list;
+	va_list list, list2;
 	va_start(list, format);
-	char* buffer;
-	size_t size;
-	int result = -1;
-	FILE* fp = open_memstream(&buffer, &size);
-	if ( fp )
-	{
-		result = vfprintf(fp, format, list);
-		if ( result < 0 || ferror(fp) || fflush(fp) == EOF )
-		{
-			result = -1;
-			free(buffer);
-		}
-		fclose(fp);
-		if ( 0 <= result )
-			*result_ptr = buffer;
-	}
+	va_copy(list2, list);
+	int length = vsnprintf(NULL, 0, format, list);
 	va_end(list);
-	return result;
+	char* buffer = malloc(length + 1);
+	*result_ptr = buffer;
+	if ( !buffer )
+	{
+		va_end(list2);
+		return -1;
+	}
+	length = vsnprintf(buffer, length + 1, format, list2);
+	va_end(list2);
+	return length;
 }
 
 static char* join_paths(const char* a, const char* b)
