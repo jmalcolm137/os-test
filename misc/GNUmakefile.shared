@@ -52,6 +52,9 @@ endif
 ifeq ($(OS),NetBSD)
   EXTRA_LDFLAGS += -lintl -lcrypt
 endif
+ifeq ($(OS),Redox)
+  EXTRA_LDFLAGS += -lintl -liconv
+endif
 ifeq ($(OS),Sortix)
   EXTRA_LDFLAGS += -lintl -liconv
 endif

@@ -56,6 +56,9 @@ LDFLAGS += -lm
 .if ${OS} == NetBSD
   EXTRA_LDFLAGS += -lintl -lcrypt
 .endif
+.if ${OS} == Redox
+  EXTRA_LDFLAGS += -lintl -liconv
+.endif
 .if ${OS} == Sortix
   EXTRA_LDFLAGS += -lintl -liconv
 .endif
