@@ -142,6 +142,7 @@ struct statistics
 	size_t counters[OUTCOME_MAX];
 };
 
+static bool shorten_results;
 static char* expectations_directory;
 static char* html_footer;
 static char* html_header;
@@ -858,6 +859,14 @@ static void output_results(FILE* output, const char* suite, const char* test,
 			fprintf(output, "</a>");
 		if ( result )
 		{
+			// These results otherwise make the udp suite html page too large.
+			if ( shorten_results &&
+			     strstr(result, "inet_aton might be broken") )
+				result = "RELIBC PANIC: inet_aton might be broken";
+			if ( shorten_results &&
+			     strstr(result, "setsockopt") &&
+			     strstr(result, "- unknown option") )
+				result = "setsockopt: unknown option";
 			fprintf(output, "<br>");
 			size_t i = 0;
 			while ( result[i] )
@@ -1797,6 +1806,8 @@ int main(int argc, char* argv[])
 			output_directory = argv[i+1];
 			argv[++i] = NULL;
 		}
+		else if ( !strcmp(arg, "--shorten-results") )
+			shorten_results = true;
 		else if ( !strncmp(arg, "--suites-list=", strlen("--suites-list=")) )
 			suites_list = arg + strlen("--suites-list=");
 		else if ( !strcmp(arg, "--suites-list") )
