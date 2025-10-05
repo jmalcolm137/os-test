@@ -17,3 +17,6 @@ symbolic_constant WRDE_SYNTAX;
 typedef size_t;
 maybe_define function wordexp: int wordexp(const char *restrict, wordexp_t *restrict, int);
 maybe_define function wordfree: void wordfree(wordexp_t *);
+namespace ^we_;
+namespace ^WRDE_;
+[CX] namespace _t$;

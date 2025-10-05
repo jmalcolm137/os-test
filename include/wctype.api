@@ -48,3 +48,6 @@ maybe_define function wctrans: wctrans_t wctrans(const char *);
 [CX] maybe_define function wctrans_l: wctrans_t wctrans_l(const char *, locale_t);
 maybe_define function wctype: wctype_t wctype(const char *);
 [CX] maybe_define function wctype_l: wctype_t wctype_l(const char *, locale_t);
+namespace ^is[a-z];
+namespace ^to[a-z];
+[CX] namespace _t$;

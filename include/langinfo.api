@@ -83,3 +83,4 @@ symbolic_constant CRNCYSTR;
 maybe_define function nl_langinfo: char *nl_langinfo(nl_item);
 maybe_define function nl_langinfo_l: char *nl_langinfo_l(nl_item, locale_t);
 optional include nl_types: nl_types.h;
+[CX] namespace _t$;

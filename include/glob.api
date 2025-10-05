@@ -16,3 +16,6 @@ symbolic_constant GLOB_NOMATCH;
 symbolic_constant GLOB_NOSPACE;
 maybe_define function glob: int glob(const char *restrict, int, int(*)(const char *, int), glob_t *restrict);
 maybe_define function globfree: void globfree(glob_t *);
+namespace ^gl_;
+namespace ^GLOB_;
+[CX] namespace _t$;

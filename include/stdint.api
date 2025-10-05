@@ -88,3 +88,4 @@ define UINT32_C;
 define UINT64_C;
 define INTMAX_C;
 define UINTMAX_C;
+[CX] namespace _t$;

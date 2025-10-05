@@ -16,3 +16,6 @@
 [XSI] maybe_define function dbm_open: DBM *dbm_open(const char *, int, mode_t);
 [XSI] maybe_define function dbm_store: int dbm_store(DBM *, datum, datum, int);
 [XSI] typedef mode_t;
+[XSI XSI] namespace ^dbm_;
+[XSI XSI] namespace ^DBM_;
+[XSI CX] namespace _t$;

@@ -28,3 +28,6 @@ maybe_define function tolower: int tolower(int);
 [CX] maybe_define function tolower_l: int tolower_l(int, locale_t);
 maybe_define function toupper: int toupper(int);
 [CX] maybe_define function toupper_l: int toupper_l(int, locale_t);
+namespace ^to[a-z];
+namespace ^is[a-z];
+[CX] namespace _t$;

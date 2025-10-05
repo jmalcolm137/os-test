@@ -8,3 +8,4 @@ maybe_define function strncasecmp: int strncasecmp(const char *, const char *, s
 maybe_define function strncasecmp_l: int strncasecmp_l(const char *, const char *, size_t, locale_t);
 typedef locale_t;
 typedef size_t;
+[CX] namespace _t$;

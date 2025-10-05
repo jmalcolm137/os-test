@@ -16,3 +16,5 @@ maybe_define function gettext_l: char *gettext_l(const char *, locale_t);
 maybe_define function ngettext: char *ngettext(const char *, const char *, unsigned long int);
 maybe_define function ngettext_l: char *ngettext_l(const char *, const char *, unsigned long int, locale_t);
 maybe_define function textdomain: char *textdomain(const char *);
+namespace ^TEXTDOMAINMAX$;
+[CX] namespace _t$;

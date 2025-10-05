@@ -25,3 +25,5 @@
 [XSI] symbolic_constant MM_NOMSG;
 [XSI] symbolic_constant MM_NOCON;
 [XSI] maybe_define function fmtmsg: int fmtmsg(long, const char *, int, const char *, const char *, const char *);
+[XSI XSI] namespace ^MM_;
+[XSI CX] namespace _t$;

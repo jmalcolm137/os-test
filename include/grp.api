@@ -12,3 +12,5 @@ maybe_define function getgrgid_r: int getgrgid_r(gid_t, struct group *, char *, 
 maybe_define function getgrnam: struct group *getgrnam(const char *);
 maybe_define function getgrnam_r: int getgrnam_r(const char *, struct group *, char *, size_t , struct group **);
 [XSI] maybe_define function setgrent: void setgrent(void);
+namespace ^gr_;
+[CX] namespace _t$;

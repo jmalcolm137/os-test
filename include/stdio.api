@@ -91,3 +91,5 @@ maybe_define function vsnprintf: int vsnprintf(char *restrict, size_t, const cha
 maybe_define function vsprintf: int vsprintf(char *restrict, const char *restrict, va_list);
 maybe_define function vsscanf: int vsscanf(const char *restrict, const char *restrict, va_list);
 [CX] optional include stddef: stddef.h;
+[CX] namespace _t$;
+[CX] namespace ^SEEK_;

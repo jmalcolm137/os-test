@@ -34,3 +34,4 @@ typedef suseconds_t;
 typedef time_t;
 typedef timer_t;
 typedef uid_t;
+[CX] namespace _t$;

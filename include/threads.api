@@ -44,3 +44,8 @@ maybe_define function tss_delete: void tss_delete(tss_t);
 maybe_define function tss_get: void *tss_get(tss_t);
 maybe_define function tss_set: int tss_set(tss_t, void *);
 include time: time.h;
+namespace ^cnd_[a-z];
+namespace ^mtx_[a-z];
+namespace ^thrd_[a-z];
+namespace ^tss_[a-z];
+[CX] namespace _t$;

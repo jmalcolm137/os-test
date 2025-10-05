@@ -56,6 +56,7 @@ enum type
 	TYPE_TYPE,
 	TYPE_EXPRESSION,
 	TYPE_INCLUDE,
+	TYPE_NAMESPACE,
 	TYPE_COUNT,
 	TYPE_FIRST = TYPE_DEFINITION,
 };
@@ -76,6 +77,7 @@ const char* type_names[] =
         [TYPE_TYPE] = "typedef",
         [TYPE_EXPRESSION] = "expression",
         [TYPE_INCLUDE] = "include",
+        [TYPE_NAMESPACE] = "namespace",
 };
 
 struct declaration
@@ -95,6 +97,8 @@ struct declaration
 static size_t skipped = 0;
 static size_t total = 0;
 
+static char* header = NULL;
+static char* header_options = NULL;
 static struct declaration** declarations = NULL;
 static size_t declarations_used = 0;
 static size_t parent_id = 0;
@@ -248,6 +252,8 @@ static void output_declaration(struct declaration* declaration, FILE* fp)
 	if ( declaration->type_mask == REQUIRED_TYPE(TYPE_STRUCTURE) ||
 	     declaration->type_mask == REQUIRED_TYPE(TYPE_UNION) )
 		fprintf(fp, " %s;\n", declaration->name);
+	else if ( declaration->type_mask == REQUIRED_TYPE(TYPE_NAMESPACE) )
+		fprintf(fp, " %s;\n", declaration->sig);
 	else
 	{
 	     if ( strcmp(declaration->name, declaration->sig) != 0 )
@@ -498,9 +504,8 @@ void parse(const char* input, const char* path)
 		STATE_SYNOPSIS,
 		STATE_DESCRIPTION,
 		STATE_OTHER,
+		STATE_NAMESPACE,
 	} state = STATE_HEAD;
-	char* header = NULL;
-	char* header_options = NULL;
 	char* match = NULL;
 	bool in_b = false;
 	bool in_center = false;
@@ -522,6 +527,8 @@ void parse(const char* input, const char* path)
 	size_t in_column = 0;
 	size_t want_column = 0;
 	size_t type_column = 0;
+	size_t header_column = 0;
+	bool right_header = false;
 	char* type_from_column = NULL;
 	bool type_from_column_header = false;
 	bool in_shall_define = false;
@@ -549,12 +556,41 @@ void parse(const char* input, const char* path)
 			;
 		else if ( try_regex(&input, "^<p>The characteristics of floating types are defined in terms of a model.*The floating-point model representation is provided for all values except FLT_EVAL_METHOD and FLT_ROUNDS.</p>") )
 			;
-		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*SYNOPSIS</h4>") )
+		else if ( try_regex(&input, "^<h4 class=\"mansect\"> *<a +[^>]*> *</a> *SYNOPSIS</h4>") )
 			state = STATE_SYNOPSIS;
-		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*DESCRIPTION</h4>") )
+		else if ( try_regex(&input, "^<h4 class=\"mansect\"> *<a +[^>]*> *</a> *DESCRIPTION</h4>") )
 			state = STATE_DESCRIPTION;
-		else if ( try_regex(&input, "^<h4 class=\"mansect\">.*</h4>") )
+		else if ( try_regex(&input, "^<h4> *<a +[^>]*> *</a>[^<]*The Name Space</h4>") )
+			state = STATE_NAMESPACE;
+		else if ( try_regex(&input, "^<h4 class=\"mansect\"> *<a +[^>]*> *</a>[^<]*</h4>") )
+		{
+			if ( state == STATE_DESCRIPTION || state == STATE_NAMESPACE )
+				break;
 			state = STATE_OTHER;
+		}
+		else if ( try_regex(&input, "^<h3> *<a +[^>]*> *</a>[^<]*</h3>") )
+		{
+			if ( state == STATE_DESCRIPTION || state == STATE_NAMESPACE )
+				break;
+			state = STATE_OTHER;
+		}
+		else if ( state != STATE_SYNOPSIS &&
+		          state != STATE_DESCRIPTION &&
+		          state != STATE_NAMESPACE )
+		{
+			if ( *input == '<' )
+			{
+				while ( *input && *input != '>' )
+					input++;
+				if ( *input == '>' )
+					input++;
+			}
+			else
+			{
+				while ( *input && *input != '<' )
+					input++;
+			}
+		}
 		else if ( try_regex(&input, "^<h5> *<a +[^>]*> *</a>[^<]*</h5>") )
 			in_enum_members = false, in_struct_members = false,
 			in_union_members = false, in_definitions = false,
@@ -613,7 +649,8 @@ void parse(const char* input, const char* path)
 		else if ( in_dt && try_regex(&input, "^</dt>") )
 			in_dt = false;
 		else if ( !in_table && try_regex(&input, "^<table( [^>]*)?>") )
-			in_table = true, want_column = 0;
+			in_table = true, want_column = 0, type_column = 0,
+			header_column = 0, right_header = false;
 		else if ( in_table && try_regex(&input, "^</table>") )
 			in_table = false, in_following = false, in_integer_macros = false,
 			in_type_generic = false;
@@ -816,7 +853,8 @@ void parse(const char* input, const char* path)
 		else if ( in_dt &&
 		          try_regex(&input, "^Note:") )
 			;
-		else if ( in_dt && try_regex_match(&input, "^[[{]?([^]<}]+(<i>N</i>[^]<}]+)?(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)[]}]?", &match) )
+		else if ( in_dt && state == STATE_DESCRIPTION &&
+		          try_regex_match(&input, "^[[{]?([^]<}]+(<i>N</i>[^]<}]+)?(\\(( *,? *(<i>)?[^<,]+(</i>)?)*\\))?)[]}]?", &match) )
 		{
 			if ( !ignore_dl )
 			{
@@ -1386,6 +1424,15 @@ void parse(const char* input, const char* path)
 				want_column = 1 << in_column;
 			if ( !strcmp(match, "Member") ) // Ignore this table.
 				want_column = 0;
+			if ( !strcmp(match, "Header") )
+				header_column = in_column;
+			if ( !strcmp(match, "Prefix") )
+				want_column |= 1 << in_column;
+			if ( !strcmp(match, "Suffix") )
+				want_column |= 1 << in_column;
+			// Ignore __STDC_WANT_LIB_EXT1__ table.
+			if ( want_column && !strcmp(match, "Complete Name") )
+				want_column |= 1 << in_column;
 		}
 		else if ( in_td && in_integer_macros &&
 		          try_regex_match(&input, "^([^<]+(<i>N</i>)?)", &match) )
@@ -1405,10 +1452,11 @@ void parse(const char* input, const char* path)
 			else
 				add_declaration(match, TYPE_DEFINITION);
 		}
-		else if ( in_td && !in_integer_macros &&
+		else if ( state == STATE_DESCRIPTION && in_td && !in_integer_macros &&
 		          try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( strcmp(match, "()") != 0 &&
+			if ( state == STATE_DESCRIPTION &&
+			     strcmp(match, "()") != 0 &&
 			     want_column & (1 << in_column) &&
 			     (!declarations_used ||
 			      strcmp(declarations[declarations_used-1]->name, match) != 0) )
@@ -1438,6 +1486,51 @@ void parse(const char* input, const char* path)
 					type = "int";
 				if ( !(type_from_column = strdup(type)) )
 					abort();
+			}
+		}
+		else if ( state == STATE_NAMESPACE && in_td &&
+		          in_column == header_column &&
+		          try_regex_match(&input, "^&lt;([^&]*)&gt;", &match) )
+			right_header = header && !strcmp(header, match);
+		else if ( state == STATE_NAMESPACE && in_td &&
+		          in_column == header_column &&
+		          try_regex(&input, "^ANY header") )
+			right_header = true;
+		else if ( state == STATE_NAMESPACE && in_td &&
+		          want_column & (1 << in_column) &&
+		          try_regex_match(&input, "^([^<]+)", &match) )
+		{
+			if ( right_header )
+			{
+				size_t i = 0;
+				while ( match[i] )
+				{
+					if ( match[i] == ' ' || match[i] == ',' )
+					{
+						i++;
+						continue;
+					}
+					// TODO: termios.h special cases.
+					if ( !strcmp(match + i, "(See below.)") )
+						break;
+					size_t l = strcspn(match + i, ", ");
+					char* part = strndup(match + i, l);
+					if ( !part )
+						abort();
+					char* pattern = NULL;
+					if ( (in_column == 2 &&
+					      asprintf(&pattern, "^%s", part) < 0) ||
+					     (in_column == 3 &&
+					      asprintf(&pattern, "%s$", part) < 0) ||
+					     (in_column == 4 &&
+					      asprintf(&pattern, "^%s$", part) < 0) )
+						abort();
+					// TODO: Differentiate symbol reserved and macro reserved.
+					add_declaration(pattern, TYPE_NAMESPACE);
+					free(pattern);
+					free(part);
+					i += l;
+				}
 			}
 		}
 		else if ( try_regex(&input, "^For each unsuffixed function in the +<a [^>]*><i>&lt;math\\.h&gt;</i></a> header") )
@@ -1659,7 +1752,8 @@ void parse(const char* input, const char* path)
 			add_declaration_mask("uint32_t ntohl(uint32_t)", mask);
 			add_declaration_mask("uint16_t ntohs(uint16_t)", mask);
 		}
-		else if ( state == STATE_DESCRIPTION && !in_dd )
+		else if ( (state == STATE_DESCRIPTION || state == STATE_NAMESPACE) &&
+		          !in_dd )
 		{
 			if ( in_shall_define )
 			{
@@ -1697,11 +1791,14 @@ void parse(const char* input, const char* path)
 		}
 	}
 	free(match);
+}
+
+void generate(void)
+{
 #ifndef MEANWHILE
 	for ( size_t i = 0; i < declarations_used; i++ )
 		output_declaration(declarations[i], stdout);
 #endif
-
 	char* prefix = strdup(header);
 	if ( !prefix )
 		abort();
@@ -1716,6 +1813,9 @@ void parse(const char* input, const char* path)
 	for ( size_t i = 0; i < declarations_used; i++ )
 	{
 		const struct declaration* declaration = declarations[i];
+		if ( declaration->type_mask & (OPTIONAL_TYPE(TYPE_NAMESPACE) |
+		                               REQUIRED_TYPE(TYPE_NAMESPACE)) )
+			continue;
 		if ( declaration->type_mask & (OPTIONAL_TYPE(TYPE_INCLUDE) |
 		                               REQUIRED_TYPE(TYPE_INCLUDE)) )
 		{
@@ -2011,5 +2111,6 @@ int main(int argc, char* argv[])
 {
 	for ( int i = 1; i < argc; i++ )
 		parse_path(argv[i]);
+	generate();
 	return 0;
 }

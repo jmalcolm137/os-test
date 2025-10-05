@@ -23,3 +23,5 @@ maybe_define function fesetexceptflag: int fesetexceptflag(const fexcept_t *, in
 maybe_define function fesetround: int fesetround(int);
 maybe_define function fetestexcept: int fetestexcept(int);
 maybe_define function feupdateenv: int feupdateenv(const fenv_t *);
+[CX] namespace _t$;
+namespace ^FE_[A-Z];

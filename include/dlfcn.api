@@ -14,3 +14,6 @@ maybe_define function dlclose: int dlclose(void *);
 maybe_define function dlerror: char *dlerror(void);
 maybe_define function dlopen: void *dlopen(const char *, int);
 maybe_define function dlsym: void *dlsym(void *restrict, const char *restrict);
+namespace ^RTLD_;
+namespace ^dli_;
+[CX] namespace _t$;

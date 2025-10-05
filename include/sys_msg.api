@@ -20,3 +20,7 @@
 [XSI] maybe_define function msgrcv: ssize_t msgrcv(int, void *, size_t, long, int);
 [XSI] maybe_define function msgsnd: int msgsnd(int, const void *, size_t, int);
 [XSI] include sys: sys/ipc.h;
+[XSI XSI] namespace ^msg;
+[XSI XSI] namespace ^MSG_[A-Z];
+[XSI XSI] namespace ^msg$;
+[XSI CX] namespace _t$;

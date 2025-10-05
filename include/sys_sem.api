@@ -23,3 +23,7 @@
 [XSI] maybe_define function semget: int semget(key_t, int, int);
 [XSI] maybe_define function semop: int semop(int, struct sembuf *, size_t);
 [XSI] include sys: sys/ipc.h;
+[XSI XSI] namespace ^sem;
+[XSI XSI] namespace ^SEM_;
+[XSI XSI] namespace ^sem$;
+[XSI CX] namespace _t$;

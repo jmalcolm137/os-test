@@ -4,3 +4,4 @@ define va_start;
 define va_copy;
 define va_arg;
 define va_end;
+[CX] namespace _t$;

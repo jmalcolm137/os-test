@@ -18,3 +18,5 @@ typedef uint16_t;
 typedef uint32_t;
 typedef uint64_t;
 optional include stdint: stdint.h;
+[CX] namespace _t$;
+namespace _ENDIAN$;

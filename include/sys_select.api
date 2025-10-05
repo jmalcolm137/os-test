@@ -16,3 +16,7 @@ maybe_define function pselect: int pselect(int, fd_set *restrict, fd_set *restri
 maybe_define function select: int select(int, fd_set *restrict, fd_set *restrict, fd_set *restrict, struct timeval *restrict);
 optional include signal: signal.h;
 optional include time: time.h;
+namespace ^fd_;
+namespace ^fds_;
+namespace ^FD_;
+[CX] namespace _t$;

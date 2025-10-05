@@ -39,3 +39,4 @@ define LDBL_MIN;
 define FLT_TRUE_MIN;
 define DBL_TRUE_MIN;
 define LDBL_TRUE_MIN;
+[CX] namespace _t$;

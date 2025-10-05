@@ -33,3 +33,8 @@ maybe_define function lio_listio: int lio_listio(int, struct aiocb *restrict con
 optional include fcntl: fcntl.h;
 optional include signal: signal.h;
 optional include time: time.h;
+namespace ^aio_;
+namespace ^lio_;
+namespace ^AIO_;
+namespace ^LIO_;
+[CX] namespace _t$;

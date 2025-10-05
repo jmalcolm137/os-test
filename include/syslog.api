@@ -35,3 +35,5 @@
 [XSI] maybe_define function openlog: void openlog(const char *, int, int);
 [XSI] maybe_define function setlogmask: int setlogmask(int);
 [XSI] maybe_define function syslog: void syslog(int, const char *, ...);
+[XSI XSI] namespace ^LOG_;
+[XSI CX] namespace _t$;

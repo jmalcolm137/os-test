@@ -17,3 +17,5 @@ maybe_define function inet_ntop: const char *inet_ntop(int, const void *restrict
 maybe_define function inet_pton: int inet_pton(int, const char *restrict, void *restrict);
 optional include netinet: netinet/in.h;
 optional include inttypes: inttypes.h;
+namespace ^inet_;
+[CX] namespace _t$;

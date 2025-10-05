@@ -21,3 +21,6 @@ parent struct sched_param struct_member sched_priority: int sched_priority;
 [PS] maybe_define function sched_setscheduler: int sched_setscheduler(pid_t, int, const struct sched_param *);
 maybe_define function sched_yield: int sched_yield(void);
 optional include time: time.h;
+namespace ^sched_;
+namespace ^SCHED_;
+[CX] namespace _t$;

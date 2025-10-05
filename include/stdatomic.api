@@ -85,3 +85,7 @@ maybe_define function atomic_flag_test_and_set: _Bool atomic_flag_test_and_set(v
 maybe_define function atomic_flag_test_and_set_explicit: _Bool atomic_flag_test_and_set_explicit( volatile atomic_flag *, memory_order);
 maybe_define function atomic_signal_fence: void atomic_signal_fence(memory_order);
 maybe_define function atomic_thread_fence: void atomic_thread_fence(memory_order);
+namespace ^atomic_[a-z];
+namespace ^memory_[a-z];
+[CX] namespace _t$;
+namespace ^ATOMIC_[A-Z];

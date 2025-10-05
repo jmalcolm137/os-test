@@ -61,3 +61,4 @@ define cimag;
 define conj;
 define cproj;
 define creal;
+[CX] namespace _t$;

@@ -10,3 +10,4 @@ define or;
 define or_eq;
 define xor;
 define xor_eq;
+[CX] namespace _t$;

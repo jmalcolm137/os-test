@@ -28,3 +28,6 @@
 [MSG] optional include fcntl: fcntl.h;
 [MSG] optional include signal: signal.h;
 [MSG] optional include time: time.h;
+[MSG MSG] namespace ^mq_;
+[MSG MSG] namespace ^MQ_;
+[MSG CX] namespace _t$;

@@ -78,3 +78,6 @@ define ETIMEDOUT;
 define ETXTBSY;
 define EWOULDBLOCK;
 define EXDEV;
+[CX] namespace _t$;
+namespace ^E[0-9];
+namespace ^E[A-Z];

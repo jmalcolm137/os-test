@@ -15,3 +15,5 @@ maybe_define function getpwnam_r: int getpwnam_r(const char *, struct passwd *, 
 maybe_define function getpwuid: struct passwd *getpwuid(uid_t);
 maybe_define function getpwuid_r: int getpwuid_r(uid_t, struct passwd *, char *, size_t, struct passwd **);
 [XSI] maybe_define function setpwent: void setpwent(void);
+namespace ^pw_;
+[CX] namespace _t$;

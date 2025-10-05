@@ -23,7 +23,7 @@ api-recursive: $(API_FILES)
 $(API_FILES): posix-parse $(POSIX_HTML) | ../include
 
 ../include/%.api: $(POSIX_HTML)/basedefs/%.h.html
-	./posix-parse $< > $@
+	./posix-parse $< $(POSIX_HTML)/functions/V2_chap02.html > $@
 
 .PHONY: clean
 clean:

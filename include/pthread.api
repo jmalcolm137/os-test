@@ -144,3 +144,6 @@ maybe_define maybe_function pthread_cleanup_pop: void pthread_cleanup_pop(int);
 maybe_define maybe_function pthread_cleanup_push: void pthread_cleanup_push(void (*)(void*), void *);
 include sched: sched.h;
 include time: time.h;
+namespace ^pthread_;
+namespace ^PTHREAD_;
+[CX] namespace _t$;

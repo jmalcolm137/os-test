@@ -128,3 +128,6 @@ define NL_SETMAX;
 define NL_TEXTMAX;
 define NSIG_MAX;
 [XSI] define NZERO;
+namespace _MAX$;
+namespace _MIN$;
+[CX] namespace _t$;

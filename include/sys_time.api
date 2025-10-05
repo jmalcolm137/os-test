@@ -11,3 +11,5 @@
 [XSI] maybe_define function select: int select(int, fd_set *restrict, fd_set *restrict, fd_set *restrict, struct timeval *restrict);
 [XSI] maybe_define function utimes: int utimes(const char *, const struct timeval [2]);
 [XSI] optional include sys: sys/select.h;
+[XSI XSI] namespace ^tv_;
+[XSI CX] namespace _t$;

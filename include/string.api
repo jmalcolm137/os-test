@@ -40,3 +40,7 @@ maybe_define function strtok: char *strtok(char *restrict, const char *restrict)
 maybe_define function strxfrm: size_t strxfrm(char *restrict, const char *restrict, size_t);
 [CX] maybe_define function strxfrm_l: size_t strxfrm_l(char *restrict, const char *restrict, size_t, locale_t);
 [CX] optional include stddef: stddef.h;
+namespace ^str[a-z];
+namespace ^mem[a-z];
+namespace ^wcs[a-z];
+[CX] namespace _t$;

@@ -48,3 +48,5 @@ maybe_define function localeconv: struct lconv *localeconv(void);
 [CX] maybe_define function newlocale: locale_t newlocale(int, const char *, locale_t);
 maybe_define function setlocale: char *setlocale(int, const char *);
 [CX] maybe_define function uselocale: locale_t uselocale (locale_t);
+[CX] namespace _t$;
+namespace ^LC_[A-Z];

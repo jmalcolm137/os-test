@@ -22,3 +22,7 @@
 [XSI] maybe_define function shmdt: int shmdt(const void *);
 [XSI] maybe_define function shmget: int shmget(key_t, size_t, int);
 [XSI] include sys: sys/ipc.h;
+[XSI XSI] namespace ^shm;
+[XSI XSI] namespace ^SHM[A-Z];
+[XSI XSI] namespace ^SHM_[A-Z];
+[XSI CX] namespace _t$;

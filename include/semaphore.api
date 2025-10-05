@@ -17,3 +17,6 @@ maybe_define function sem_unlink: int sem_unlink(const char *);
 maybe_define function sem_wait: int sem_wait(sem_t *);
 optional include fcntl: fcntl.h;
 optional include time: time.h;
+namespace ^sem_;
+namespace ^SEM_;
+[CX] namespace _t$;

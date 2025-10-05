@@ -6,3 +6,5 @@ parent struct utsname struct_member release: char release[];
 parent struct utsname struct_member version: char version[];
 parent struct utsname struct_member machine: char machine[];
 maybe_define function uname: int uname(struct utsname *);
+namespace ^uts_;
+[CX] namespace _t$;

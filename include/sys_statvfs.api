@@ -17,3 +17,6 @@ symbolic_constant ST_RDONLY;
 symbolic_constant ST_NOSUID;
 maybe_define function fstatvfs: int fstatvfs(int, struct statvfs *);
 maybe_define function statvfs: int statvfs(const char *restrict, struct statvfs *restrict);
+namespace ^f_;
+namespace ^ST_;
+[CX] namespace _t$;

@@ -109,3 +109,5 @@ maybe_define function wctomb: int wctomb(char *, wchar_t);
 [CX] optional include math: math.h;
 [CX] optional include stddef: stddef.h;
 [CX] optional include sys: sys/wait.h;
+namespace ^str[a-z];
+[CX] namespace _t$;

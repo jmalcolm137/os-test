@@ -43,3 +43,5 @@
 [XSI] define S_TYPEISSHM: S_TYPEISSHM(buf);
 [XSI TYM] define S_TYPEISTMO: S_TYPEISTMO(buf);
 [XSI] optional include sys: sys/stat.h;
+[XSI XSI] namespace ^FTW;
+[XSI CX] namespace _t$;

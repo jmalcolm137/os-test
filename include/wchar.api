@@ -94,3 +94,5 @@ maybe_define function wmemmove: wchar_t *wmemmove(wchar_t *, const wchar_t *, si
 maybe_define function wmemset: wchar_t *wmemset(wchar_t *, wchar_t, size_t);
 maybe_define function wprintf: int wprintf(const wchar_t *restrict, ...);
 maybe_define function wscanf: int wscanf(const wchar_t *restrict, ...);
+namespace ^wcs[a-z];
+[CX] namespace _t$;

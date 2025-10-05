@@ -371,3 +371,5 @@ optional include fcntl: fcntl.h;
 optional include stddef: stddef.h;
 optional include stdint: stdint.h;
 optional include stdio: stdio.h;
+[CX] namespace _t$;
+namespace ^SEEK_;

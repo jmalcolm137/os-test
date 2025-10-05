@@ -36,3 +36,6 @@ maybe_define function rewinddir: void rewinddir(DIR *);
 maybe_define function scandir: int scandir(const char *, struct dirent ***, int (*)(const struct dirent *), int (*)(const struct dirent **, const struct dirent **));
 [XSI] maybe_define function seekdir: void seekdir(DIR *, long);
 [XSI] maybe_define function telldir: long telldir(DIR *);
+namespace ^d_;
+namespace ^DT_;
+[CX] namespace _t$;

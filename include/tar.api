@@ -24,3 +24,4 @@ symbolic_constant TGEXEC: int TGEXEC;
 symbolic_constant TOREAD: int TOREAD;
 symbolic_constant TOWRITE: int TOWRITE;
 symbolic_constant TOEXEC: int TOEXEC;
+[CX] namespace _t$;

@@ -164,3 +164,6 @@ maybe_define function strtoimax: intmax_t strtoimax(const char *restrict, char *
 maybe_define function strtoumax: uintmax_t strtoumax(const char *restrict, char **restrict, int);
 maybe_define function wcstoimax: intmax_t wcstoimax(const wchar_t *restrict, wchar_t **restrict, int);
 maybe_define function wcstoumax: uintmax_t wcstoumax(const wchar_t *restrict, wchar_t **restrict, int);
+[CX] namespace _t$;
+namespace ^PRI[Xa-z];
+namespace ^SCN[Xa-z];

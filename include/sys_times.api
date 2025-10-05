@@ -6,3 +6,5 @@ parent struct tms struct_member tms_cutime: clock_t tms_cutime;
 parent struct tms struct_member tms_cstime: clock_t tms_cstime;
 typedef clock_t;
 maybe_define function times: clock_t times(struct tms *);
+namespace ^tms_;
+[CX] namespace _t$;

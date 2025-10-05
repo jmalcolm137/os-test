@@ -80,3 +80,6 @@ maybe_define function stat: int stat(const char *restrict, struct stat *restrict
 maybe_define function umask: mode_t umask(mode_t);
 maybe_define function utimensat: int utimensat(int, const char *, const struct timespec [2], int);
 optional include time: time.h;
+namespace ^st_;
+[CX] namespace _t$;
+namespace ^S_;

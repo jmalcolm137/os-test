@@ -92,3 +92,7 @@ maybe_define function openat: int openat(int, const char *, int, ...);
 [ADV] maybe_define function posix_fallocate: int posix_fallocate(int, off_t, off_t);
 optional include sys: sys/stat.h;
 optional include unistd: unistd.h;
+namespace ^l_;
+[CX] namespace _t$;
+namespace ^F_;
+namespace ^O_;

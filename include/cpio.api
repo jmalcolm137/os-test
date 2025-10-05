@@ -20,3 +20,4 @@ symbolic_constant C_ISCTG;
 symbolic_constant C_ISLNK;
 symbolic_constant C_ISSOCK;
 symbolic_constant MAGIC: const char *MAGIC;
+[CX] namespace _t$;

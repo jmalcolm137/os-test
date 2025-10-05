@@ -73,3 +73,4 @@ maybe_define function ctanh: double complex ctanh(double complex);
 maybe_define function ctanhf: float complex ctanhf(float complex);
 maybe_define function ctanhl: long double complex ctanhl(long double complex);
 maybe_define function ctanl: long double complex ctanl(long double complex);
+[CX] namespace _t$;

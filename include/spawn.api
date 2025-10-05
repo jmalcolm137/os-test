@@ -37,3 +37,4 @@
 [SPN] maybe_define function posix_spawnp: int posix_spawnp(pid_t *restrict, const char *restrict, const posix_spawn_file_actions_t *restrict, const posix_spawnattr_t *restrict, char *const [restrict], char *const [restrict]);
 [SPN] optional include sched: sched.h;
 [SPN] optional include signal: signal.h;
+[SPN CX] namespace _t$;

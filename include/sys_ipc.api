@@ -17,3 +17,9 @@
 [XSI] symbolic_constant IPC_SET;
 [XSI] symbolic_constant IPC_STAT;
 [XSI] maybe_define function ftok: key_t ftok(const char *, int);
+[XSI XSI] namespace ^ipc_;
+[XSI XSI] namespace ^IPC_;
+[XSI XSI] namespace ^key$;
+[XSI XSI] namespace ^pad$;
+[XSI XSI] namespace ^seq$;
+[XSI CX] namespace _t$;
