@@ -1094,6 +1094,7 @@ void parse(const char* input, const char* path)
 			add_declaration_to_parent("preorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
 			add_declaration_to_parent("postorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
 			add_declaration_to_parent("endorder", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
+			add_declaration_to_parent("leaf", REQUIRED_TYPE(TYPE_ENUMERATION_MEMBER), "VISIT");
 		}
 		else if ( in_shall_define &&
 		          try_regex(&input, "^\\(?as +(described|defined) +in +<a( [^>]*)?> *<i> *(&lt;)?\\)? *") )
