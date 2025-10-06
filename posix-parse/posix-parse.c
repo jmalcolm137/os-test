@@ -850,7 +850,22 @@ void parse(const char* input, const char* path)
 				}
 				else
 					add_declaration_mask(match, following_type);
-				if ( !strcmp(match, "imaxdiv_t") )
+				if ( !strcmp(match, "div_t") )
+				{
+					add_member("int quot", TYPE_STRUCTURE_MEMBER);
+					add_member("int rem", TYPE_STRUCTURE_MEMBER);
+				}
+				else if ( !strcmp(match, "ldiv_t") )
+				{
+					add_member("long quot", TYPE_STRUCTURE_MEMBER);
+					add_member("long rem", TYPE_STRUCTURE_MEMBER);
+				}
+				else if ( !strcmp(match, "lldiv_t") )
+				{
+					add_member("long long quot", TYPE_STRUCTURE_MEMBER);
+					add_member("long long rem", TYPE_STRUCTURE_MEMBER);
+				}
+				else if ( !strcmp(match, "imaxdiv_t") )
 				{
 					add_member("intmax_t quot", TYPE_STRUCTURE_MEMBER);
 					add_member("intmax_t rem", TYPE_STRUCTURE_MEMBER);
