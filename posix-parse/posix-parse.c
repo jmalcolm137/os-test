@@ -735,6 +735,13 @@ void parse(const char* input, const char* path)
 				add_declaration_mask("int vasprintf(char **restrict, const char *restrict, va_list)", type);
 				following_options = old_options;
 			}
+			// POSIX-1.2024 updated to C17 but forgot to add static_assert to
+			// <assert.h>.
+			if ( !strcmp(header, "assert.h") )
+			{
+				// TODO: Don't add static_assert when parsing older versions.
+				add_declaration("static_assert", TYPE_DEFINITION);
+			}
 		}
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
 			skip_sentence(&input);
