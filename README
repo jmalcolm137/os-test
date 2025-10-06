@@ -133,11 +133,17 @@ manually force the following variables when invoking `make`:
   required by the implementation. These could be e.g.
   `-liconv -lcrypt -liconv -latomic` and such.
 
+The `CC_FOR_BUILD`, `CFLAGS_FOR_BUILD`, `CPPFLAGS_FOR_BUILD`, and
+`LDFLAGS_FOR_BUILD` variables are used to compile programs that run on the
+current machine in order to process test results.
+
 A full example that cross-compiles to a new unknown operating system and forces
-all settings manaully:
+all settings manually:
 
     make OS=MyOS CC=x86_64-myos-gcc CFLAGS='-pthread' CPPFLAGS='' \
-         LDFLAGS='-lpthread -lm -lrt' EXTRA_LDFLAGS='-latomic' all
+         LDFLAGS='-lpthread -lm -lrt' EXTRA_LDFLAGS='-latomic' \
+         CC_FOR_BUILD=cc CFLAGS_FOR_BUILD=pthread CPPFLAGS_FOR_BUILD= \
+         LDFLAGS_FOR_BUILD= all
 
 This command will produce all the compile-time results in `out/myos`. You will
 have to transfer the whole os-test directory, including `out`, to the host

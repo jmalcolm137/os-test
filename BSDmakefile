@@ -4,6 +4,11 @@ OUT_DIRECTORY ?= out
 OUT_OS != echo "$(OS)" | tr '[:upper:]' '[:lower:]'
 OUT_PATH = $(OUT_DIRECTORY)/$(OUT_OS)
 
+CC_FOR_BUILD ?= $(CC)
+CFLAGS_FOR_BUILD ?= $(CFLAGS)
+CPPFLAGS_FOR_BUILD ?= $(CPPFLAGS)
+LDFLAGS_FOR_BUILD ?= $(LDFLAGS) $(EXTRA_LDFLAGS)
+
 .PHONY: all
 all: $(SUITE_LIST:=-all)
 
@@ -57,6 +62,9 @@ clean-susv5:
 
 .PHONY: distclean
 distclean: clean clean-test clean-html posix-parse-clean clean-susv5
+
+misc/html: misc/html.c
+	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) misc/html.c -o $@ $(LDFLAGS_FOR_BUILD)
 
 .PHONY: html
 html: test misc/html

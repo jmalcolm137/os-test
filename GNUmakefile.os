@@ -1,6 +1,11 @@
 OS_LIST := $(shell ls os)
 SUITE_LIST := $(shell cat misc/suites.list)
 
+CC_FOR_BUILD ?= $(CC)
+CFLAGS_FOR_BUILD ?= $(CFLAGS)
+CPPFLAGS_FOR_BUILD ?= $(CPPFLAGS)
+LDFLAGS_FOR_BUILD ?= $(LDFLAGS) $(EXTRA_LDFLAGS)
+
 .PHONY: all
 all: test
 
@@ -30,6 +35,9 @@ clean:
 
 .PHONY: distclean
 distclean: clean
+
+misc/html: misc/html.c
+	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) misc/html.c -o $@ $(LDFLAGS_FOR_BUILD)
 
 .PHONY: html
 html: test misc/html
