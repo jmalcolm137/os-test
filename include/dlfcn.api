@@ -1,4 +1,5 @@
 #include <dlfcn.h>
+typedef Dl_info;
 typedef Dl_info_t;
 parent Dl_info_t struct_member dli_fname: const char *dli_fname;
 parent Dl_info_t struct_member dli_fbase: void *dli_fbase;

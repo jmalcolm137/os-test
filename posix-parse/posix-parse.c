@@ -541,7 +541,6 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool in_unistd_options = false;
 	bool ignore_dl = false;
-	// TODO: <dlfcn.h> Dl_info_t was typo'd.
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -741,6 +740,13 @@ void parse(const char* input, const char* path)
 			{
 				// TODO: Don't add static_assert when parsing older versions.
 				add_declaration("static_assert", TYPE_DEFINITION);
+			}
+			// Unfortunately POSIX typo'd DL_ifno to DL_info_t and now both
+			// exists. https://www.austingroupbugs.net/view.php?id=1847
+			if ( !strcmp(header, "dlfcn.h") )
+			{
+				// TODO: Don't add Dl_info when parsing older versions.
+				add_declaration("Dl_info", TYPE_TYPE);
 			}
 		}
 		else if ( in_p && try_regex(&input, "^The <i>&lt;(langinfo|limits|regex|stdarg|stdint|termios|sys/stat|unistd|wordexp)\\.h&gt;</i> header (shall contain|defines miscellaneous|shall define macros and symbolic constants for|shall declare sets of integer types[^.]*\\.|shall define the (symbolic constants (used|needed)|structures and symbolic constants|structure of the data))") )
