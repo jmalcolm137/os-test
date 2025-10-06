@@ -8,6 +8,7 @@ typedef once_flag;
 typedef thrd_t;
 typedef tss_t;
 typedef thrd_start_t;
+typedef tss_dtor_t;
 [CX] typedef thrd_t;
 enum_member mtx_plain;
 enum_member mtx_recursive;

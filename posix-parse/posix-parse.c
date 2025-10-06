@@ -961,6 +961,8 @@ void parse(const char* input, const char* path)
 			add_declaration("S_TYPEISTMO(buf)", TYPE_DEFINITION);
 			following_options = old_options;
 		}
+		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
+			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^as the[^.:]*") )
 			;
 		else if ( in_shall_define && try_regex(&input, "^the structures and symbolic constants") )
@@ -1038,8 +1040,6 @@ void parse(const char* input, const char* path)
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as )?(a )?(struct|structures?)") )
 			apply_shall_define_type(TYPE_STRUCTURE);
-		else if ( in_shall_define && try_regex(&input, "^as the function pointer type <b>[^>]+</b>") )
-			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^(as a )?(un)?signed integer type") )
 			apply_shall_define_type(TYPE_TYPE);
 		else if ( in_shall_define && try_regex(&input, "^via <b>typedef</b>") )
