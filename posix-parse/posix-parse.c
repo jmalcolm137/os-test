@@ -1261,6 +1261,11 @@ void parse(const char* input, const char* path)
 			                 OPTIONAL_TYPE(TYPE_DEFINITION);
 			in_functions = true;
 		}
+		else if ( try_regex(&input, "^The following external variables? shall be defined[.:]") )
+		{
+			following_type = REQUIRED_TYPE(TYPE_EXTERNAL);
+			in_variables = true;
+		}
 		else if ( try_regex(&input, "^The following shall be defined as (a macro|macros)[.:]") )
 		{
 			following_type = REQUIRED_TYPE(TYPE_DEFINITION);

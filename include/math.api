@@ -244,3 +244,4 @@ maybe_define function truncl: long double truncl(long double);
 [XSI] maybe_define function y0: double y0(double);
 [XSI] maybe_define function y1: double y1(double);
 [XSI] maybe_define function yn: double yn(int, double);
+[XSI] external signgam: int signgam;
