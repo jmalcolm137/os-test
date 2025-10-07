@@ -10,6 +10,7 @@ TEST_ERRORS := $(addprefix $(OUT_PATH)/,$(TEST_SOURCES:.c=.err))
 
 LDFLAGS =
 EXTRA_LDFLAGS =
+STD_C17 = -std=c17
 
 LDFLAGS += -lm
 ifneq ($(OS),Minix)
@@ -48,6 +49,7 @@ ifeq ($(OS),Linux)
 endif
 ifeq ($(OS),Minix)
   EXTRA_LDFLAGS += -lintl
+  STD_C17 = -std=c11
 endif
 ifeq ($(OS),NetBSD)
   EXTRA_LDFLAGS += -lintl -lcrypt

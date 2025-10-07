@@ -1,6 +1,7 @@
 include
 io
 malloc
+namespace
 process
 pty
 signal

@@ -14,6 +14,7 @@ TEST_ERRORS := $(TEST_ERRORS) $(OUT_PATH)/$(TEST:.c=.err)
 
 LDFLAGS =
 EXTRA_LDFLAGS =
+STD_C17 = -std=c17
 
 LDFLAGS += -lm
 .if ${OS} != Minix
@@ -52,6 +53,7 @@ LDFLAGS += -lm
 .endif
 .if ${OS} == Minix
   EXTRA_LDFLAGS += -lintl
+  STD_C17 = -std=c11
 .endif
 .if ${OS} == NetBSD
   EXTRA_LDFLAGS += -lintl -lcrypt

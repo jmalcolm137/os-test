@@ -51,6 +51,7 @@ enum outcome
 	COMPILE_ERROR,
 	INCOMPATIBLE,
 	MISSING_HEADER,
+	POLLUTION,
 	UNDECLARED,
 	UNDEFINED,
 	UNKNOWN_TYPE,
@@ -71,6 +72,7 @@ static const char* outcome_names[OUTCOME_MAX] =
 	[COMPILE_ERROR] = "compile_error",
 	[INCOMPATIBLE] = "incompatible",
 	[MISSING_HEADER] = "missing_header",
+	[POLLUTION] = "pollution",
 	[UNDECLARED] = "undeclared",
 	[UNDEFINED] = "undefined",
 	[UNKNOWN_TYPE] = "unknown_type",
@@ -150,6 +152,7 @@ static char* html_index;
 static char* html_introduction;
 static char* html_legend;
 static char* html_legend_include;
+static char* html_legend_namespace;
 static char* html_legend_overview;
 static char* os_directory;
 static char* output_directory;
@@ -487,6 +490,16 @@ static void output_legend_include(FILE* output, const char* suite)
 	char* data = read_text_file(html_legend_include);
 	if ( !data )
 		err(1, "%s", html_legend_include);
+	fputs(data, output);
+	free(data);
+}
+
+static void output_legend_namespace(FILE* output, const char* suite)
+{
+	(void) suite;
+	char* data = read_text_file(html_legend_namespace);
+	if ( !data )
+		err(1, "%s", html_legend_namespace);
 	fputs(data, output);
 	free(data);
 }
@@ -1483,6 +1496,8 @@ static void report_suite(const char* suite,
 	output_title(output, suite);
 	if ( has_expectations )
 		output_legend(output, suite);
+	else if ( !strcmp(suite, "namespace") )
+		output_legend_namespace(output, suite);
 	else
 		output_legend_include(output, suite);
 	output_section(output, suite);
@@ -1768,6 +1783,16 @@ int main(int argc, char* argv[])
 			html_legend_include = argv[i+1];
 			argv[++i] = NULL;
 		}
+		else if ( !strncmp(arg, "--html-legend-namespace=",
+		          strlen("--html-legend-namespace=")) )
+			html_legend_namespace = arg + strlen("--html-legend-namespace=");
+		else if ( !strcmp(arg, "--html-legend-namespace") )
+		{
+			if ( i + 1 == argc )
+				errx(125, "option '%s' requires an argument", arg);
+			html_legend_namespace = argv[i+1];
+			argv[++i] = NULL;
+		}
 		else if ( !strncmp(arg, "--html-legend-overview=",
 		          strlen("--html-legend-overview=")) )
 			html_legend_overview = arg + strlen("--html-legend-overview=");
@@ -1858,11 +1883,13 @@ int main(int argc, char* argv[])
 		html_legend = join_paths(misc_path, "legend.html");
 	if ( !html_legend_include )
 		html_legend_include = join_paths(misc_path, "legend.include.html");
+	if ( !html_legend_namespace )
+		html_legend_namespace = join_paths(misc_path, "legend.namespace.html");
 	if ( !html_legend_overview )
 		html_legend_overview = join_paths(misc_path, "legend.overview.html");
 	if ( !os_directory || !output_directory || !os_directory || !html_footer ||
 	     !html_header || !html_legend || !html_legend_include ||
-	     !html_legend_overview )
+	     !html_legend_namespace || !html_legend_overview )
 		err(1, "malloc");
 
 	// Determine the list of operating systems to report results for.
