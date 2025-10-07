@@ -21,6 +21,7 @@
 
 #include <ctype.h>
 #include <err.h>
+#include <errno.h>
 #include <libgen.h>
 #include <regex.h>
 #include <stdbool.h>
@@ -1806,10 +1807,45 @@ void generate(void)
 	for ( size_t i = 0; prefix[i]; i++ )
 		if ( prefix[i] == '/' )
 			prefix[i] = '_';
-	char* real_prefix;
-	if ( asprintf(&real_prefix, "../include/%s", prefix) < 0 )
+	if ( mkdir("../namespace", 0777) < 0 && errno != EEXIST )
+		err(1, "../namespace");
+	for ( int xsi = 0; xsi < 2; xsi++ )
+	{
+		bool actually_xsi = false;
+		if ( header_options && strcmp(header_options, "CX") != 0 )
+			actually_xsi = !strcmp(header_options, "XSI") ||
+			               strstr(header_options, "XSI ");
+		if ( actually_xsi )
+			continue;
+		const char* options = actually_xsi || !xsi ? header_options : "XSI";
+		const char* suffix = xsi ? "-xsi" : "";
+		char* namespace_test;
+		if ( asprintf(&namespace_test, "../namespace/%s%s.c",
+		              prefix, suffix) < 0 )
+			abort();
+		FILE* fp = fopen(namespace_test, "w");
+		if ( !fp )
+			err(1, "%s", namespace_test);
+		if ( options )
+			fprintf(fp, "/*[%s]*/\n", options);
+		if ( xsi )
+		{
+			fprintf(fp, "#if 202405L <= _POSIX_C_SOURCE\n");
+			fprintf(fp, "#define _XOPEN_SOURCE 800\n");
+			fprintf(fp, "#elif 200809L <= _POSIX_C_SOURCE\n");
+			fprintf(fp, "#define _XOPEN_SOURCE 700\n");
+			fprintf(fp, "#endif\n");
+		}
+		fprintf(fp, "#include <%s>\n", header);
+		if ( ferror(fp) || fflush(fp) == EOF )
+			err(1, "write: %s", namespace_test);
+		fclose(fp);
+		free(namespace_test);
+	}
+	char* include_prefix;
+	if ( asprintf(&include_prefix, "../include/%s", prefix) < 0 )
 		abort();
-	mkdir(real_prefix, 0777);
+	mkdir(include_prefix, 0777);
 	for ( size_t i = 0; i < declarations_used; i++ )
 	{
 		const struct declaration* declaration = declarations[i];
@@ -1832,9 +1868,9 @@ void generate(void)
 		// TODO: Case sensitive collision of nan and NAN
 		char* path;
 		if ( (declaration->parent ?
-		      asprintf(&path, "%s/%s-%s.c", real_prefix, declaration->parent,
+		      asprintf(&path, "%s/%s-%s.c", include_prefix, declaration->parent,
 		               unique) :
-		      asprintf(&path, "%s/%s.c", real_prefix, unique) ) < 0 )
+		      asprintf(&path, "%s/%s.c", include_prefix, unique) ) < 0 )
 			abort();
 		for ( size_t i = 0; path[i]; i++ )
 			if ( path[i] == ' ' || path[i] == '{' || path[i] == '}' )
