@@ -836,7 +836,8 @@ void parse(const char* input, const char* path)
 		//       nested dd inside the options.
 		else if ( in_dd && try_regex_match(&input, "^([^<]+)", &match) )
 		{
-			if ( in_unistd_options && !following_options &&
+			if ( in_unistd_options &&
+			     (!following_options || !strcmp(following_options, "OB")) &&
 			     !strstr(match, "This symbol shall always be") &&
 			     !strstr(match, "This symbol shall be defined") &&
 			     !strstr(match, "The use of") )

@@ -1,3 +1,4 @@
+/*optional*/
 /*[OB]*/
 #include <unistd.h>
 #ifndef _POSIX_V7_LP64_OFF64
