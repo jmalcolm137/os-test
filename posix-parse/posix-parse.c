@@ -17,6 +17,11 @@
  * Parse POSIX html header definitions into machine readable data.
  */
 
+// TODO: WEXITSTATUS and friends are macros with parameters
+// TODO: stdbool issues on C23
+// TODO: posix 2024 blog post timespec_get and CMPLX{,F,L} is new
+// TODO: CLOCKS_PER_SEC is not XSI
+
 #include <sys/stat.h>
 
 #include <ctype.h>
