@@ -51,6 +51,9 @@ LDFLAGS += -lm
 .if ${OS} == Linux
   EXTRA_LDFLAGS += -lcrypt -latomic
 .endif
+.if ${OS} == Managarm
+  EXTRA_LDFLAGS += -lintl -liconv
+.endif
 .if ${OS} == Minix
   EXTRA_LDFLAGS += -lintl
   STD_C17 = -std=c11

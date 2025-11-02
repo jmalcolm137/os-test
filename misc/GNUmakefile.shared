@@ -47,6 +47,9 @@ endif
 ifeq ($(OS),Linux)
   EXTRA_LDFLAGS += -lcrypt -latomic
 endif
+ifeq ($(OS),Managarm)
+  EXTRA_LDFLAGS += -lintl -liconv
+endif
 ifeq ($(OS),Minix)
   EXTRA_LDFLAGS += -lintl
   STD_C17 = -std=c11
