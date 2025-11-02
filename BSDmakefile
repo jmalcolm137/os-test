@@ -40,6 +40,11 @@ clean: $(SUITE_LIST:=-clean)
 clean-html:
 	rm -rf html
 
+.PHONY: clean-json
+clean-json:
+	rm -rf os-test.json
+	rm -rf os-test.jsonl
+
 .for SUITE in $(SUITE_LIST) posix-parse
 .PHONY: $(SUITE)-clean
 $(SUITE)-clean:
@@ -61,7 +66,7 @@ clean-susv5:
 	rm -rf susv5.tgz susv5-html
 
 .PHONY: distclean
-distclean: clean clean-test clean-html posix-parse-clean clean-susv5
+distclean: clean clean-test clean-html clean-json posix-parse-clean clean-susv5
 
 misc/html: misc/html.c
 	$(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) misc/html.c -o $@ $(LDFLAGS_FOR_BUILD)
@@ -69,3 +74,15 @@ misc/html: misc/html.c
 .PHONY: html
 html: test misc/html
 	misc/html
+
+.PHONY: json
+json: os-test.json
+
+os-test.json: test misc/html
+	misc/html --format=json --output=os-test.json
+
+.PHONY: jsonl
+jsonl: os-test.jsonl
+
+os-test.jsonl: test misc/html
+	misc/html --format=jsonl --output=os-test.jsonl

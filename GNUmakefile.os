@@ -32,6 +32,8 @@ clean:
 	rm -rf html
 	rm -rf tmp
 	rm -f misc/html
+	rm -f os-test.json
+	rm -f os-test.jsonl
 
 .PHONY: distclean
 distclean: clean
@@ -42,3 +44,15 @@ misc/html: misc/html.c
 .PHONY: html
 html: test misc/html
 	misc/html --os-list="$(OS_LIST)"
+
+.PHONY: json
+json: os-test.json
+
+os-test.json: test misc/html
+	misc/html --format=json --output=os-test.json
+
+.PHONY: jsonl
+jsonl: os-test.jsonl
+
+os-test.jsonl: test misc/html
+	misc/html --format=jsonl --output=os-test.jsonl

@@ -30,6 +30,11 @@ These makefile targets are available:
 * `html` - compile and run the tests as needed and then generate a
   `html/index.html` tree of reports containing the test results and scores.
 
+* `json` - compile and run the tests as needed and then generate a
+  `os-test.json` in the json format report containing the test results.
+
+* `jsonl` - like `json` but in json lines format.
+
 Every test foo in suite bar is a file called bar/foo.c, which is compiled to
 bar/foo, and the test outcome is stored in bar/foo.out. The test expectations
 are the files bar.expect/foo.*, where the special expectations
@@ -72,6 +77,11 @@ These makefile targets are available:
 
 * `html` - run the tests on every operating system and generate a
   `html/index.html` tree of reports containing the test results and scores.
+
+* `json` - run the tests on every operating system and generate a
+  `os-test.json` in the json format report containing the test results.
+
+* `jsonl` - like `json` but in json lines format.
 
 The `os-available` directory contains a `local` operating system that simply
 runs the testcases on the local operating system.

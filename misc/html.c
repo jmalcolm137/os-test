@@ -154,8 +154,11 @@ static char* html_legend;
 static char* html_legend_include;
 static char* html_legend_namespace;
 static char* html_legend_overview;
+static bool json_had_output = false;
+static bool json_lines = false;
 static char* os_directory;
 static char* output_directory;
+static char* output_file;
 static char* suites_directory;
 
 static char** oss;
@@ -333,24 +336,6 @@ static enum judgement judge(enum outcome outcome)
 	}
 }
 
-static void output_header(FILE* output)
-{
-	char* data = read_text_file(html_header);
-	if ( !data )
-		err(1, "%s", html_header);
-	fputs(data, output);
-	free(data);
-}
-
-static void output_footer(FILE* output)
-{
-	char* data = read_text_file(html_footer);
-	if ( !data )
-		err(1, "%s", html_footer);
-	fputs(data, output);
-	free(data);
-}
-
 static void json_output_string(FILE* output, const char* string)
 {
 	if ( !string )
@@ -373,11 +358,89 @@ static void json_output_string(FILE* output, const char* string)
 	fputc('"', output);
 }
 
+static void json_output_header(FILE* output)
+{
+	(void) output;
+}
+
+static void json_output_footer(FILE* output)
+{
+	(void) output;
+}
+
+static void json_output_title(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_introduction(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_legend(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_legend_include(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_legend_namespace(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_legend_overview(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_suites(FILE* output, const char* suite,
+                               const char* const* subsuites,
+                               size_t subsuites_count)
+{
+	(void) output;
+	(void) suite;
+	(void) subsuites;
+	(void) subsuites_count;
+}
+
+static void json_output_section(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_table_begin(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static void json_output_table_begin_options(FILE* output, const char* suite,
+                                            const char* options)
+{
+	(void) output;
+	(void) suite;
+	(void) options;
+}
+
 static void json_output_result(FILE* output, const char* suite,
                                const char* test, bool optional,
                                const char* options, const char* os,
                                const char* result, enum outcome outcome)
 {
+	if ( !json_lines && json_had_output )
+		fputs(",\n", output);
 	fprintf(output, "{\"suite\": ");
 	json_output_string(output, suite);
 	fprintf(output, ", \"test\": ");
@@ -393,7 +456,108 @@ static void json_output_result(FILE* output, const char* suite,
 	json_output_string(output, outcome_names[outcome]);
 	fprintf(output, ", \"judgement\": ");
 	json_output_string(output, judgement_names[judge(outcome)]);
-	fprintf(output, "}\n");
+	fprintf(output, "}");
+	if ( json_lines )
+		fputc('\n', output);
+	json_had_output = true;
+}
+
+static void json_output_results(FILE* output, const char* suite,
+                                const char* test, bool optional,
+                                const char* options, char** result_for_os,
+                                enum outcome* outcome_for_os)
+{
+	for ( size_t o = 0; o < oss_count; o++ )
+		json_output_result(output, suite, test, optional, options, oss[o],
+		                   result_for_os[o], outcome_for_os[o]);
+}
+
+static void json_output_table_statistics(FILE* output, const char* suite,
+                                         const char* subsuite,
+                                         const char* options,
+                                         struct statistics* statistics_for_os)
+{
+	(void) output;
+	(void) suite;
+	(void) subsuite;
+	(void) options;
+	(void) statistics_for_os;
+}
+
+static void json_output_table_end_options(FILE* output, const char* suite,
+                                          const char* options)
+{
+	(void) output;
+	(void) suite;
+	(void) options;
+}
+
+static void json_output_table_end(FILE* output, const char* suite)
+{
+	(void) output;
+	(void) suite;
+}
+
+static FILE* json_output_begin_suite(FILE* global_output, const char* suite)
+{
+	(void) suite;
+	return global_output;
+}
+
+static void json_output_end_suite(FILE* global_output, FILE* output,
+                                  const char* suite)
+{
+	(void) suite;
+	if ( ferror(output) || fflush(output) == EOF )
+		err(1, "writing output");
+	if ( global_output != output && output != stdout )
+		fclose(output);
+}
+
+static FILE* json_output_begin(void)
+{
+	if ( !output_file )
+		return stdout;
+	FILE* global_output = fopen(output_file, "w");
+	if ( !global_output )
+		err(1, "%s", output_file);
+	if ( !json_lines )
+		fputs("[\n", global_output);
+	return global_output;
+}
+
+static void json_output_end(FILE* global_output)
+{
+	if ( !global_output )
+		return;
+	if ( !json_lines )
+	{
+		if ( json_had_output )
+			fputc('\n', global_output);
+		fputs("]\n", global_output);
+	}
+	if ( ferror(global_output) || fflush(global_output) == EOF )
+		err(1, "writing output");
+	if ( global_output != stdout )
+		fclose(global_output);
+}
+
+static void html_output_header(FILE* output)
+{
+	char* data = read_text_file(html_header);
+	if ( !data )
+		err(1, "%s", html_header);
+	fputs(data, output);
+	free(data);
+}
+
+static void html_output_footer(FILE* output)
+{
+	char* data = read_text_file(html_footer);
+	if ( !data )
+		err(1, "%s", html_footer);
+	fputs(data, output);
+	free(data);
 }
 
 static void html_output_escape(FILE* output, const char* string)
@@ -417,10 +581,10 @@ static void html_output_escape_fragment(FILE* output, const char* string)
 }
 
 // Output the page title and link to parent pages.
-static void output_title(FILE* output, const char* suite)
+static void html_output_title(FILE* output, const char* suite)
 {
 	fprintf(output, "      <h1>");
-	if ( !suite )
+	if ( !suite || !output_directory )
 		html_output_escape(output, "os-test");
 	else
 	{
@@ -462,7 +626,7 @@ static void output_title(FILE* output, const char* suite)
 	fprintf(output, "</h1>\n");
 }
 
-static void output_introduction(FILE* output, const char* suite)
+static void html_output_introduction(FILE* output, const char* suite)
 {
 	if ( !suite && html_introduction )
 	{
@@ -474,7 +638,7 @@ static void output_introduction(FILE* output, const char* suite)
 	}
 }
 
-static void output_legend(FILE* output, const char* suite)
+static void html_output_legend(FILE* output, const char* suite)
 {
 	(void) suite;
 	char* data = read_text_file(html_legend);
@@ -484,7 +648,7 @@ static void output_legend(FILE* output, const char* suite)
 	free(data);
 }
 
-static void output_legend_include(FILE* output, const char* suite)
+static void html_output_legend_include(FILE* output, const char* suite)
 {
 	(void) suite;
 	char* data = read_text_file(html_legend_include);
@@ -494,7 +658,7 @@ static void output_legend_include(FILE* output, const char* suite)
 	free(data);
 }
 
-static void output_legend_namespace(FILE* output, const char* suite)
+static void html_output_legend_namespace(FILE* output, const char* suite)
 {
 	(void) suite;
 	char* data = read_text_file(html_legend_namespace);
@@ -504,7 +668,7 @@ static void output_legend_namespace(FILE* output, const char* suite)
 	free(data);
 }
 
-static void output_legend_overview(FILE* output, const char* suite)
+static void html_output_legend_overview(FILE* output, const char* suite)
 {
 	(void) suite;
 	char* data = read_text_file(html_legend_overview);
@@ -515,8 +679,9 @@ static void output_legend_overview(FILE* output, const char* suite)
 }
 
 // Output list of suites inside the current suite.
-static void output_suites(FILE* output, const char* suite,
-                          const char* const* subsuites, size_t subsuites_count)
+static void html_output_suites(FILE* output, const char* suite,
+                               const char* const* subsuites,
+                               size_t subsuites_count)
 {
 	const char* title = suite ? "Subsuites" : "Suites";
 	const char* id = suite ? "subsuites" : "suites";
@@ -583,7 +748,7 @@ static void output_suites(FILE* output, const char* suite,
 }
 
 // Output section for this suite.
-static void output_section(FILE* output, const char* suite)
+static void html_output_section(FILE* output, const char* suite)
 {
 	const char* title = suite ? suite : "Results";
 	const char* id = suite ? suite : "results";
@@ -640,7 +805,7 @@ static void output_section(FILE* output, const char* suite)
 	free(suite_directory);
 }
 
-static void output_table_begin(FILE* output, const char* suite)
+static void html_output_table_begin(FILE* output, const char* suite)
 {
 	(void) suite;
 	fprintf(output, "      <table class=\"big-comparison\">\n");
@@ -679,8 +844,8 @@ static void output_table_begin(FILE* output, const char* suite)
 	fprintf(output, "        <tbody>\n");
 }
 
-static void output_table_begin_options(FILE* output, const char* suite,
-                                       const char* options)
+static void html_output_table_begin_options(FILE* output, const char* suite,
+                                            const char* options)
 {
 	(void) suite;
 	if ( options )
@@ -732,12 +897,11 @@ static void output_table_begin_options(FILE* output, const char* suite,
 	}
 }
 
-static void output_results(FILE* output, const char* suite, const char* test,
-                           bool optional, const char* options,
-                           char** result_for_os, enum outcome* outcome_for_os)
+static void html_output_results(FILE* output, const char* suite,
+                                const char* test, bool optional,
+                                const char* options, char** result_for_os,
+                                enum outcome* outcome_for_os)
 {
-	// TODO: Select output format and add json support.
-	(void) json_output_result;
 	(void) suite;
 	(void) optional;
 	(void) options;
@@ -745,10 +909,11 @@ static void output_results(FILE* output, const char* suite, const char* test,
 	char* suite_dir = join_paths(suites_directory, suite);
 	if ( !suite_dir )
 		err(1, "malloc");
-	char* output_dir = join_paths(output_directory, suite);
-	if ( !output_dir )
+	char* output_dir =
+		output_directory ? join_paths(output_directory, suite) : NULL;
+	if ( output_directory && !output_dir )
 		err(1, "malloc");
-	if ( mkdir_p(output_dir, 0777) < 0 )
+	if ( output_directory && mkdir_p(output_dir, 0777) < 0 )
 		err(1, "%s", output_dir);
 
 	fprintf(output, "          <tr>\n");
@@ -813,11 +978,11 @@ static void output_results(FILE* output, const char* suite, const char* test,
 
 		// If so, copy the .err error message to the output directory.
 		bool has_err = err_msg;
-		if ( has_err )
+		if ( output_dir && has_err )
 		{
 			char* err_output_path;
 			if ( format_string(&err_output_path, "%s/%s.%s.err",
-			              output_dir, test, os) < 0 )
+			                   output_dir, test, os) < 0 )
 				err(1, "malloc");
 			FILE* err_output = fopen(err_output_path, "w");
 			if ( !err_output )
@@ -910,10 +1075,10 @@ static void output_results(FILE* output, const char* suite, const char* test,
 	free(output_dir);
 }
 
-static void output_table_statistics(FILE* output, const char* suite,
-                                    const char* subsuite,
-                                    const char* options,
-                                    struct statistics* statistics_for_os)
+static void html_output_table_statistics(FILE* output, const char* suite,
+                                         const char* subsuite,
+                                         const char* options,
+                                         struct statistics* statistics_for_os)
 {
 	(void) suite;
 
@@ -1036,20 +1201,102 @@ static void output_table_statistics(FILE* output, const char* suite,
 	fprintf(output, "          </tr>\n");
 }
 
-static void output_table_end_options(FILE* output, const char* suite,
-                                     const char* options)
+static void html_output_table_end_options(FILE* output, const char* suite,
+                                          const char* options)
 {
 	(void) output;
 	(void) suite;
 	(void) options;
 }
 
-static void output_table_end(FILE* output, const char* suite)
+static void html_output_table_end(FILE* output, const char* suite)
 {
 	(void) suite;
 	fprintf(output, "        </tbody>\n");
 	fprintf(output, "      </table>\n");
 }
+
+static FILE* html_output_begin_suite(FILE* global_output, const char* suite)
+{
+	if ( !output_directory )
+		return global_output;
+	char* output_dir =
+		suite ? join_paths(output_directory, suite) : strdup(output_directory);
+	if ( !output_dir )
+		err(1, "malloc");
+	if ( mkdir_p(output_dir, 0777) < 0 )
+		err(1, "%s", output_dir);
+	char* output_path = join_paths(output_dir, "index.html");
+	if ( !output_path )
+		err(1, "malloc");
+	printf("> %s\n", output_path);
+	FILE* output = fopen(output_path, "w");
+	if ( !output )
+		err(1, "%s", output_path);
+	return output;
+}
+
+static void html_output_end_suite(FILE* global_output, FILE* output,
+                                  const char* suite)
+{
+	(void) suite;
+	if ( ferror(output) || fflush(output) == EOF )
+		err(1, "writing output");
+	if ( global_output != output && output != stdout )
+		fclose(output);
+}
+
+static FILE* html_output_begin(void)
+{
+	if ( !output_file )
+		return stdout;
+	FILE* global_output = fopen(output_file, "w");
+	if ( !global_output )
+		err(1, "%s", output_file);
+	return global_output;
+}
+
+static void html_output_end(FILE* global_output)
+{
+	if ( !global_output )
+		return;
+	if ( ferror(global_output) || fflush(global_output) == EOF )
+		err(1, "writing output");
+	if ( global_output != stdout )
+		fclose(global_output);
+}
+
+static void (*output_header)(FILE* output);
+static void (*output_footer)(FILE* output);
+static void (*output_title)(FILE* output, const char* suite);
+static void (*output_introduction)(FILE* output, const char* suite);
+static void (*output_legend)(FILE* output, const char* suite);
+static void (*output_legend_include)(FILE* output, const char* suite);
+static void (*output_legend_namespace)(FILE* output, const char* suite);
+static void (*output_legend_overview)(FILE* output, const char* suite);
+static void (*output_suites)(FILE* output, const char* suite,
+                             const char* const* subsuites,
+                             size_t subsuites_count);
+static void (*output_section)(FILE* output, const char* suite);
+static void (*output_table_begin)(FILE* output, const char* suite);
+static void (*output_table_begin_options)(FILE* output, const char* suite,
+                                          const char* options);
+static void (*output_results)(FILE* output, const char* suite,
+                              const char* test, bool optional,
+                              const char* options, char** result_for_os,
+                              enum outcome* outcome_for_os);
+static void (*output_table_statistics)(FILE* output, const char* suite,
+                                       const char* subsuite,
+                                       const char* options,
+                                       struct statistics* statistics_for_os);
+static void (*output_table_end_options)(FILE* output, const char* suite,
+                                        const char* options);
+static void (*output_table_end)(FILE* output, const char* suite);
+static FILE* (*output_begin_suite)(FILE* global_output, const char* suite);
+static void (*output_end_suite)(FILE* global_output, FILE* output,
+                                const char* suite);
+static FILE* (*output_begin)(void);
+static void (*output_end)(FILE* global_output);
 
 static int filter_dotdot(const struct dirent* dirent)
 {
@@ -1095,7 +1342,7 @@ static int filter_subsuite(const struct dirent* dirent)
 	return S_ISDIR(st.st_mode);
 }
 
-void output_sources(const char* input_dir, const char* subdir)
+static void output_sources(const char* input_dir, const char* subdir)
 {
 	char* output_dir = join_paths(output_directory, subdir);
 	if ( !output_dir )
@@ -1135,7 +1382,7 @@ void output_sources(const char* input_dir, const char* subdir)
 
 // Extract the options for the test and whether it's optional using source code
 // comment annotations.
-void get_test_options(char* path, char** options, bool* optional)
+static void get_test_options(char* path, char** options, bool* optional)
 {
 	*options = NULL;
 	*optional = false;
@@ -1193,12 +1440,13 @@ static enum outcome classify(const char* test, const char* result,
 	return found_expectation ? BAD : UNRATED;
 }
 
-static void report(const char* suite, char*** out_options_list,
-                   size_t* out_options_list_count,
+static void report(FILE* global_output, const char* suite,
+                   char*** out_options_list, size_t* out_options_list_count,
                    struct statistics** out_statistics);
 
-static void report_overview(const char* suite, const char* const* subsuites,
-                            size_t subsuites_count, char*** out_options_list,
+static void report_overview(FILE* global_output, const char* suite,
+                            const char* const* subsuites, size_t subsuites_count,
+                            char*** out_options_list,
                             size_t* out_options_list_count,
                             struct statistics** out_statistics)
 {
@@ -1225,7 +1473,7 @@ static void report_overview(const char* suite, const char* const* subsuites,
 		size_t subsuite_options_list_count;
 		struct statistics* subsuite_statistics;
 
-		report(subsuites[i], &subsuite_options_list,
+		report(global_output, subsuites[i], &subsuite_options_list,
 		       &subsuite_options_list_count, &subsuite_statistics);
 
 		for ( size_t j = 0; j < subsuite_options_list_count; j++ )
@@ -1279,24 +1527,16 @@ static void report_overview(const char* suite, const char* const* subsuites,
 	qsort(options_sorted, options_list_count, sizeof(char*),
 	      strcmp_null_indirect);
 
-	char* output_dir =
-		suite ? join_paths(output_directory, suite) : strdup(output_directory);
-	if ( !output_dir )
-		err(1, "malloc");
-	if ( mkdir_p(output_dir, 0777) < 0 )
-		err(1, "%s", output_dir);
-	char* output_path = join_paths(output_dir, "index.html");
-	if ( !output_path )
-		err(1, "malloc");
-	printf("> %s\n", output_path);
-	FILE* output = fopen(output_path, "w");
-	if ( !output )
-		err(1, "%s", output_path);
-	output_header(output);
+	FILE* output = output_begin_suite(global_output, suite);
 
-	output_title(output, suite);
-	output_introduction(output, suite);
-	output_legend_overview(output, suite);
+	if ( global_output != output )
+	{
+		output_header(output);
+		output_title(output, suite);
+		output_introduction(output, suite);
+		output_legend_overview(output, suite);
+	}
+
 	output_suites(output, suite, subsuites, subsuites_count);
 	output_section(output, suite);
 	output_table_begin(output, suite);
@@ -1366,12 +1606,10 @@ static void report_overview(const char* suite, const char* const* subsuites,
 
 	output_table_end(output, suite);
 
-	output_footer(output);
-	if ( ferror(output) || fflush(output) == EOF )
-		err(1, "%s", output_path);
-	fclose(output);
-	free(output_path);
-	free(output_dir);
+	if ( global_output != output )
+		output_footer(output);
+
+	output_end_suite(global_output, output, suite);
 
 	free(options_sorted);
 
@@ -1392,25 +1630,15 @@ static void report_overview(const char* suite, const char* const* subsuites,
 	*out_statistics = all_statistics;
 }
 
-static void report_suite(const char* suite,
+static void report_suite(FILE* global_output, const char* suite,
                          char*** out_options_list,
                          size_t* out_options_list_count,
                          struct statistics** out_statistics)
 {
-	char* output_dir =
-		suite ? join_paths(output_directory, suite) : strdup(output_directory);
-	if ( !output_dir )
-		err(1, "malloc");
-	if ( mkdir_p(output_dir, 0777) < 0 )
-		err(1, "%s", output_dir);
-	char* output_path = join_paths(output_dir, "index.html");
-	if ( !output_path )
-		err(1, "malloc");
-	printf("> %s\n", output_path);
-	FILE* output = fopen(output_path, "w");
-	if ( !output )
-		err(1, "%s", output_path);
-	output_header(output);
+	FILE* output = output_begin_suite(global_output, suite);
+
+	if ( global_output != output )
+		output_header(output);
 
 	char* suite_expect;
 	if ( format_string(&suite_expect, "%s.expect", suite) < 0 )
@@ -1419,7 +1647,8 @@ static void report_suite(const char* suite,
 	if ( !suite_path )
 		err(1, "malloc");
 
-	output_sources(suite_path, suite);
+	if ( output_directory )
+		output_sources(suite_path, suite);
 
 	// Compute the list of test source files.
 	struct dirent** entries;
@@ -1493,13 +1722,16 @@ static void report_suite(const char* suite,
 	if ( !all_statistics || !result_for_os || !outcome_for_os )
 		err(1, "malloc");
 
-	output_title(output, suite);
-	if ( has_expectations )
-		output_legend(output, suite);
-	else if ( !strcmp(suite, "namespace") )
-		output_legend_namespace(output, suite);
-	else
-		output_legend_include(output, suite);
+	if ( global_output != output )
+	{
+		output_title(output, suite);
+		if ( has_expectations )
+			output_legend(output, suite);
+		else if ( !strcmp(suite, "namespace") )
+			output_legend_namespace(output, suite);
+		else
+			output_legend_include(output, suite);
+	}
 	output_section(output, suite);
 	output_table_begin(output, suite);
 
@@ -1623,21 +1855,19 @@ static void report_suite(const char* suite,
 	free(entries);
 	free(suite_path);
 	free(suite_expect);
-	
-	output_footer(output);
-	if ( ferror(output) || fflush(output) == EOF )
-		err(1, "%s", output_path);
-	fclose(output);
-	free(output_path);
-	free(output_dir);
+
+	if ( global_output != output )
+		output_footer(output);
+
+	output_end_suite(global_output, output, suite);
 
 	*out_options_list = options_list;
 	*out_options_list_count = options_list_count;
 	*out_statistics = all_statistics;
 }
 
-static void report(const char* suite, char*** out_options_list,
-                   size_t* out_options_list_count,
+static void report(FILE* global_output, const char* suite,
+                   char*** out_options_list, size_t* out_options_list_count,
                    struct statistics** out_statistics)
 {
 	char* suite_path = join_paths(suites_directory, suite);
@@ -1658,8 +1888,8 @@ static void report(const char* suite, char*** out_options_list,
 			if ( !(subsuites[i] = join_paths(suite, entries[i]->d_name)) )
 				err(1, "malloc");
 		}
-		report_overview(suite, (const char* const*) subsuites, count,
-		                out_options_list, out_options_list_count,
+		report_overview(global_output, suite, (const char* const*) subsuites,
+		                count, out_options_list, out_options_list_count,
 		                out_statistics);
 		for ( int i = 0; i < count; i++ )
 			free(subsuites[i]);
@@ -1667,8 +1897,8 @@ static void report(const char* suite, char*** out_options_list,
 	}
 	else
 	{
-		report_suite(suite, out_options_list, out_options_list_count,
-		             out_statistics);
+		report_suite(global_output, suite, out_options_list,
+		             out_options_list_count, out_statistics);
 	}
 	for ( int i = 0; i < count; i++ )
 		free(entries[i]);
@@ -1691,6 +1921,7 @@ static void compact_arguments(int* argc, char*** argv)
 
 int main(int argc, char* argv[])
 {
+	char* format = "html";
 	char* os_list = NULL;
 	char* suites_list = NULL;
 
@@ -1723,6 +1954,15 @@ int main(int argc, char* argv[])
 			if ( i + 1 == argc )
 				errx(125, "option '%s' requires an argument", arg);
 			expectations_directory = argv[i+1];
+			argv[++i] = NULL;
+		}
+		else if ( !strncmp(arg, "--format=", strlen("--format=")) )
+			format = arg + strlen("--format=");
+		else if ( !strcmp(arg, "--format") )
+		{
+			if ( i + 1 == argc )
+				errx(125, "option '%s' requires an argument", arg);
+			format = argv[i+1];
 			argv[++i] = NULL;
 		}
 		else if ( !strncmp(arg, "--html-footer=", strlen("--html-footer=")) )
@@ -1821,6 +2061,15 @@ int main(int argc, char* argv[])
 			os_list = argv[i+1];
 			argv[++i] = NULL;
 		}
+		else if ( !strncmp(arg, "--output=", strlen("--output=")) )
+			output_file = arg + strlen("--output=");
+		else if ( !strcmp(arg, "--output") )
+		{
+			if ( i + 1 == argc )
+				errx(125, "option '%s' requires an argument", arg);
+			output_file = argv[i+1];
+			argv[++i] = NULL;
+		}
 		else if ( !strncmp(arg, "--output-directory=",
 		          strlen("--output-directory=")) )
 			output_directory = arg + strlen("--output-directory=");
@@ -1861,6 +2110,56 @@ int main(int argc, char* argv[])
 	if ( 1 < argc )
 			errx(1, "unexpected extra operand: %s", argv[1]);
 
+	if ( !strcmp(format, "html") )
+	{
+		output_header = html_output_header;
+		output_footer = html_output_footer;
+		output_title = html_output_title;
+		output_introduction = html_output_introduction;
+		output_legend = html_output_legend;
+		output_legend_include = html_output_legend_include;
+		output_legend_namespace = html_output_legend_namespace;
+		output_legend_overview = html_output_legend_overview;
+		output_suites = html_output_suites;
+		output_section = html_output_section;
+		output_table_begin = html_output_table_begin;
+		output_table_begin_options = html_output_table_begin_options;
+		output_results = html_output_results;
+		output_table_statistics = html_output_table_statistics;
+		output_table_end_options = html_output_table_end_options;
+		output_table_end = html_output_table_end;
+		output_begin_suite = html_output_begin_suite;
+		output_end_suite = html_output_end_suite;
+		output_begin = html_output_begin;
+		output_end = html_output_end;
+	}
+	else if ( !strcmp(format, "json") || !strcmp(format, "jsonl") )
+	{
+		json_lines = !strcmp(format, "jsonl");
+		output_header = json_output_header;
+		output_footer = json_output_footer;
+		output_title = json_output_title;
+		output_introduction = json_output_introduction;
+		output_legend = json_output_legend;
+		output_legend_include = json_output_legend_include;
+		output_legend_namespace = json_output_legend_namespace;
+		output_legend_overview = json_output_legend_overview;
+		output_suites = json_output_suites;
+		output_section = json_output_section;
+		output_table_begin = json_output_table_begin;
+		output_table_begin_options = json_output_table_begin_options;
+		output_results = json_output_results;
+		output_table_statistics = json_output_table_statistics;
+		output_table_end_options = json_output_table_end_options;
+		output_table_end = json_output_table_end;
+		output_begin_suite = json_output_begin_suite;
+		output_end_suite = json_output_end_suite;
+		output_begin = json_output_begin;
+		output_end = json_output_end;
+	}
+	else
+		errx(1, "unknown output format: %s", format);
+
 	// Compute the effective paths per the options and default values.
 	if ( !html_index )
 		html_index = "index.html";
@@ -1873,8 +2172,6 @@ int main(int argc, char* argv[])
 		err(1, "malloc");
 	if ( !os_directory )
 		os_directory = join_paths(suites_directory, "out");
-	if ( !output_directory )
-		output_directory = join_paths(suites_directory, "html");
 	if ( !html_footer )
 		html_footer = join_paths(misc_path, "footer.html");
 	if ( !html_header )
@@ -1887,9 +2184,12 @@ int main(int argc, char* argv[])
 		html_legend_namespace = join_paths(misc_path, "legend.namespace.html");
 	if ( !html_legend_overview )
 		html_legend_overview = join_paths(misc_path, "legend.overview.html");
-	if ( !os_directory || !output_directory || !os_directory || !html_footer ||
-	     !html_header || !html_legend || !html_legend_include ||
-	     !html_legend_namespace || !html_legend_overview )
+	if ( !os_directory || !html_footer || !html_header || !html_legend ||
+	     !html_legend_include || !html_legend_namespace || !html_legend_overview )
+		err(1, "malloc");
+
+	if ( !output_file && !output_directory && !strcmp(format, "html") &&
+		 !(output_directory = join_paths(suites_directory, "html")) )
 		err(1, "malloc");
 
 	// Determine the list of operating systems to report results for.
@@ -1970,17 +2270,33 @@ int main(int argc, char* argv[])
 	}
 	qsort(suites, suites_count, sizeof(char*), strcmp_null_indirect);
 
+	FILE* global_output = output_begin();
+
+	if ( global_output && !output_directory )
+	{
+		output_header(global_output);
+		output_title(global_output, NULL);
+		output_introduction(global_output, NULL);
+	}
+
 	// Output the os-test report with test results and statistics.
 	char** options_list;
 	size_t options_list_count;
 	struct statistics* all_statistics;
-	report_overview(NULL, (const char* const*) suites, suites_count,
-	                &options_list, &options_list_count, &all_statistics);
-	output_sources(misc_path, "misc");
+	report_overview(global_output, NULL, (const char* const*) suites,
+	                suites_count, &options_list, &options_list_count,
+	                &all_statistics);
+	if ( output_directory )
+		output_sources(misc_path, "misc");
 	for ( size_t i = 0; i < options_list_count; i++ )
 		free(options_list[i]);
 	free(options_list);
 	free(all_statistics);
+
+	if ( global_output && !output_directory )
+		output_footer(global_output);
+
+	output_end(global_output);
 
 	for ( size_t i = 0; i < suites_count; i++ )
 		free(suites[i]);
