@@ -54,9 +54,9 @@ int main(void)
 		// ENOTTY is supposed to happen here due to the wrong controlling tty.
 		pid_t tty_pgrp = tcgetsid(pty);
 		if ( tty_pgrp < 0 )
-			err(1, "tcgetpgrp");
+			err(1, "tcgetsid");
 		if ( tty_pgrp != session )
-			errx(1, "tcgetpgrp() != session");
+			errx(1, "tcgetsid() != session");
 		return 0;
 	}
 	int status;
