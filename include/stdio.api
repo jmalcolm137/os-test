@@ -18,7 +18,7 @@ define SEEK_END;
 define SEEK_SET;
 define FILENAME_MAX;
 define FOPEN_MAX;
-[OB XSI] define TMP_MAX;
+[OB] define TMP_MAX;
 define EOF;
 define NULL;
 define stderr;

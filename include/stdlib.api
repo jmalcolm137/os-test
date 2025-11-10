@@ -1,5 +1,5 @@
 #include <stdlib.h>
-[CX] define EXIT_FAILURE;
+define EXIT_FAILURE;
 define EXIT_SUCCESS;
 define RAND_MAX;
 define MB_CUR_MAX;

@@ -26,7 +26,7 @@ parent struct timespec struct_member tv_nsec: long tv_nsec;
 [CX] parent struct itimerspec struct_member it_interval: struct timespec it_interval;
 [CX] parent struct itimerspec struct_member it_value: struct timespec it_value;
 define NULL;
-[XSI] define CLOCKS_PER_SEC;
+define CLOCKS_PER_SEC;
 define TIME_UTC;
 [CX] symbolic_constant CLOCK_MONOTONIC;
 [CPT] symbolic_constant CLOCK_PROCESS_CPUTIME_ID;

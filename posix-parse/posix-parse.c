@@ -549,6 +549,7 @@ void parse(const char* input, const char* path)
 	bool in_br_definitions = false;
 	bool in_unistd_options = false;
 	bool ignore_dl = false;
+	bool text_inside_dd = false;
 	while ( *input )
 	{
 		if ( isspace((unsigned char) *input) )
@@ -630,9 +631,9 @@ void parse(const char* input, const char* path)
 				in_following_colon_any = false, in_br_definitions = false;
 		}
 		else if ( !in_dd && try_regex(&input, "^<dd( [^>]*)?>") )
-			in_dd = true;
+			in_dd = true, text_inside_dd = false;
 		else if ( in_dd && try_regex(&input, "^</dd>") )
-			in_dd = false;
+			in_dd = false, text_inside_dd = false;
 		else if ( !in_dl && try_regex(&input, "^<dl( [^>]*)?>") )
 		{
 #if defined(DEBUG) || defined(MISUNDERSTOOD)
@@ -733,7 +734,7 @@ void parse(const char* input, const char* path)
 			              match) < 0 :
 			     !(following_options = strdup(match)) )
 				abort();
-			if ( in_dd )
+			if ( in_dd && !text_inside_dd )
 			{
 				if ( !declarations_used )
 					abort();
@@ -1786,6 +1787,8 @@ void parse(const char* input, const char* path)
 		}
 		else
 		{
+			if ( in_dd )
+				text_inside_dd = true;
 			if ( *input == '<' )
 				input++;
 			while ( *input && *input != '<' )
