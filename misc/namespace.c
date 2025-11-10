@@ -1017,7 +1017,8 @@ static void remove_preprocessor_files(char* input)
 
 static void load_api_recursive(const char* include_dir, const char* header,
                                char*** headers, size_t* headers_used,
-                               size_t* headers_length)
+                               size_t* headers_length,
+                               const char* effective_options)
 {
 	for ( size_t i = 0; i < *headers_used; i++ )
 	{
@@ -1039,12 +1040,24 @@ static void load_api_recursive(const char* include_dir, const char* header,
 	char* line = NULL;
 	size_t line_size = 0;
 	ssize_t line_length;
+	char* header_options = strdup("");
+	if ( !header_options )
+		err(1, "malloc");
 	while ( 0 < (line_length = getline(&line, &line_size, fp)) )
 	{
 		if ( line[line_length-1] == '\n' )
 			line[--line_length] = '\0';
 		if ( strchr(line, '#') )
+		{
+			if ( line[0] == '[' )
+			{
+				free(header_options);
+				header_options = strndup(line + 1, strcspn(line + 1, "]"));
+				if ( !header_options )
+					err(1, "malloc");
+			}
 			continue;
+		}
 		struct declaration* declaration = parse_declaration(line);
 		if ( !declaration )
 			errx(1, "invalid declaration: %s", line);
@@ -1055,6 +1068,16 @@ static void load_api_recursive(const char* include_dir, const char* header,
 			err(1, "malloc");
 		declarations = new_declarations;
 		declarations[declarations_used++] = declaration;
+		// Strip options when a XSI-only header is included from base POSIX.
+		// This can happen for <sys/uio.h> via <sys/socket.h> optionally.
+		if ( effective_options &&
+		     strcmp(header_options, effective_options) != 0 &&
+		     declaration->options &&
+		     !strcmp(declaration->options, header_options) )
+		{
+			free(declaration->options);
+			declaration->options = NULL;
+		}
 		if ( declaration->type_mask == REQUIRED_TYPE(TYPE_INCLUDE) )
 		{
 			char* decl_header = strdup(declaration->sig);
@@ -1067,11 +1090,14 @@ static void load_api_recursive(const char* include_dir, const char* header,
 				else if ( decl_header[i] == '.' )
 					decl_header[i] = '\0';
 			}
+			const char* options =
+				declaration->options ? declaration->options : header_options;
 			load_api_recursive(include_dir, decl_header, headers, headers_used,
-					           headers_length);
+					           headers_length, options);
 			free(decl_header);
 		}
 	}
+	free(header_options);
 	free(line);
 	if ( ferror(fp) )
 		err(1, "getline: %s", path);
@@ -1086,7 +1112,7 @@ static void load_api(const char* include_dir, const char* header)
 	size_t headers_used = 0;
 	size_t headers_length = 0;
 	load_api_recursive(include_dir, header, &headers, &headers_used,
-	                   &headers_length);
+	                   &headers_length, NULL);
 	for ( size_t i = 0; i < headers_used; i++ )
 		free(headers[i]);
 	free(headers);
