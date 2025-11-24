@@ -13,7 +13,7 @@ COMPILE="$COMPILE -Wall -Wextra"
 mkdir -p -- "$(dirname "$OUT_PATH/$FILE")"
 rm -f "$FILE" "$OUT_PATH/$FILE.o" "$OUT_PATH/$FILE.err" "$OUT_PATH/$FILE.out"
 echo "$COMPILE $FILE.c -o $FILE -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE $LDFLAGS $EXTRA_LDFLAGS" > "$OUT_PATH/$FILE.err"
-if ! $COMPILE -c "$FILE.c" -o "$OUT_PATH/$FILE.o" -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE 2> /dev/null 1>&2; then
+if ! $COMPILE -c "$FILE.c" -o "$OUT_PATH/$FILE.o" -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE 2>> "$OUT_PATH/$FILE.err" 1>&2; then
   rm -f "$OUT_PATH/$FILE.o"
   if grep -Eq '^/\*optional\*/$' "$FILE.c"; then
     outcome=missing_optional
