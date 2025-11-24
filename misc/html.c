@@ -1811,7 +1811,11 @@ static void report_suite(FILE* global_output, const char* suite,
 								     expectations_entries, expectations);
 					}
 					else
-						errx(1, "unknown outcome: %s", result);
+					{
+						result_for_os[o] = result;
+						outcome_for_os[o] =
+							!strcmp(result, "exit: 0\n") ? GOOD : BAD;
+					}
 					struct statistics* statistics =
 						&all_statistics[option_i * oss_count + o];
 					statistics->counters[outcome_for_os[o]]++;
