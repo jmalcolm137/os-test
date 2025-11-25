@@ -1,4 +1,4 @@
-/* Test _POSIX_TIMER_MAX has the correct value. */
+/* Test if _POSIX_TIMER_MAX has the correct value. */
 
 #include "suite.h"
 

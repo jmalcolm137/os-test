@@ -1,4 +1,4 @@
-/* Test _POSIX_ARG_MAX has the correct value. */
+/* Test if _POSIX_ARG_MAX has the correct value. */
 
 #include "suite.h"
 

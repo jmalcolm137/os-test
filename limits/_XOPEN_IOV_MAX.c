@@ -1,5 +1,5 @@
 /*[XSI]*/
-/* Test _XOPEN_IOV_MAX has the correct value. */
+/* Test if _XOPEN_IOV_MAX has the correct value. */
 
 #include "suite.h"
 

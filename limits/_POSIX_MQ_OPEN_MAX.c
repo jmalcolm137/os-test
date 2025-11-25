@@ -1,5 +1,5 @@
 /*[MSG]*/
-/* Test _POSIX_MQ_OPEN_MAX has the correct value. */
+/* Test if _POSIX_MQ_OPEN_MAX has the correct value. */
 
 #include "suite.h"
 

@@ -1,5 +1,5 @@
 /*[SS|TSP]*/
-/* Test _POSIX_SS_REPL_MAX has the correct value. */
+/* Test if _POSIX_SS_REPL_MAX has the correct value. */
 
 #include "suite.h"
 

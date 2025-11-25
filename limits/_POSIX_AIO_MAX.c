@@ -1,4 +1,4 @@
-/* Test _POSIX_AIO_MAX has the correct value. */
+/* Test if _POSIX_AIO_MAX has the correct value. */
 
 #include "suite.h"
 

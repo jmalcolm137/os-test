@@ -1,4 +1,4 @@
-/* Test _POSIX_THREAD_THREADS_MAX has the correct value. */
+/* Test if _POSIX_THREAD_THREADS_MAX has the correct value. */
 
 #include "suite.h"
 

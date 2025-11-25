@@ -1,4 +1,4 @@
-/* Test _POSIX_CHILD_MAX has the correct value. */
+/* Test if _POSIX_CHILD_MAX has the correct value. */
 
 #include "suite.h"
 

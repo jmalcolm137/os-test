@@ -1,4 +1,4 @@
-/* Test _POSIX_THREAD_DESTRUCTOR_ITERATIONS has the correct value. */
+/* Test if _POSIX_THREAD_DESTRUCTOR_ITERATIONS has the correct value. */
 
 #include "suite.h"
 

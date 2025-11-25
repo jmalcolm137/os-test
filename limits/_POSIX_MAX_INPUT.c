@@ -1,4 +1,4 @@
-/* Test _POSIX_MAX_INPUT has the correct value. */
+/* Test if _POSIX_MAX_INPUT has the correct value. */
 
 #include "suite.h"
 

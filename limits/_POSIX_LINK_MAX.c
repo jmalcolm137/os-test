@@ -1,4 +1,4 @@
-/* Test _POSIX_LINK_MAX has the correct value. */
+/* Test if _POSIX_LINK_MAX has the correct value. */
 
 #include "suite.h"
 

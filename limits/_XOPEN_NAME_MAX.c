@@ -1,5 +1,5 @@
 /*[XSI]*/
-/* Test _XOPEN_NAME_MAX has the correct value. */
+/* Test if _XOPEN_NAME_MAX has the correct value. */
 
 #include "suite.h"
 

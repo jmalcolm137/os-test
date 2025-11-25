@@ -1,4 +1,4 @@
-/* Test _POSIX_PIPE_BUF has the correct value. */
+/* Test if _POSIX_PIPE_BUF has the correct value. */
 
 #include "suite.h"
 

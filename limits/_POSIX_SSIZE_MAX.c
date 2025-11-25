@@ -1,4 +1,4 @@
-/* Test _POSIX_SSIZE_MAX has the correct value. */
+/* Test if _POSIX_SSIZE_MAX has the correct value. */
 
 #include "suite.h"
 

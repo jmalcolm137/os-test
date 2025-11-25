@@ -1,4 +1,4 @@
-/* Test _POSIX2_EXPR_NEST_MAX has the correct value. */
+/* Test if _POSIX2_EXPR_NEST_MAX has the correct value. */
 
 #include "suite.h"
 
