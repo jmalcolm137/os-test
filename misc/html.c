@@ -1141,11 +1141,12 @@ static void html_output_table_statistics(FILE* output, const char* suite,
 		size_t total = good + partial + bad;
 		size_t percentage = total ? (good * 100) / total : 0;
 		const char* os = oss[o];
-		const char* css_class = good == total ? "good" : "bad";
+		const char* css_class =
+			!total ? "none" : good == total ? "good" : "bad";
 		fprintf(output, "            <td class=\"");
 		html_output_escape(output, css_class);
 		fprintf(output, "\"");
-		if ( good < total )
+		if ( total && good < total )
 		{
 			size_t green = total ? ((good + partial) * 255) / total : 0;
 			if ( green < 128 )
