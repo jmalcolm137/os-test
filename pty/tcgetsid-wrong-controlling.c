@@ -21,7 +21,7 @@ int main(void)
 		err(1, "pipe");
 	pid_t session = fork();
 	if ( session < 0 )
-		err(1, "session");
+		err(1, "fork");
 	if ( !session )
 	{
 		close(cleanup_pipe[1]);

@@ -17,7 +17,7 @@ int main(void)
 		err(1, "unlockpt");
 	pid_t session = fork();
 	if ( session < 0 )
-		err(1, "session");
+		err(1, "fork");
 	if ( !session )
 	{
 		close(controller);
