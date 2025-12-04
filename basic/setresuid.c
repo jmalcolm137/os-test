@@ -8,7 +8,7 @@
 int main(void)
 {
 	uid_t ruid, euid, suid;
-	if ( getresgid(&ruid, &euid, &suid) < 0 )
+	if ( getresuid(&ruid, &euid, &suid) < 0 )
 		err(1, "getresuid");
 	if ( setresuid(ruid, euid, suid) < 0 )
 		err(1, "setresuid");
