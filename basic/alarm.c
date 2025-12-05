@@ -16,6 +16,6 @@ int main(void)
 {
 	signal(SIGALRM, handler);
 	alarm(1);
-	sleep(60);
+	sleep(2);
 	err(1, "SIGALARM did not occur");
 }
