@@ -8,7 +8,7 @@ EXTRA_LDFLAGS=$4
 OS=$5
 OUT_PATH=$6
 
-COMPILE="$COMPILE -Wall -Wextra"
+COMPILE="$COMPILE -Wall -Wextra -Werror=implicit-function-declaration"
 
 mkdir -p -- "$(dirname "$OUT_PATH/$FILE")"
 rm -f "$FILE" "$OUT_PATH/$FILE.o" "$OUT_PATH/$FILE.err" "$OUT_PATH/$FILE.out"
