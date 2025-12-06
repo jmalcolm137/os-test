@@ -61,16 +61,16 @@ misc/html: misc/html.c
 
 .PHONY: html
 html: test misc/html
-	misc/html
+	misc/html --suites-list="$(SUITE_LIST)"
 
 .PHONY: json
 json: os-test.json
 
 os-test.json: test misc/html
-	misc/html --format=json --output=os-test.json
+	misc/html --suites-list="$(SUITE_LIST)" --format=json --output=os-test.json
 
 .PHONY: jsonl
 jsonl: os-test.jsonl
 
 os-test.jsonl: test misc/html
-	misc/html --format=jsonl --output=os-test.jsonl
+	misc/html --suites-list="$(SUITE_LIST)" --format=jsonl --output=os-test.jsonl

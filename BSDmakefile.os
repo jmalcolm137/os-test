@@ -19,6 +19,7 @@ $(OS):
 	rm -rf 'tmp/$(OS)'
 	mkdir -p 'tmp/$(OS)'
 	cp -R -t 'tmp/$(OS)' -- Makefile BSDmakefile GNUmakefile misc $(SUITE_LIST)
+	echo $(SUITE_LIST) | tr ' ' '\n' > 'tmp/$(OS)/misc/suites.list'
 	cd 'tmp/$(OS)' && '../../os/$(OS)'
 	mkdir -p out
 	rm -rf 'out/$(OS)'
@@ -47,16 +48,16 @@ misc/html: misc/html.c
 
 .PHONY: html
 html: test misc/html
-	misc/html --os-list="$(OS_LIST)"
+	misc/html --os-list="$(OS_LIST)" --suites-list="$(SUITE_LIST)"
 
 .PHONY: json
 json: os-test.json
 
 os-test.json: test misc/html
-	misc/html --format=json --output=os-test.json
+	misc/html --os-list="$(OS_LIST)" --suites-list="$(SUITE_LIST)" --format=json --output=os-test.json
 
 .PHONY: jsonl
 jsonl: os-test.jsonl
 
 os-test.jsonl: test misc/html
-	misc/html --format=jsonl --output=os-test.jsonl
+	misc/html --os-list="$(OS_LIST)" --suites-list="$(SUITE_LIST)" --format=jsonl --output=os-test.jsonl
