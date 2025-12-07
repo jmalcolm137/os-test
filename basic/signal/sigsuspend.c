@@ -1,6 +1,8 @@
-/* Test sigsuspend(3)'s return value by sending a SIGUSR1. */
+/* Test whether a basic sigsuspend invocation works. */
 
-#include "signal.h"
+#include <signal.h>
+
+#include "../basic.h"
 
 volatile sig_atomic_t signaled = 0;
 
@@ -8,7 +10,7 @@ volatile sig_atomic_t signaled = 0;
  * signal that either terminates or executes a signal handler. */
 static void handler(int x)
 {
-	(void)x;
+	(void) x;
 	signaled = 1;
 }
 
@@ -29,15 +31,18 @@ int main(void)
 	sigprocmask(SIG_BLOCK, &sigmask, &oldmask);
 	sigdelset(&oldmask, SIGUSR1);
 
-	// queue a SIGUSR1 signal and will not be delivered
+	// Queue a SIGUSR1 signal which will not be delivered.
 	raise(SIGUSR1);
 
 	// Wait for a signal to arrive that is not masked by oldmask, which
 	// should be SIGUSR1
-	sigsuspend(&oldmask);
+	if ( !sigsuspend(&oldmask) )
+		errx(1, "sigsuspend succeeded");
+	if ( errno != EINTR )
+		err(1, "sigsuspend");
 	warn("sigsuspend");
 
-	if (signaled == 0)
+	if ( signaled == 0 )
 		errx(1, "signal handler was not executed");
 
 	return 0;
