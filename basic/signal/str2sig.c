@@ -7,7 +7,7 @@
 int main(void)
 {
 	int signo;
-	if ( str2sig("USR1", signo) < 0 )
+	if ( str2sig("USR1", &signo) < 0 )
 		err(1, "str2sig");
 	if ( signo != SIGUSR1 )
 		errx(1, "str2sig gave %d rather than SIGUSR1", signo);
