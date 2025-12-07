@@ -40,7 +40,6 @@ int main(void)
 		errx(1, "sigsuspend succeeded");
 	if ( errno != EINTR )
 		err(1, "sigsuspend");
-	warn("sigsuspend");
 
 	if ( signaled == 0 )
 		errx(1, "signal handler was not executed");
