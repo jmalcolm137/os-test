@@ -6,7 +6,7 @@
 
 int main(void)
 {
-	if ( sched_yield(void) < 0 )
+	if ( sched_yield() < 0 )
 		err(1, "sched_yield");
 	return 0;
 }
