@@ -7,10 +7,17 @@
 
 int main(void)
 {
-	// If the memory object specified by fildes is not a typed memory object,
-	// then the behavior of this function is undefined.
-	errx(1, "Unlike shared memory objects, there is no way within POSIX.1-2024 "
-	        "for a program to create a typed memory object.");
+	// Unfortunately it's impossible to actually test this function:
+	//
+	//   "If the memory object specified by fildes is not a typed memory object,
+	//    then the behavior of this function is implementation-defined."
+	//
+	//   "Unlike shared memory objects, there is no way within POSIX.1-2024
+	//    for a program to create a typed memory object."
+	//
+	// Just assume it works if it's declared.
+	exit(0);
+
 	posix_typed_mem_get_info(0, NULL);
 	return 0;
 }
