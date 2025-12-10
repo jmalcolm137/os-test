@@ -42,14 +42,6 @@ static char* create_tmpdir(void)
 int main(void)
 {
 	char* tmpdir = create_tmpdir();
-	char* src = malloc(strlen(tmpdir) + 2 + 1);
-	char* dst = malloc(strlen(tmpdir) + 2 + 1);
-	if ( !src || !dst )
-	{
-		warn("malloc");
-		rmdir(tmpdir);
-		exit(1);
-	}
 	int tmpdir_fd = open(tmpdir, O_RDONLY | O_DIRECTORY);
 	if ( tmpdir_fd < 0 )
 		err(1, "open: tmpdir");
