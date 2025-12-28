@@ -1,3 +1,5 @@
 #include <stdlib.h>
-int const foo = WIFSTOPPED;
+#ifndef WIFSTOPPED
+#error "WIFSTOPPED is not defined"
+#endif
 int main(void) { return 0; }

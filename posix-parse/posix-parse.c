@@ -17,7 +17,6 @@
  * Parse POSIX html header definitions into machine readable data.
  */
 
-// TODO: WEXITSTATUS and friends are macros with parameters
 // TODO: stdbool issues on C23
 // TODO: posix 2024 blog post timespec_get and CMPLX{,F,L} is new
 // TODO: CLOCKS_PER_SEC is not XSI
@@ -938,7 +937,17 @@ void parse(const char* input, const char* path)
 			if ( !strcmp(match, "PTHREAD_CANCELED") )
 				add_declaration_mask("void *PTHREAD_CANCELED", following_type);
 			else if ( !strcmp(match, "PTHREAD_ONCE_INIT") )
-				add_declaration_mask("pthread_once_t PTHREAD_ONCE_INIT", following_type);
+				add_declaration_mask("pthread_once_t PTHREAD_ONCE_INIT",
+				                     following_type);
+			else if ( !strcmp(match, "WCOREDUMP") ||
+			          !strcmp(match, "WEXITSTATUS") ||
+			          !strcmp(match, "WIFEXITED") ||
+			          !strcmp(match, "WIFSIGNALED") ||
+			          !strcmp(match, "WIFSTOPPED") ||
+			          !strcmp(match, "WSTOPSIG") ||
+			          !strcmp(match, "WTERMSIG") )
+				add_declaration_mask(match,
+				                     REQUIRED_TYPE(TYPE_DEFINITION));
 			else
 				add_declaration_mask(match, following_type);
 		}

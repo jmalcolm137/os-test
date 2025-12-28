@@ -1,3 +1,5 @@
 #include <stdlib.h>
-int const foo = WIFSIGNALED;
+#ifndef WIFSIGNALED
+#error "WIFSIGNALED is not defined"
+#endif
 int main(void) { return 0; }

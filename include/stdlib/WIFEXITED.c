@@ -1,3 +1,5 @@
 #include <stdlib.h>
-int const foo = WIFEXITED;
+#ifndef WIFEXITED
+#error "WIFEXITED is not defined"
+#endif
 int main(void) { return 0; }

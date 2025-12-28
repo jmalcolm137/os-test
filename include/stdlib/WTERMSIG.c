@@ -1,3 +1,5 @@
 #include <stdlib.h>
-int const foo = WTERMSIG;
+#ifndef WTERMSIG
+#error "WTERMSIG is not defined"
+#endif
 int main(void) { return 0; }

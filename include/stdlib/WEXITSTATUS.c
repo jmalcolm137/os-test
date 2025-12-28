@@ -1,3 +1,5 @@
 #include <stdlib.h>
-int const foo = WEXITSTATUS;
+#ifndef WEXITSTATUS
+#error "WEXITSTATUS is not defined"
+#endif
 int main(void) { return 0; }
