@@ -516,9 +516,7 @@ static void json_output_end_suite(FILE* global_output, FILE* output,
 
 static FILE* json_output_begin(void)
 {
-	if ( !output_file )
-		return stdout;
-	FILE* global_output = fopen(output_file, "w");
+	FILE* global_output = output_file ? fopen(output_file, "w") : stdout;
 	if ( !global_output )
 		err(1, "%s", output_file);
 	if ( !json_lines )
