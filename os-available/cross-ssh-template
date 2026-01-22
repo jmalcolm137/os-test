@@ -1,7 +1,7 @@
 if [ -z "$host" ] || [ -z "$directory" ]; then
   cat << \EOF
 usage:
-#!/bin/sh
+#!/usr/bin/env sh
 host=$HOST
 directory=$DIRECTORY
 #cross_make=$CROSS_MAKE

@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env sh
 mkdir -p -- "$(dirname "$2")"
 ./$1 > $2 2>&1
 CODE=$?

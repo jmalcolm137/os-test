@@ -1,7 +1,7 @@
 if [ -z "$directory" ]; then
   cat << \EOF
 usage:
-#!/bin/sh
+#!/usr/bin/env sh
 directory=$DIRECTORY
 . "$(dirname -- "$(which -- "$0")")/../os-available/in-template"
 EOF
