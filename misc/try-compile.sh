@@ -19,13 +19,13 @@ if ! $COMPILE -c "$FILE.c" -o "$OUT_PATH/$FILE.o" -D_POSIX_C_SOURCE=202405L 2>> 
       rm -f "$OUT_PATH/$FILE.o"
       if grep -Eq '^/\*optional\*/$' "$FILE.c"; then
         echo "missing_optional" > "$OUT_PATH/$FILE.out"
-      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -1 | grep -E 'fatal error' > /dev/null; then
+      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -n 1 | grep -E 'fatal error' > /dev/null; then
         echo "missing_header" > "$OUT_PATH/$FILE.out"
-      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -1 | grep -E 'incompatible|pointer-sign' > /dev/null; then
+      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -n 1 | grep -E 'incompatible|pointer-sign' > /dev/null; then
         echo "incompatible" > "$OUT_PATH/$FILE.out"
-      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -1 | grep -E 'undeclared|no member named|is not defined' > /dev/null; then
+      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -n 1 | grep -E 'undeclared|no member named|is not defined' > /dev/null; then
         echo "undeclared" > "$OUT_PATH/$FILE.out"
-      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -1 | grep -E 'unknown type name|Wvisibility|expected declaration specifiers|function cannot return function type|storage size of|declared inside parameter list|tentative definition has type|expected identifier|a parameter list without types|parameter names \(without types\) in function declaration' > /dev/null; then
+      elif grep -E 'error:' "$OUT_PATH/$FILE.err" | grep -Ev 'type specifier missing,' | head -n 1 | grep -E 'unknown type name|Wvisibility|expected declaration specifiers|function cannot return function type|storage size of|declared inside parameter list|tentative definition has type|expected identifier|a parameter list without types|parameter names \(without types\) in function declaration' > /dev/null; then
         echo "unknown_type" > "$OUT_PATH/$FILE.out"
       else
         echo "compile_error" > "$OUT_PATH/$FILE.out"
