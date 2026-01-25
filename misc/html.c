@@ -2236,13 +2236,14 @@ int main(int argc, char* argv[])
 		char* str = suites_list;
 		char* save = NULL;
 		char* suite;
-		while ( (suite = strtok_r(save ? NULL : str, " \t\n", &save)) )
+		while ( (suite = strtok_r(str, " \t\n", &save)) )
 		{
 			char* copy = strdup(suite);
 			if ( !copy ||
 			     !array_add(&suites, &suites_count, &suites_length,
 			                copy) )
 				err(1, "malloc");
+			str = NULL;
 		}
 	}
 	else
