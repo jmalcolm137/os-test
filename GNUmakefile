@@ -17,7 +17,7 @@ all: $(SUITE_LIST:=-all)
 
 $(OUT_PATH)/uname.out:
 	mkdir -p $(OUT_PATH)
-	uname -srm > $(OUT_PATH)/uname.out
+	misc/uname.sh > $(OUT_PATH)/uname.out
 
 .PHONY: clean
 test: $(OUT_PATH)/uname.out $(SUITE_LIST:=-test)
