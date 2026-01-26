@@ -272,7 +272,7 @@ static bool array_add(char*** array_ptr,
 	return true;
 }
 
-// Sort until the first period per strcmp.
+// Sort until the first period per strcmp, then the rest if equal.
 int no_extension_sort(const struct dirent** a, const struct dirent** b)
 {
 	const char* a_name = (const char*) ((*a)->d_name);
@@ -284,6 +284,8 @@ int no_extension_sort(const struct dirent** a, const struct dirent** b)
 	int result = strcmp(a_str, b_str);
 	free(a_str);
 	free(b_str);
+	if ( !result )
+		result = strcmp(a_name, b_name);
 	return result;
 }
 
@@ -465,8 +467,12 @@ static void json_output_result(FILE* output, const char* suite,
 static void json_output_results(FILE* output, const char* suite,
                                 const char* test, bool optional,
                                 const char* options, char** result_for_os,
-                                enum outcome* outcome_for_os)
+                                enum outcome* outcome_for_os,
+                                char** expectations,
+                                size_t expectations_count)
 {
+	(void) expectations;
+	(void) expectations_count;
 	for ( size_t o = 0; o < oss_count; o++ )
 		json_output_result(output, suite, test, optional, options, oss[o],
 		                   result_for_os[o], outcome_for_os[o]);
@@ -898,7 +904,9 @@ static void html_output_table_begin_options(FILE* output, const char* suite,
 static void html_output_results(FILE* output, const char* suite,
                                 const char* test, bool optional,
                                 const char* options, char** result_for_os,
-                                enum outcome* outcome_for_os)
+                                enum outcome* outcome_for_os,
+                                char** expectations,
+                                size_t expectations_count)
 {
 	(void) suite;
 	(void) optional;
@@ -928,7 +936,7 @@ static void html_output_results(FILE* output, const char* suite,
 	fprintf(output, "</a></th>\n");
 
 	const char* variants[OUTCOME_MAX][5] = {0};
-
+	size_t num_variants[OUTCOME_MAX] = {0};
 	for ( size_t o = 0; o < oss_count; o++ )
 	{
 		const char* result = result_for_os[o];
@@ -938,9 +946,13 @@ static void html_output_results(FILE* output, const char* suite,
 		{
 			for ( size_t v = 0; v < 5; v++ )
 			{
+				if ( outcome == GOOD && v < expectations_count &&
+				     strcmp(expectations[v], result) != 0 )
+					continue;
 				if ( !variants[outcome][v] )
 				{
 					variants[outcome][v] = result;
+					num_variants[outcome]++;
 					break;
 				}
 				if ( !strcmp(variants[outcome][v], result) )
@@ -999,14 +1011,14 @@ static void html_output_results(FILE* output, const char* suite,
 		enum outcome outcome = outcome_for_os[o];
 		const char* css_class = outcome_names[outcome];
 		size_t variant = 0;
-		if ( outcome == GOOD || outcome == BAD ||
-		     outcome == UNKNOWN || outcome == UNRATED )
+		if ( (outcome == GOOD || outcome == BAD ||
+		      outcome == UNKNOWN || outcome == UNRATED) &&
+		     2 <= num_variants[outcome] )
 		{
-			for ( size_t v = 0;
-			      variants[outcome][1] && variants[outcome][v] && v < 5;
-			      v++ )
+			for ( size_t v = 0; v < 5; v++ )
 			{
-				if ( !strcmp(variants[outcome][v], result) )
+				if ( variants[outcome][v] &&
+				     !strcmp(variants[outcome][v], result) )
 				{
 					variant = v + 1;
 					break;
@@ -1283,7 +1295,9 @@ static void (*output_table_begin_options)(FILE* output, const char* suite,
 static void (*output_results)(FILE* output, const char* suite,
                               const char* test, bool optional,
                               const char* options, char** result_for_os,
-                              enum outcome* outcome_for_os);
+                              enum outcome* outcome_for_os,
+                              char** expectations,
+                              size_t expectations_count);
 static void (*output_table_statistics)(FILE* output, const char* suite,
                                        const char* subsuite,
                                        const char* options,
@@ -1437,6 +1451,26 @@ static enum outcome classify(const char* test, const char* result,
 		}
 	}
 	return found_expectation ? BAD : UNRATED;
+}
+
+// Get the first N expectations for a test.
+static size_t get_expectations(const char* test,
+                               int expectations_count,
+                               struct dirent** expectations_entries,
+                               char** expectations,
+                               char** output,
+                               size_t output_size)
+{
+	size_t test_length = strlen(test);
+	size_t n = 0;
+	for ( int i = 0; i < expectations_count; i++ )
+	{
+		const char* name = expectations_entries[i]->d_name;
+		if ( !strncmp(name, test, test_length) && name[test_length] == '.' )
+			if ( n < output_size )
+				output[n++] = expectations[i];
+	}
+	return n;
 }
 
 static void report(FILE* global_output, const char* suite,
@@ -1825,9 +1859,13 @@ static void report_suite(FILE* global_output, const char* suite,
 				free(result_os_dir);
 			}
 
+			char* test_expectations[5];
+			size_t test_expectations_count =
+				get_expectations(test, expectations_count, expectations_entries,
+				                 expectations, test_expectations, 5);
 			output_results(output, suite, test, test_optional, test_options,
-				           result_for_os, outcome_for_os);
-
+				           result_for_os, outcome_for_os, test_expectations,
+			               test_expectations_count);
 			for ( size_t o = 0; o < oss_count; o++ )
 				free(result_for_os[o]);
 
