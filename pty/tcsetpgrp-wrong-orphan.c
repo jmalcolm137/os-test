@@ -2,6 +2,13 @@
 
 #include "suite.h"
 
+void on_sigttou(int signo)
+{
+	printf("SIGTTOU\n");
+	fflush(stdout);
+	_exit(1);
+}
+
 int main(void)
 {
 	int controller = posix_openpt(O_RDWR | O_NOCTTY);
@@ -49,6 +56,10 @@ int main(void)
 			while ( getppid() == member )
 				usleep(1000);
 			int result = 0;
+			// SIGTTOU is not supposed to happen because the EIO orphaned
+			// process group case is supposed to happen, and SIGTTOU is neither
+			// ignored nor blocked here.
+			signal(SIGTTOU, on_sigttou);
 			if ( tcsetpgrp(pty, getpgid(0)) < 0 )
 				result = errno;
 			orphan = getpid();
