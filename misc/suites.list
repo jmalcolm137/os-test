@@ -4,6 +4,7 @@ limits
 io
 malloc
 namespace
+paths
 process
 pty
 signal
