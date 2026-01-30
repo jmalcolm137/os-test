@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 
 #include <signal.h>
+#include <stdbool.h>
 #include <pthread.h>
 #include <unistd.h>
 
