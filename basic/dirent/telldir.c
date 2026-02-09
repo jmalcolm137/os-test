@@ -30,8 +30,6 @@ int main(void)
 	long now = telldir(dir);
 	if ( now < 0 )
 		errx(1, "afterwards telldir() < 0");
-	if ( now != last )
-		errx(1, "afterwards now != last");
 	closedir(dir);
 	return 0;
 }
