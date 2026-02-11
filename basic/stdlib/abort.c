@@ -25,7 +25,7 @@ int main(void)
 		return 0;
 	}
 #ifdef __HAIKU__
-	alarm(1); // abort gets on Haiku for some reason.
+	alarm(1); // abort gets stuck on Haiku for some reason.
 #endif
 	int status;
 	if ( waitpid(child, &status, 0) < 0 )
