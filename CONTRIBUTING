@@ -41,7 +41,7 @@ Writing Tests
 
 If you submit small C programs, we're more than happy to run them everywhere for
 you, and then provide you with portability information. If you follow the
-guidelines provided here, then it's easy for us to add your tests to the os-tes
+guidelines provided here, then it's easy for us to add your tests to the os-test
 project and provide value to everyone.
 
 The guidelines discussed here are based on years of experience running os-test
@@ -68,9 +68,9 @@ page.
 
 Suites either use expectation files, or the program exit code. Expectation files
 are useful for tests that study platform differences where multiple outcomes are
-allowed, when it interesting to know which outcome happened. Program exit codes
-are useful for binary tests that test a standard, where there is only one allowed
-outcome.
+allowed, when it is interesting to know which outcome happened. Program exit
+codes are useful for binary tests that test a standard, where there is only one
+allowed outcome.
 
 If the foo suite has a foo.expect directory, then that suite uses expectation
 files. The foo/bar.c test passes if the output is identical to any of the
@@ -87,7 +87,7 @@ Otherwise the foo suite uses the program exit code. A passing test must exit 0
 and not output anything else to the standard output and error. A failing test
 must emit an error message to the standard error and exit non-zero.
 
-If a test exits non-zero, it must output an error messages to stderr.
+If a test exits non-zero, it must output an error message to stderr.
 
 os-test strives to write tests as well as possible, including theoretical or
 rare problems, if there is a way to avoid such problems.
@@ -165,7 +165,7 @@ psuedoterminals, and it may be complex to properly set up and properly tear down
 tests in every possible situation.
 
 If you spawn a child process, wait for its completion and format proper error
-messages if it unexpectedly exits non-zero or if it unexpectedly exits on a a
+messages if it unexpectedly exits non-zero or if it unexpectedly exits on a
 signal. Grab the boilerplate code from an existing test.
 
 Race conditions may be unavoidable, in which case a `sleep(1)` call or a
