@@ -27,6 +27,9 @@ static void exit_handler(void)
 
 int main(void)
 {
+#ifdef __sun__ /* Solaris */
+	alarm(1);
+#endif
 	// Allocate a shared page.
 	long page_size = sysconf(_SC_PAGESIZE);
 	if ( page_size < 0 )

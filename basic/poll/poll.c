@@ -8,6 +8,9 @@
 
 int main(void)
 {
+#ifdef __minix__
+	alarm(1);
+#endif
 	// Fill a pipe buffer and empty the pipe, one byte at a time.
 	int fds[2];
 	if ( pipe(fds) < 0 )
