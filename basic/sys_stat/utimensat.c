@@ -49,8 +49,8 @@ int main(void)
 	if ( fstat(fd, &st) < 0 )
 		err(1, "fstat");
 	if ( st.st_atim.tv_sec != times[0].tv_sec )
-		errx(1, "futimens did not set atim");
+		errx(1, "utimensat did not set atim");
 	if ( st.st_mtim.tv_sec != times[1].tv_sec )
-		errx(1, "futimens did not set mtim");
+		errx(1, "utimensat did not set mtim");
 	return 0;
 }
