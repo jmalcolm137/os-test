@@ -2,6 +2,7 @@
 
 #include <setjmp.h>
 #include <signal.h>
+#include <stdbool.h>
 
 #include "../basic.h"
 
