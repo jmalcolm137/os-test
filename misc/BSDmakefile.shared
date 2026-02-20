@@ -1,4 +1,4 @@
-TEST_SOURCES != find . -name '*.c' | sed 's,^\./,,' | sort | grep -E 'statvfs|time|wait|regex'
+TEST_SOURCES != find . -name '*.c' | sed 's,^\./,,' | sort
 TESTS := $(TEST_SOURCES:.c=)
 OS != uname -s
 OUT_DIRECTORY ?= ../out
