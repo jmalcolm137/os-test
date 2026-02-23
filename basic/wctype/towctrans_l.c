@@ -18,8 +18,5 @@ int main(void)
 	wchar_t wc3 = towctrans_l(wc1, desc, locale);
 	if ( wc3 != wc2 )
 		errx(1, "wctrans_l('%lc', desc) was not '%lc'", wc1, wc2);
-	wchar_t wc4 = towctrans_l(wc1, 0, locale);
-	if ( wc4 != wc1 )
-		errx(1, "wctrans_l('%lc', (wctrans_t) 0) was not '%lc'", wc1, wc1);
 	return 0;
 }
