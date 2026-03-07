@@ -31,7 +31,7 @@ LDFLAGS += -lm
 .endif
 .endif
 .if ${OS} == AIX
-  EXTRA_LDFLAGS += -latomic
+  EXTRA_LDFLAGS += -liconv -latomic
 .endif
 .if ${OS} == Darwin
   EXTRA_LDFLAGS += -liconv

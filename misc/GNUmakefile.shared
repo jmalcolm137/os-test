@@ -27,7 +27,7 @@ endif
 endif
 endif
 ifeq ($(OS),AIX)
-  EXTRA_LDFLAGS += -latomic
+  EXTRA_LDFLAGS += -liconv -latomic
 endif
 ifeq ($(OS),Darwin)
   EXTRA_LDFLAGS += -liconv
