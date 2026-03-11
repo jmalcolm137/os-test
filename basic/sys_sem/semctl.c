@@ -28,6 +28,7 @@ static void cleanup(void)
 	sigset_t set, oldset;
 	sigemptyset(&set);
 	sigaddset(&set, SIGINT);
+	sigaddset(&set, SIGALRM);
 	sigaddset(&set, SIGQUIT);
 	sigaddset(&set, SIGTERM);
 	sigprocmask(SIG_BLOCK, &set, &oldset);
@@ -55,9 +56,11 @@ int main(void)
 	struct sigaction sa = { .sa_handler = on_signal };
 	sigemptyset(&sa.sa_mask);
 	sigaddset(&sa.sa_mask, SIGINT);
+	sigaddset(&sa.sa_mask, SIGALRM);
 	sigaddset(&sa.sa_mask, SIGQUIT);
 	sigaddset(&sa.sa_mask, SIGTERM);
 	if ( sigaction(SIGINT, &sa, NULL) < 0 ||
+	     sigaction(SIGALRM, &sa, NULL) < 0 ||
 	     sigaction(SIGQUIT, &sa, NULL) < 0 ||
 	     sigaction(SIGTERM, &sa, NULL) < 0 )
 	     err(1, "sigaction");
