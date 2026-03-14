@@ -9,6 +9,18 @@ NetBSD, OpenBSD, and Sortix.
 os-test has been generously funded by the Next Generation Internet Zero Commons
 fund managed by the NLnet Foundation <https://sortix.org/blog/os-test-funding/>.
 
+## Dependencies ##
+
+os-test strives to have as few dependencies as possible. However, some parts of
+POSIX are provided as ports on some operating systems, such as libiconv, libintl,
+libcrypt, and libgdbm_compat. You will need to install those libraries if this
+is how your operating system provides that part of POSIX/XSI, or you can
+override the `EXTRA_LDFLAGS` variable to not link with them.
+
+On BSD systems, `/usr/local/include` and `/usr/local/lib` are not in the default
+compiler search path, but `os-test` explicitly searches these directories to
+find e.g. the `libintl` port. See below on how to configure this behavior.
+
 ## Usage ##
 
 os-test uses makefiles and is compatible with both GNU and BSD make by having
@@ -124,6 +136,14 @@ manually force the following variables when invoking `make`:
 * `CC` - The C compiler that runs on the build system and produces executables
   for the host system.
 
+* `USR_LOCAL_INCLUDE` - Set to `-L/usr/local/include` on BSD systems, and is
+  added to `CPPFLAGS`. You can use this variable to opt in/out of using
+  ports in addition to the base system.
+
+* `USR_LOCAL_LIB` - Set to `-L/usr/local/lib` on BSD systems, and is
+  added to `EXTRA_LDFLAGS`. You can use this variable to opt in/out of using
+  ports in addition to the base system.
+
 * `CFLAGS` - The required options to the C compiler that makes it function
   correctly for the host system environment. Typically this will include
   `-pthread` to turn on threading support. Warnings should be omitted as some
@@ -133,7 +153,9 @@ manually force the following variables when invoking `make`:
 * `CPPFLAGS` - Additional C preprocessor options for the C compiler. This
   variable must typically not contain any feature macros, or the test results
   will be invalid, as the feature macros are added by the compile scripts in
-  `misc/` as needed to measure compliance.
+  `misc/` as needed to measure compliance. On BSD systems, you may wish to use
+  `-I/usr/local/include` as e.g. libintl is now part of POSIX and is provided as
+   a port.
 
 * `LDFLAGS` - The options required to link with the POSIX standard library,
   which may only include `-lc -lpthread -lm -lrt -lxnet` or the test results
@@ -141,7 +163,9 @@ manually force the following variables when invoking `make`:
 
 * `EXTRA_LDFLAGS` - Additional link options for non-standard libraries that are
   required by the implementation. These could be e.g.
-  `-liconv -lcrypt -liconv -latomic` and such.
+  `-lgdbm_compat -lintl -liconv -lcrypt -liconv -latomic` and such. On BSD
+  systems, you may wish to use `-L/usr/local/include` as e.g. libintl is now
+  part of POSIX and is provided as a port.
 
 The `CC_FOR_BUILD`, `CFLAGS_FOR_BUILD`, `CPPFLAGS_FOR_BUILD`, and
 `LDFLAGS_FOR_BUILD` variables are used to compile programs that run on the

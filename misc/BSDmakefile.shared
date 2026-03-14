@@ -37,19 +37,23 @@ LDFLAGS += -lm
   EXTRA_LDFLAGS += -liconv
 .endif
 .if ${OS} == DragonFly
-  EXTRA_LDFLAGS += -lrt -lcrypt
+  USR_LOCAL_LIB ?= -L/usr/local/lib
+  USR_LOCAL_INCLUDE ?= -I/usr/local/include
+  EXTRA_LDFLAGS += -lintl -lrt -lcrypt
 .endif
 .if ${OS} == FreeBSD
-  EXTRA_LDFLAGS += -lstdthreads -lcrypt
+  USR_LOCAL_LIB ?= -L/usr/local/lib
+  USR_LOCAL_INCLUDE ?= -I/usr/local/include
+  EXTRA_LDFLAGS += -lintl -lstdthreads -lcrypt
 .endif
 .if ${OS} == GNU
-  EXTRA_LDFLAGS += -lcrypt -latomic
+  EXTRA_LDFLAGS += -lgdbm_compat -lcrypt -latomic
 .endif
 .if ${OS} == Haiku
-  EXTRA_LDFLAGS += -lnetwork -lbsd -latomic
+  EXTRA_LDFLAGS += -lgdbm_compat -lintl -lnetwork -lbsd -latomic
 .endif
 .if ${OS} == Linux
-  EXTRA_LDFLAGS += -lcrypt -latomic
+  EXTRA_LDFLAGS += -lgdbm_compat -lcrypt -latomic
 .endif
 .if ${OS} == Managarm
   EXTRA_LDFLAGS += -lintl -liconv
@@ -59,7 +63,14 @@ LDFLAGS += -lm
   STD_C17 = -std=c11
 .endif
 .if ${OS} == NetBSD
+  USR_LOCAL_LIB ?= -L/usr/local/lib
+  USR_LOCAL_INCLUDE ?= -I/usr/local/include
   EXTRA_LDFLAGS += -lintl -lcrypt
+.endif
+.if ${OS} == OpenBSD
+  USR_LOCAL_LIB ?= -L/usr/local/lib
+  USR_LOCAL_INCLUDE ?= -I/usr/local/include
+  EXTRA_LDFLAGS += -lintl
 .endif
 .if ${OS} == Redox
   EXTRA_LDFLAGS += -lintl -liconv
@@ -71,6 +82,8 @@ LDFLAGS += -lm
   LDFLAGS += -lxnet
   EXTRA_LDFLAGS += -lsocket -latomic
 .endif
+EXTRA_LDFLAGS := $(USR_LOCAL_LIB) $(EXTRA_LDFLAGS)
+CPPFLAGS := $(USR_LOCAL_INCLUDE) $(CPPFLAGS)
 
 CC_FOR_BUILD ?= $(CC)
 CFLAGS_FOR_BUILD ?= $(CFLAGS)
