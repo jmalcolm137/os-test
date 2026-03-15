@@ -1,1 +1,1 @@
-../misc/Makefile.suite
+BSDmakefile

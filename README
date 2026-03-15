@@ -167,6 +167,12 @@ manually force the following variables when invoking `make`:
   systems, you may wish to use `-L/usr/local/include` as e.g. libintl is now
   part of POSIX and is provided as a port.
 
+* `SHARED_CFLAGS' - The options required to create a shared library. By default
+  this variable is `-shared -fPIC`.
+
+* `NO_SHARED` - If dynamic linking is not implemented, set this variable to `1`
+  and shared libraries will not be built.
+
 The `CC_FOR_BUILD`, `CFLAGS_FOR_BUILD`, `CPPFLAGS_FOR_BUILD`, and
 `LDFLAGS_FOR_BUILD` variables are used to compile programs that run on the
 current machine in order to process test results.
