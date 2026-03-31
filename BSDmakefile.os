@@ -20,6 +20,7 @@ $(OS):
 	mkdir -p 'tmp/$(OS)'
 	cp -R -t 'tmp/$(OS)' -- Makefile BSDmakefile GNUmakefile misc $(SUITE_LIST)
 	echo $(SUITE_LIST) | tr ' ' '\n' > 'tmp/$(OS)/misc/suites.list'
+	$(MAKE) -C tmp/$* clean
 	cd 'tmp/$(OS)' && '../../os/$(OS)'
 	mkdir -p out
 	rm -rf 'out/$(OS)'

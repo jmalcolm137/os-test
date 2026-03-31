@@ -18,6 +18,7 @@ test: $(OS_LIST)
 	mkdir -p 'tmp/$*'
 	cp -R -t 'tmp/$*' -- Makefile BSDmakefile GNUmakefile misc $(SUITE_LIST)
 	echo $(SUITE_LIST) | tr ' ' '\n' > 'tmp/$*/misc/suites.list'
+	$(MAKE) -C tmp/$* clean
 	cd 'tmp/$*' && '../../os/$*'
 	mkdir -p out
 	rm -rf 'out/$*'
