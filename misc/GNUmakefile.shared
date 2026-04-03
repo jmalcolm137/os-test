@@ -71,7 +71,6 @@ ifeq ($(OS),OpenBSD)
 endif
 ifeq ($(OS),Redox)
   EXTRA_LDFLAGS += -lintl -liconv
-  NO_SHARED=1
 endif
 ifeq ($(OS),Sortix)
   EXTRA_LDFLAGS += -lintl -liconv
