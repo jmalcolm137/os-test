@@ -37,7 +37,9 @@ clean:
 	rm -rf out
 	rm -rf html
 	rm -rf tmp
+	rm -f misc/genbasic
 	rm -f misc/html
+	rm -f misc/namespace
 	rm -f os-test.json
 	rm -f os-test.jsonl
 

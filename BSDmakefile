@@ -34,7 +34,9 @@ $(SUITE)-test:
 .PHONY: clean
 clean: $(SUITE_LIST:=-clean)
 	rm -rf tmp
+	rm -f misc/genbasic
 	rm -f misc/html
+	rm -f misc/namespace
 
 .PHONY: clean-html
 clean-html:
