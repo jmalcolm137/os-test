@@ -21,7 +21,7 @@ int main(void)
 	{
 		char msg[256];
 		regerror(ret, &re, msg, sizeof(msg));
-		errx(1, "regcomp: %s", msg);
+		errx(1, "regexec: %s", msg);
 	}
 	if ( (size_t) matches[0].rm_so != 0 &&
 	     (size_t) matches[0].rm_eo != strlen(string) )
