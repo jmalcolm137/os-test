@@ -22,8 +22,8 @@ int main(void)
 	// is what the standard implies. However, NetBSD introduced a bug in 2001
 	// where it free'd the key in hdestroy. This bug propagated to OpenBSD,
 	// FreeBSD, and Minix. From FreeBSD it went into DragonFly BSD and macOS. It
-	// got fixed in NetBSD and FreeBSD in 2014, and the fix went into Minix in
-	// 2016. However, DragonFly BSD, macOS, and OpenBSD still crash if the
+	// got fixed in NetBSD and FreeBSD in 2014, the fix went into Minix in 2016,
+	// and OpenBSD in 2026. However, DragonFly BSD and macOS still crash if the
 	// key was not allocated by malloc. This behavior is a bug. The solution is
 	// to assume the key is user allocated and stays alive until hdestroy, or to
 	// strdup a copy internally.
