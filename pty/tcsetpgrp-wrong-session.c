@@ -14,6 +14,7 @@ int main(void)
 	char* name = ptsname(controller);
 	if ( !name )
 		err(1, "unlockpt");
+	pid_t old_pgid = getpgid(0);
 	pid_t session = fork();
 	if ( session < 0 )
 		err(1, "fork");
@@ -30,13 +31,13 @@ int main(void)
 		if ( ioctl(pty, TIOCSCTTY, 0) < 0 && errno != ENOTTY )
 			err(1, "ioctl: TIOCSCTTY");
 #endif
-		if ( tcsetpgrp(pty, getpgid(getppid())) < 0 )
+		if ( tcsetpgrp(pty, old_pgid) < 0 )
 			err(1, "tcsetpgrp");
 		pid_t tty_pgrp = tcgetpgrp(pty);
 		if ( tty_pgrp < 0 )
 			err(1, "tcgetpgrp");
-		if ( tty_pgrp != getpgid(getppid()) )
-			errx(1, "tcgetpgrp() != getpgid(getppid())");
+		if ( tty_pgrp != old_pgid )
+			errx(1, "tcgetpgrp() != old_pgid");
 		exit(0);
 	}
 	int status;
