@@ -1,4 +1,4 @@
-/* Test tcsetpgrp to a process group. */
+/* Test tcgetpgrp in a new session. */
 
 #include "suite.h"
 
