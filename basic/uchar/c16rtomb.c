@@ -7,9 +7,14 @@
 
 int main(void)
 {
-	if ( !setlocale(LC_CTYPE, "C.UTF-8") &&
-	     !setlocale(LC_CTYPE, "POSIX.UTF-8") )
-		errx(1, "no UTF-8 locale");
+	const char* utf8_locale = getenv("OS_TEST_UTF8_LOCALE");
+	if ( !utf8_locale )
+		utf8_locale = "C.UTF-8";
+	if ( !setlocale(LC_CTYPE, utf8_locale) &&
+	     !setlocale(LC_CTYPE, "C.UTF-8") &&
+	     !setlocale(LC_CTYPE, "POSIX.UTF-8") &&
+	     !setlocale(LC_CTYPE, "en_US.UTF-8") )
+		errx(1, "setlocale LC_CTYPE failed: %s", utf8_locale);
 
 	mbstate_t ps = {0};
 	char buf[MB_CUR_MAX];
