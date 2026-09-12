@@ -1,12 +1,13 @@
 basic
 include
-limits
 io
+limits
 malloc
 namespace
 paths
 process
 pty
+regex
 signal
 stdio
 udp

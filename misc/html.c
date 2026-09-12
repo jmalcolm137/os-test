@@ -137,6 +137,7 @@ static const char* option_names[] =
 	"UP\0User Portability Utilities",
 	"UU\0UUCP Utilities",
 	"XSI\0X/Open System Interfaces",
+	"nonstandard\0Nonstandard Extensions",
 };
 
 struct statistics
