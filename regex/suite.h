@@ -1,5 +1,3 @@
-/* Test whether a basic regcomp invocation works. */
-
 #include <errno.h>
 #include <regex.h>
 #include <stdarg.h>
