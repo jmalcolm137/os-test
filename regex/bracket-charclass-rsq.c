@@ -32,7 +32,7 @@ void run(void)
 	reject("[[=]=]x]", "");
 	reject("[[=]=]x]", ".");
 	match("[[=]=]x]", "x");
-	reject("[=]=]x]", "[");
+	reject("[[=]=]x]", "[");
 	match("[[=]=]x]", "]");
 	reject("[[=]=]x]", "y");
 }
