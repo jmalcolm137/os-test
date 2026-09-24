@@ -1,46 +1,59 @@
-/* Test whether brackets character class elements works. */
+/* Test whether bracket character class elements works. */
 
 #include "suite.h"
 
 void run(void)
 {
-	match("[[=a=]]", "a");
-	reject("[[=a=]]", "b");
-	reject("[[=a=]]", "A");
+	match("[[:alnum:]]", "a");
+	match("[[:alnum:]]", "Z");
+	match("[[:alnum:]]", "0");
+	reject("[[:alnum:]]", "#");
+	reject("[^[:alnum:]]", "a");
+	reject("[^[:alnum:]]", "Z");
+	reject("[^[:alnum:]]", "0");
+	match("[^[:alnum:]]", "#");
 
-	partial("[[=a=][=b=]]", "ab", (regmatch_t) { .rm_so = 0, .rm_eo = 1 });
-	partial("[[=a=][=b=]]", "ba", (regmatch_t) { .rm_so = 0, .rm_eo = 1 });
-	partial("[[=a=][=b=]]", "cba", (regmatch_t) { .rm_so = 1, .rm_eo = 2 });
-	partial("[^[=a=][=b=]]", "cba", (regmatch_t) { .rm_so = 0, .rm_eo = 1 });
+	match("[[:cntrl:]]", "\n");
+	reject("[[:cntrl:]]", "n");
 
-	// [ is not a META_CHAR and there are no special rules for it, so it's just
-	// a regular COLL_ELEM_SINGLE here, and it is allowed as an equivalence
-	// class. This case works on no existing systems as of this writing, but
-	// follows from the POSIX regular expression grammar.
-	reject("[[=[=]x]", "");
-	reject("[[=[=]x]", ".");
-	match("[[=[=]x]", "x");
-	match("[[=[=]x]", "[");
-	reject("[[=[=]x]", "]");
-	reject("[[=[=]x]", "y");
+	match("[[:lower:]]", "a");
+	reject("[[:lower:]]", "A");
 
-	match("[[=\\=]]", "\\");
-	reject("[[=\\=]]", "b");
-	reject("[[=\\=]]", "=");
-	reject("[[=\\=]]", "[");
-	reject("[[=\\=]]", "]");
+	match("[[:upper:]]", "A");
+	reject("[[:upper:]]", "a");
 
-	match("[\\[=a=]]", "\\");
-	match("[\\[=a=]]", "a");
-	reject("[\\[=a=]]", "b");
-	reject("[\\[=a=]]", "=");
-	reject("[\\[=a=]]", "[");
-	reject("[\\[=a=]]", "]");
-	reject("[\\[=a=]]", "b]");
-	reject("[\\[=a=]]", "=]");
-	reject("[\\[=a=]]", "[]");
-	reject("[\\[=a=]]", "]]");
+	match("[[:space:]]", " ");
+	reject("[[:space:]]", "_");
 
+	match("[[:alpha:]]", "A");
+	reject("[[:alpha:]]", "1");
+
+	match("[[:digit:]]", "1");
+	reject("[[:digit:]]", "A");
+
+	match("[[:print:]]", " ");
+	reject("[[:print:]]", "\n");
+
+	match("[[:upper:]]", "A");
+	reject("[[:upper:]]", "a");
+
+	match("[[:blank:]]", "\t");
+	reject("[[:blank:]]", "\n");
+
+	match("[[:graph:]]", "!");
+	reject("[[:graph:]]", " ");
+
+	match("[[:punct:]]", "!");
+	reject("[[:punct:]]", "0");
+
+	match("[[:xdigit:]]", "F");
+	reject("[[:xdigit:]]", "G");
+
+	match("[\\[:alnum:]]", "\\");
+	match("[\\[:alnum:]]", "a");
+	match("[\\[:alnum:]]", "Z");
+	match("[\\[:alnum:]]", "0");
+	reject("[\\[:alnum:]]", "#");
 }
 
 int main(void)

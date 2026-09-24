@@ -1,4 +1,4 @@
-/* Test whether brackets collate elements works. */
+/* Test whether bracket collate elements works. */
 
 #include "suite.h"
 
