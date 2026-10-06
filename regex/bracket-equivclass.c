@@ -1,4 +1,4 @@
-/* Test whether bracket equivalance class elements works. */
+/* Test whether bracket equivalence class elements works. */
 
 #include "suite.h"
 

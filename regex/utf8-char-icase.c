@@ -1,5 +1,5 @@
 /*[nonstandard]*/
-/* Test whether characters work with UTF-8 encoding (insensivite). */
+/* Test whether characters work with UTF-8 encoding (insensitive). */
 
 #include "suite.h"
 

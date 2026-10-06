@@ -1,5 +1,5 @@
 /*[nonstandard]*/
-/* Test whether brackets work with UTF-8 encoding (insensivite). */
+/* Test whether brackets work with UTF-8 encoding (insensitive). */
 
 #include "suite.h"
 

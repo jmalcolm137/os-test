@@ -1,5 +1,5 @@
 /*[nonstandard]*/
-/* Test whether periods work with UTF-8 encoding (insensivite). */
+/* Test whether periods work with UTF-8 encoding (insensitive). */
 
 #include "suite.h"
 

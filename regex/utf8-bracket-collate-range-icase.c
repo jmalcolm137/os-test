@@ -1,5 +1,5 @@
 /*[nonstandard]*/
-/* Test whether collatation ranges work with UTF-8 encoding (insensivite). */
+/* Test whether collatation ranges work with UTF-8 encoding (insensitive). */
 
 #include "suite.h"
 
