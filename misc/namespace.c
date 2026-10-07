@@ -554,6 +554,30 @@ static bool parse_asm(const char** input_ptr)
 	return !depth;
 }
 
+static bool parse_alignas(const char** input_ptr)
+{
+	if ( !parse_token(input_ptr, "_Alignas") )
+		return false;
+	const char* input = *input_ptr;
+	size_t i = 0;
+	while ( input[i] && isspace((unsigned char) input[i]) )
+		i++;
+	if ( input[i] != '(' )
+		return false;
+	i++;
+	size_t depth = 1;
+	for ( ; input[i] && depth; i++ )
+	{
+		if ( input[i] == '(' )
+			depth++;
+		else if ( input[i] == ')' )
+			depth--;
+	}
+	*input_ptr = input + i;
+	parse_space(input_ptr);
+	return !depth;
+}
+
 static bool parse_typeof(const char** input_ptr)
 {
 	if ( !parse_token(input_ptr, "__typeof__") )
@@ -602,7 +626,8 @@ static bool parse_attributes(const char** input_ptr)
 	bool any = false;
 	while ( parse_new_attribute(input_ptr) ||
 	        parse_attribute(input_ptr) ||
-	        parse_asm(input_ptr) )
+	        parse_asm(input_ptr) ||
+	        parse_alignas(input_ptr) )
 		any = true;
 	return any;
 }
