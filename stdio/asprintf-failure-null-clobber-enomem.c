@@ -45,7 +45,10 @@ static void exhaust_memory(void)
 		if ( size < (uint64_t) page_size )
 			break;
 		if ( SIZE_MAX <= size  )
+		{
+			exponent--;
 			continue;
+		}
 		// A single system wide zero page can be shared in this case on systems
 		// without actually spending any physical memory, even on systems
 		// without overcommit.
