@@ -15,8 +15,7 @@ void run(void)
 
 	// [ is not a META_CHAR and there are no special rules for it, so it's just
 	// a regular COLL_ELEM_SINGLE here, and it is allowed as an equivalence
-	// class. This case works on no existing systems as of this writing, but
-	// follows from the POSIX regular expression grammar.
+	// class.
 	reject("[[=[=]x]", "");
 	reject("[[=[=]x]", ".");
 	match("[[=[=]x]", "x");
