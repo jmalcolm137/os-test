@@ -7,7 +7,7 @@
 
 int main(void)
 {
-	long input = 0xF0000000000000;
+	long long input = 0xF0000000000000;
 	int output = ffsll(input);
 	int expected = 53;
 	if ( output != expected )
