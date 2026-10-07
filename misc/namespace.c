@@ -1141,9 +1141,24 @@ int main(int argc, char* argv[])
 
 	if ( argc - optind < 1 )
 		errx(1, "expected input path");
+	if ( !include_dir )
+		errx(1, "expected -I include_dir option");
+	if ( !header )
+		errx(1, "expected -i header option");
+	// TODO: Since -e is connected to stdout, the -o option is required to send
+	//       that information elsewhere.
+	if ( !output_path )
+		errx(1, "expected -o header option");
+	// TODO: The below code assumes uses ftello to see if anything was written
+	//       to the error file, which doesn't work if it's a terminal, so the
+	//       -e option is required for now.
+	if ( !error_path )
+		errx(1, "expected -e header option");
 
-	mkdir_parent_of(error_path, 0777);
-	mkdir_parent_of(output_path, 0777);
+	if ( error_path )
+		mkdir_parent_of(error_path, 0777);
+	if ( output_path )
+		mkdir_parent_of(output_path, 0777);
 
 	if ( error_path && !freopen(error_path, "w", stdout) )
 		err(1, "%s", error_path);
@@ -1169,6 +1184,7 @@ int main(int argc, char* argv[])
 		free(input);
 	}
 
+	// TODO: Doesn't work if the error file is a terminal.
 	if ( !ftello(stdout) )
 	{
 		if ( unlink(error_path) < 0 )
@@ -1180,13 +1196,14 @@ int main(int argc, char* argv[])
 	if ( !outcome )
 		outcome = "good";
 
-	FILE* out = fopen(output_path, "w");
+	FILE* out = output_path ? fopen(output_path, "w") : stdout;
 	if ( !out )
 		err(1, "%s", output_path);
 	fprintf(out, "%s\n", outcome);
 	if ( ferror(out) || fflush(out) == EOF )
-		err(1, "write: %s", output_path);
-	fclose(out);
+		err(1, "write: %s", output_path ? output_path : "stdout");
+	if ( output_path )
+		fclose(out);
 
 	return 0;
 }
