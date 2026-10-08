@@ -14,7 +14,13 @@
 #endif
 
 // Fix CMPLX macros missing on some systems. Use complex to detect complex.h.
-#ifdef complex
+#if defined(complex) && !(defined(CMPLXF) && defined(CMPLX) && defined(CMPLXL))
+
+// Support old compilers without __has_builtin. It is always defined as a macro
+// on systems that support it.
+#ifndef __has_builtin
+#define __has_builtin(x) 0
+#endif
 
 // Minix is shipping clang 3.6 which doesn't support __builtin_complex,
 // introduced in clang 19.1.0
