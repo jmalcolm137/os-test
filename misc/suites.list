@@ -12,3 +12,4 @@ regex
 signal
 stdio
 udp
+unix
