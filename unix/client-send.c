@@ -47,10 +47,6 @@ int main(void)
 		err(1, "accept");
 	ssize_t amount;
 	char x = 'x';
-	// send is supposed to fail ENOTCONN because the socket is not connected.
-	// Haiku will fail EDESTADDRREQ, but this error is wrong, because it is used
-	// only for non-connection mode sockets and AF_UNIX SOCK_STREAM is
-	// connection mode.
 	amount = send(client, &x, sizeof(x), 0);
 	if ( amount < 0 )
 		err(1, "client send");
