@@ -20,7 +20,7 @@ int main(void)
 	// POLLIN is not expected because read would block.
 	// POLLOUT is expected becasue write would not block.
 	// POLLERR is unexpected because there is no error.
-	// POLLHUP is unexpected because the connection is established. 
+	// POLLHUP is unexpected because the connection is established.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )
 		errx(1, "poll returned 0");
