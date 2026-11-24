@@ -8,7 +8,6 @@ int main(void)
 	if ( socketpair(AF_UNIX, SOCK_STREAM, 0, fds) < 0 )
 		err(1, "socketpair");
 	int client = fds[0];
-	int server = fds[1];
 	unsigned char buf[64];
 	ssize_t sent = 0;
 	ssize_t amount;
