@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <poll.h>
+#include <signal.h>
 #include <stdarg.h>
 #include <stdbool.h>
 #include <stddef.h>
@@ -14,6 +15,16 @@
 #include <unistd.h>
 
 #include "../misc/errors.h"
+
+__attribute__((unused))
+static void sigpipe(int signum)
+{
+	(void) signum;
+	int errnum = errno;
+	printf("SIGPIPE\n");
+	fflush(stdout);
+	errno = errnum;
+}
 
 __attribute__((unused))
 static char* create_tmpdir(void)
