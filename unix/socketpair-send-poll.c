@@ -26,7 +26,7 @@ int main(void)
 	// read is supposed to succeed.
 	// write is supposed to succeed.
 	// POLLIN is expected because read would not block.
-	// POLLOUT is expected becasue write would not block.
+	// POLLOUT is expected because write would not block.
 	// POLLERR is unexpected because there is no error.
 	// POLLHUP is unexpected because the connection is established.
 	// POLLNVAL is unexpected because the file descriptor is valid.

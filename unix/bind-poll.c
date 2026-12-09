@@ -39,7 +39,7 @@ int main(void)
 	// read is supposed to fail ENOTCONN.
 	// write is supposed to fail ENOTCONN.
 	// POLLIN is not expected because read would not succeed.
-	// POLLOUT is not expected becasue write would not succeed.
+	// POLLOUT is not expected because write would not succeed.
 	// POLLERR is expected because read and write will fail ENOTCONN.
 	// POLLHUP is unknown beccause the socket technically hasn't been hung up
 	// but isn't connected, so I am unclear how to interpret this case.
