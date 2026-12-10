@@ -32,10 +32,10 @@ int main(void)
 	struct sockaddr_un name = { .sun_path = "(uninitialized)" };
 	socklen_t namelen = sizeof(name);
 	if ( getsockname(fd, (struct sockaddr*) &name, &namelen) < 0 )
-		err(1, "getpeername");
+		err(1, "getsockname");
 	if ( namelen <= offsetof(struct sockaddr_un, sun_path) )
 		printf("(pathless)\n");
-	// getpeername is supposed to return the name of the socket.
+	// getsockname is supposed to return the name of the socket.
 	else if ( !strcmp(name.sun_path, socket_path) )
 		printf("socket\n");
 	else if ( name.sun_path[0] )
