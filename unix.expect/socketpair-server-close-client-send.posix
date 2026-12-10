@@ -1,0 +1,3 @@
+SIGPIPE
+client send: EPIPE
+server recv: EBADF
