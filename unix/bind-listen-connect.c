@@ -29,7 +29,7 @@ int main(void)
 		err(1, "first socket");
 	struct sockaddr_un local = { .sun_family = AF_UNIX };
 	if ( sizeof(local.sun_path) <= strlen(socket_path) )
-		errx(1, "path is too long for an unix socket: %s", socket_path);
+		errx(1, "path is too long for a unix socket: %s", socket_path);
 	strcpy(local.sun_path, socket_path);
 	if ( bind(listener, (struct sockaddr*) &local, sizeof(local)) < 0 )
 		err(1, "first bind");
@@ -40,7 +40,7 @@ int main(void)
 		err(1, "second socket");
 	struct sockaddr_un other_local = { .sun_family = AF_UNIX };
 	if ( sizeof(other_local.sun_path) <= strlen(other_path) )
-		errx(1, "path is too long for an unix socket: %s", other_path);
+		errx(1, "path is too long for a unix socket: %s", other_path);
 	strcpy(other_local.sun_path, other_path);
 	if ( bind(other, (struct sockaddr*) &other_local, sizeof(other_local)) < 0 )
 		err(1, "second bind");
