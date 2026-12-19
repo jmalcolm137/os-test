@@ -14,6 +14,13 @@ int main(void)
 		err(1, "client shutdown");
 	if ( shutdown(server, SHUT_WR) < 0 )
 		err(1, "server shutdown");
+	// read is supposed to return 0 because the other side has finished writing.
+	// write is supposed to SIGPIPE+EPIPE.
+	// POLLIN is expected because read would return 0.
+	// POLLOUT is not expected because write would not succeed.
+	// POLLERR is not expected because there is no socket error.
+	// POLLHUP is expected because both peers have finished writing.
+	// POLLNVAL is unexpected because the file descriptor is valid.
 	struct pollfd pfd;
 	memset(&pfd, 0, sizeof(pfd));
 	pfd.fd = client;

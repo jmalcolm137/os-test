@@ -21,6 +21,14 @@ int main(void)
 	int num_events = poll(&pfd, 1, 0);
 	if ( num_events < 0 )
 		err(1, "poll");
+	// read is supposed to return 0.
+	// write is supposed to SIGPIPE+EPIPE.
+	// POLLIN is expected because read would return 0.
+	// POLLOUT is not expected because write would not succeed.
+	// POLLERR is not expected because there is no socket error.
+	// POLLHUP is expected because the socket has been shut down in both
+	// directions on both sockets.
+	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )
 		errx(1, "poll returned 0");
 	printf("0");

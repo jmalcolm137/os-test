@@ -21,9 +21,9 @@ int main(void)
 	// read is supposed to return 0.
 	// write is supposed to succeed.
 	// POLLIN is expected because read would return 0.
-	// POLLOUT is expected because write would succeed.
+	// POLLOUT is not expected because write fail SIGPIPE+EPIPE.
 	// POLLERR is not expected because read and write will succeed.
-	// POLLHUP is not expected it is mutually incompatible with POLLOUT.
+	// POLLHUP is expected because the remote has hung up.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )
 		errx(1, "poll returned 0");

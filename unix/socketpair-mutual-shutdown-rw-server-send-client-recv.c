@@ -16,6 +16,7 @@ int main(void)
 		err(1, "server shutdown");
 	ssize_t amount;
 	char c = 'x';
+	// send is supposed to SIGPIPE+EPIPE.
 	amount = send(server, &c, sizeof(c), 0);
 	if ( amount < 0 && errno == EPIPE )
 		warn("server send");

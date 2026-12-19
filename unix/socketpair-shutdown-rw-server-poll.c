@@ -19,13 +19,13 @@ int main(void)
 	int num_events = poll(&pfd, 1, 0);
 	if ( num_events < 0 )
 		err(1, "poll");
-	// read is supposed to fail ENOTCONN.
-	// write is supposed to fail ENOTCONN.
-	// POLLIN is not expected because read would not succeed.
-	// POLLOUT is not expected because write would not succeed.
+	// read is supposed to return 0.
+	// write is supposed to SIGPIPE+EPIPE.
+	// POLLIN is expected because read would return 0.
+	// POLLOUT might be expected if the socket is unaware that the remote has
+	// stopped receiving, otherwise it is not not expected.
 	// POLLERR is expected because read and write will fail ENOTCONN.
-	// POLLHUP is unknown beccause the socket technically hasn't been hung up
-	// but isn't connected, so I am unclear how to interpret this case.
+	// POLLHUP is expected if POLLOUT is not set.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )
 		errx(1, "poll returned 0");

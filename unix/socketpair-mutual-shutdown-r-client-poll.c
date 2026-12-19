@@ -21,6 +21,13 @@ int main(void)
 	int num_events = poll(&pfd, 1, 0);
 	if ( num_events < 0 )
 		err(1, "poll");
+	// read is supposed to return 0.
+	// write is supposed to succeed.
+	// POLLIN is expected because read would return 0.
+	// POLLOUT is expected because write would succeed.
+	// POLLERR is not expected because read and write will succeed.
+	// POLLHUP is not expected it is mutually incompatible with POLLOUT.
+	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )
 		errx(1, "poll returned 0");
 	printf("0");

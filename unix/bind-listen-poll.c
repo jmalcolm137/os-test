@@ -25,7 +25,7 @@ int main(void)
 		err(1, "socket");
 	struct sockaddr_un local = { .sun_family = AF_UNIX };
 	if ( sizeof(local.sun_path) <= strlen(socket_path) )
-		errx(1, "path is too long for an unix socket: %s", socket_path);
+		errx(1, "path is too long for a unix socket: %s", socket_path);
 	strcpy(local.sun_path, socket_path);
 	if ( bind(fd, (struct sockaddr*) &local, sizeof(local)) < 0 )
 		err(1, "bind");
@@ -38,10 +38,10 @@ int main(void)
 	int num_events = poll(&pfd, 1, 0);
 	if ( num_events < 0 )
 		err(1, "poll");
-	// accept is supposed to succeed.
+	// accept is supposed to block.
 	// POLLIN is not expected because accept would not succeed at this time.
 	// POLLOUT is not expected listening sockets cannot be written to.
-	// POLLERR is not expected because accept can succeed.
+	// POLLERR is not expected because there is no error.
 	// POLLHUP is not expected because the socket is listening.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )

@@ -9,7 +9,7 @@ int main(void)
 	if ( socketpair(AF_UNIX, SOCK_STREAM, 0, fds) < 0 )
 		err(1, "socketpair");
 	int client = fds[0];
-	if ( shutdown(client, SHUT_RD) < 0 )
+	if ( shutdown(client, SHUT_RDWR) < 0 )
 		err(1, "shutdown");
 	if ( fcntl(client, F_SETFL, O_NONBLOCK) < 0 )
 		err(1, "fcntl F_SETFL O_NONBLOCK");

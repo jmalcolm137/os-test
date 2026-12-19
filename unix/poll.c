@@ -19,7 +19,7 @@ int main(void)
 	// POLLIN is not expected because read would not succeed.
 	// POLLOUT is not expected because write would not succeed.
 	// POLLERR is expected because read and write will fail ENOTCONN.
-	// POLLHUP is unknown beccause the socket technically hasn't been hung up
+	// POLLHUP is unknown because the socket technically hasn't been hung up
 	// but isn't connected, so I am unclear how to interpret this case.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )

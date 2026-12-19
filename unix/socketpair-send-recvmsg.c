@@ -1,4 +1,4 @@
-/* Test Unix socket send and recvfrom. */
+/* Test Unix socket send and recvmsg. */
 
 #include "suite.h"
 

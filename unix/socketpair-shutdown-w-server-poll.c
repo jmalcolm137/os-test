@@ -20,8 +20,8 @@ int main(void)
 	if ( num_events < 0 )
 		err(1, "poll");
 	// read is supposed to succeed and return 0.
-	// write is may succeed since it unspecified whether the server knows about
-	// the client's shutdown for read.
+	// write may succeed since it unspecified whether the server knows about the
+	// client's shutdown for read.
 	// POLLIN is expected because read would succeed.
 	// POLLOUT is allowed if write would succeed.
 	// POLLERR is not expected because there is no error condition.

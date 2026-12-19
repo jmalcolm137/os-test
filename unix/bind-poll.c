@@ -25,7 +25,7 @@ int main(void)
 		err(1, "socket");
 	struct sockaddr_un local = { .sun_family = AF_UNIX };
 	if ( sizeof(local.sun_path) <= strlen(socket_path) )
-		errx(1, "path is too long for an unix socket: %s", socket_path);
+		errx(1, "path is too long for a unix socket: %s", socket_path);
 	strcpy(local.sun_path, socket_path);
 	if ( bind(fd, (struct sockaddr*) &local, sizeof(local)) < 0 )
 		err(1, "bind");
@@ -41,7 +41,7 @@ int main(void)
 	// POLLIN is not expected because read would not succeed.
 	// POLLOUT is not expected because write would not succeed.
 	// POLLERR is expected because read and write will fail ENOTCONN.
-	// POLLHUP is unknown beccause the socket technically hasn't been hung up
+	// POLLHUP is unknown because the socket technically hasn't been hung up
 	// but isn't connected, so I am unclear how to interpret this case.
 	// POLLNVAL is unexpected because the file descriptor is valid.
 	if ( num_events == 0 )

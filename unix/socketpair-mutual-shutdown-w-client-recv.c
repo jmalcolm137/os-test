@@ -23,5 +23,6 @@ int main(void)
 		err(1, "client recv");
 	if ( amount != 0 )
 		errx(1, "client recv = %zi", amount);
+	// The test is supposed to exit 0.
 	return 0;
 }

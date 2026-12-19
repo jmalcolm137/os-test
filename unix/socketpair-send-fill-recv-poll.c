@@ -24,7 +24,7 @@ int main(void)
 			err(1, "client send");
 		}
 		if ( amount == 0 )
-			errx(1, "client send returned 0 unexpectedlty");
+			errx(1, "client send returned 0 unexpectedly");
 		if ( sent == 0 && fcntl(client, F_SETFL, O_NONBLOCK) < 0 )
 			err(1, "fcntl F_SETFL O_NONBLOCK");
 		sent += amount;
@@ -36,7 +36,7 @@ int main(void)
 		if ( amount < 0 )
 			err(1, "server recv");
 		if ( amount == 0 )
-			errx(1, "server recv returned 0 unexpectedlty");
+			errx(1, "server recv returned 0 unexpectedly");
 		for ( ssize_t i = 0; i < amount; i++ )
 			if ( buf[i] != ((received + i) & 0xFF) )
 				errx(1, "server received wrong data");

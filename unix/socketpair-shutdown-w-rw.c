@@ -13,5 +13,6 @@ int main(void)
 		err(1, "first shutdown");
 	if ( shutdown(client, SHUT_RDWR) < 0 )
 		err(1, "second shutdown");
+	// The test is supposed to exit 0.
 	return 0;
 }

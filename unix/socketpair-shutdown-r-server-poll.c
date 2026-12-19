@@ -21,7 +21,7 @@ int main(void)
 		err(1, "poll");
 	// read is supposed to block.
 	// write is supposed to either fail EPIPE or succeed.
-	// POLLIN inot expected because read would succeed.
+	// POLLIN is not expected because read would block.
 	// POLLOUT is expected because write would succeed, or because the socket
 	// has gracefully been made half-open and write would fail would fail EPIPE.
 	// POLLERR is not expected; although there is an underlying error condition

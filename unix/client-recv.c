@@ -25,7 +25,7 @@ int main(void)
 		err(1, "socket");
 	struct sockaddr_un local = { .sun_family = AF_UNIX };
 	if ( sizeof(local.sun_path) <= strlen(socket_path) )
-		errx(1, "path is too long for an unix socket: %s", socket_path);
+		errx(1, "path is too long for a unix socket: %s", socket_path);
 	strcpy(local.sun_path, socket_path);
 	if ( bind(listener, (struct sockaddr*) &local, sizeof(local)) < 0 )
 		err(1, "bind");

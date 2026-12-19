@@ -14,6 +14,7 @@ int main(void)
 		err(1, "shutdown");
 	ssize_t amount;
 	char c = 'x';
+	// send is supposed to SIGPIPE+EPIPE.
 	amount = send(client, &c, sizeof(c), 0);
 	if ( amount < 0 && errno == EPIPE )
 		warn("client send");
@@ -31,6 +32,5 @@ int main(void)
 		errx(1, "server recv did not return 1");
 	if ( x != 'x' )
 		errx(1, "server did not receive x");
-	// The test is supposed to exit 0.
 	return 0;
 }

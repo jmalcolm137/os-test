@@ -8,7 +8,7 @@ int main(void)
 	if ( fd < 0 )
 		err(1, "socket");
 	char x = 'x';
-	// pread is supposed to fail ESPIPE.
+	// pwrite is supposed to fail ESPIPE.
 	if ( pwrite(fd, &x, sizeof(x), 0) < 0 )
 		err(1, "pwrite");
 	return 0;

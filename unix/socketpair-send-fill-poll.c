@@ -23,7 +23,7 @@ int main(void)
 			err(1, "client send");
 		}
 		if ( amount == 0 )
-			errx(1, "client send returned 0 unexpectedlty");
+			errx(1, "client send returned 0 unexpectedly");
 		if ( sent == 0 && fcntl(client, F_SETFL, O_NONBLOCK) < 0 )
 			err(1, "fcntl F_SETFL O_NONBLOCK");
 		sent += amount;
