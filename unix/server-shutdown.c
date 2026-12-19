@@ -45,10 +45,6 @@ int main(void)
 	int server = accept(listener, NULL, NULL);
 	if ( server < 0 )
 		err(1, "accept");
-	// shutdown is supposed to fail ENOTCONN because the socket was not
-	// connected. However, shutdown will somehow succeed on many systems
-	// including Linux and the BSDs (except FreeBSD), but POSIX says the call
-	// shall fail ENOTCONN in this case.
 	if ( shutdown(server, SHUT_RDWR) < 0 )
 		err(1, "shutdown");
 	// The test is supposed to exit 0.
