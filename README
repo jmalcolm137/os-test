@@ -9,6 +9,12 @@ NetBSD, OpenBSD, and Sortix.
 os-test has been generously funded by the Next Generation Internet Zero Commons
 fund managed by the NLnet Foundation <https://sortix.org/blog/os-test-funding/>.
 
+## HP-UX 11.31 results ##
+
+Results from running os-test on HP-UX 11i v3 (B.11.31) PA-RISC under LEMU are in
+[hp-ux-11.31/README.md](hp-ux-11.31/README.md), with the raw outcomes under
+`out/hp-ux/` and an HTML report at [hp-ux-11.31/html/index.html](hp-ux-11.31/html/index.html).
+
 ## Dependencies ##
 
 os-test strives to have as few dependencies as possible. However, some parts of
