@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration RE_DUP_MAX.c -o RE_DUP_MAX -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+RE_DUP_MAX.c: In function 'main':
+RE_DUP_MAX.c:8: error: '_POSIX_RE_DUP_MAX' undeclared (first use in this function)
+RE_DUP_MAX.c:8: error: (Each undeclared identifier is reported only once
+RE_DUP_MAX.c:8: error: for each function it appears in.)

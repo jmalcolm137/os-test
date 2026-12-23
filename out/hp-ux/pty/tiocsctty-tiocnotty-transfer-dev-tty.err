@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration tiocsctty-tiocnotty-transfer-dev-tty.c -o tiocsctty-tiocnotty-transfer-dev-tty -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+tiocsctty-tiocnotty-transfer-dev-tty.c: In function 'main':
+tiocsctty-tiocnotty-transfer-dev-tty.c:8: error: implicit declaration of function 'posix_openpt'
+tiocsctty-tiocnotty-transfer-dev-tty.c:73: error: implicit declaration of function 'strsignal'

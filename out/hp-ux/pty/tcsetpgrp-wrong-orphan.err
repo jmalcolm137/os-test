@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration tcsetpgrp-wrong-orphan.c -o tcsetpgrp-wrong-orphan -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+tcsetpgrp-wrong-orphan.c:5: warning: unused parameter 'signo'
+tcsetpgrp-wrong-orphan.c: In function 'main':
+tcsetpgrp-wrong-orphan.c:14: error: implicit declaration of function 'posix_openpt'
+tcsetpgrp-wrong-orphan.c:89: error: implicit declaration of function 'strsignal'

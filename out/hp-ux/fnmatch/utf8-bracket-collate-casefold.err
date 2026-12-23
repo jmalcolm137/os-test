@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration utf8-bracket-collate-casefold.c -o utf8-bracket-collate-casefold -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+utf8-bracket-collate-casefold.c: In function 'main':
+utf8-bracket-collate-casefold.c:32: error: 'FNM_CASEFOLD' undeclared (first use in this function)
+utf8-bracket-collate-casefold.c:32: error: (Each undeclared identifier is reported only once
+utf8-bracket-collate-casefold.c:32: error: for each function it appears in.)

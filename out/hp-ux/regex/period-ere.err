@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration period-ere.c -o period-ere -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from suite.h:2,
+                 from period-ere.c:3:
+/usr/include/regex.h:118: error: static or type qualifiers in abstract declarator

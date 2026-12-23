@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration NAME_MAX_XOPEN.c -o NAME_MAX_XOPEN -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+NAME_MAX_XOPEN.c: In function 'main':
+NAME_MAX_XOPEN.c:9: error: '_XOPEN_NAME_MAX' undeclared (first use in this function)
+NAME_MAX_XOPEN.c:9: error: (Each undeclared identifier is reported only once
+NAME_MAX_XOPEN.c:9: error: for each function it appears in.)

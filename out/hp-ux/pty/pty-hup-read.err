@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration pty-hup-read.c -o pty-hup-read -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+pty-hup-read.c: In function 'main':
+pty-hup-read.c:19: error: implicit declaration of function 'posix_openpt'
+pty-hup-read.c:64: error: implicit declaration of function 'strsignal'

@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration fork-exec-setpgid-in-child.c -o fork-exec-setpgid-in-child -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+fork-exec-setpgid-in-child.c: In function 'main':
+fork-exec-setpgid-in-child.c:27: error: implicit declaration of function 'strsignal'

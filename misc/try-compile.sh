@@ -8,7 +8,7 @@ EXTRA_LDFLAGS=$4
 OS=$5
 OUT_PATH=$6
 
-COMPILE="$COMPILE -Wall -Wextra -Werror -Wno-error=deprecated -Wno-error=deprecated-declarations"
+COMPILE="$COMPILE -Wall -Wextra -Werror"
 
 mkdir -p -- "$(dirname "$OUT_PATH/$FILE")"
 rm -f "$FILE" "$OUT_PATH/$FILE.o" "$OUT_PATH/$FILE.err" "$OUT_PATH/$FILE.out"

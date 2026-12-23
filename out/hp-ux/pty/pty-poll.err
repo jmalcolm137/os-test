@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration pty-poll.c -o pty-poll -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+pty-poll.c: In function 'main':
+pty-poll.c:24: error: implicit declaration of function 'posix_openpt'
+pty-poll.c:80: error: implicit declaration of function 'strsignal'
