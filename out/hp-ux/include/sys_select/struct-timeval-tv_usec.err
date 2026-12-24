@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_select/struct-timeval-tv_usec.c -o sys_select/struct-timeval-tv_usec -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+sys_select/struct-timeval-tv_usec.c:2: warning: 'struct timeval' declared inside parameter list
+sys_select/struct-timeval-tv_usec.c:2: warning: its scope is only this definition or declaration, which is probably not what you want
+sys_select/struct-timeval-tv_usec.c: In function 'foo':
+sys_select/struct-timeval-tv_usec.c:4: error: 'suseconds_t' undeclared (first use in this function)
+sys_select/struct-timeval-tv_usec.c:4: error: (Each undeclared identifier is reported only once
+sys_select/struct-timeval-tv_usec.c:4: error: for each function it appears in.)
+sys_select/struct-timeval-tv_usec.c:4: error: 'qux' undeclared (first use in this function)
+sys_select/struct-timeval-tv_usec.c:4: error: dereferencing pointer to incomplete type

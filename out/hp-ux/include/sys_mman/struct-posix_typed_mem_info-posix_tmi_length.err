@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_mman/struct-posix_typed_mem_info-posix_tmi_length.c -o sys_mman/struct-posix_typed_mem_info-posix_tmi_length -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+sys_mman/struct-posix_typed_mem_info-posix_tmi_length.c:3: warning: 'struct posix_typed_mem_info' declared inside parameter list
+sys_mman/struct-posix_typed_mem_info-posix_tmi_length.c:3: warning: its scope is only this definition or declaration, which is probably not what you want
+sys_mman/struct-posix_typed_mem_info-posix_tmi_length.c: In function 'foo':
+sys_mman/struct-posix_typed_mem_info-posix_tmi_length.c:5: error: dereferencing pointer to incomplete type

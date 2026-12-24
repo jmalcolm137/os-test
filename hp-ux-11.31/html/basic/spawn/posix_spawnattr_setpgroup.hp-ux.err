@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawnattr_setpgroup.c -o spawn/posix_spawnattr_setpgroup -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawnattr_setpgroup.c:6:19: error: spawn.h: No such file or directory
+spawn/posix_spawnattr_setpgroup.c: In function 'main':
+spawn/posix_spawnattr_setpgroup.c:26: error: 'posix_spawnattr_t' undeclared (first use in this function)
+spawn/posix_spawnattr_setpgroup.c:26: error: (Each undeclared identifier is reported only once
+spawn/posix_spawnattr_setpgroup.c:26: error: for each function it appears in.)
+spawn/posix_spawnattr_setpgroup.c:26: error: syntax error before 'attr'
+spawn/posix_spawnattr_setpgroup.c:27: error: implicit declaration of function 'posix_spawnattr_init'
+spawn/posix_spawnattr_setpgroup.c:27: error: 'attr' undeclared (first use in this function)
+spawn/posix_spawnattr_setpgroup.c:29: error: implicit declaration of function 'posix_spawnattr_setflags'
+spawn/posix_spawnattr_setpgroup.c:29: error: 'POSIX_SPAWN_SETPGROUP' undeclared (first use in this function)
+spawn/posix_spawnattr_setpgroup.c:31: error: implicit declaration of function 'posix_spawnattr_setpgroup'
+spawn/posix_spawnattr_setpgroup.c:40: error: implicit declaration of function 'posix_spawn'
+spawn/posix_spawnattr_setpgroup.c:48: error: implicit declaration of function 'strsignal'

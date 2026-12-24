@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/DT_SHM.c -o dirent/DT_SHM -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dirent/DT_SHM.c:3:2: error: #error "DT_SHM is not defined"

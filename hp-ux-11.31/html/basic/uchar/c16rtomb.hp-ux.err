@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration uchar/c16rtomb.c -o uchar/c16rtomb -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+uchar/c16rtomb.c:4:19: error: uchar.h: No such file or directory
+uchar/c16rtomb.c: In function 'main':
+uchar/c16rtomb.c:19: warning: missing initializer
+uchar/c16rtomb.c:19: warning: (near initialization for 'ps.__dummy')
+uchar/c16rtomb.c:21: error: implicit declaration of function 'c16rtomb'
+uchar/c16rtomb.c:21: error: 'u' undeclared (first use in this function)
+uchar/c16rtomb.c:21: error: (Each undeclared identifier is reported only once
+uchar/c16rtomb.c:21: error: for each function it appears in.)
+uchar/c16rtomb.c:21: error: syntax error before 'X'

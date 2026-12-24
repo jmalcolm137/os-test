@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/dup3.c -o unistd/dup3 -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/dup3.c: In function 'main':
+unistd/dup3.c:10: error: implicit declaration of function 'dup3'
+unistd/dup3.c:10: error: 'O_CLOEXEC' undeclared (first use in this function)
+unistd/dup3.c:10: error: (Each undeclared identifier is reported only once
+unistd/dup3.c:10: error: for each function it appears in.)

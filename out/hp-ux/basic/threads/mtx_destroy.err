@@ -1,0 +1,16 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/mtx_destroy.c -o threads/mtx_destroy -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/mtx_destroy.c:3:21: error: threads.h: No such file or directory
+threads/mtx_destroy.c: In function 'main':
+threads/mtx_destroy.c:9: error: 'mtx_t' undeclared (first use in this function)
+threads/mtx_destroy.c:9: error: (Each undeclared identifier is reported only once
+threads/mtx_destroy.c:9: error: for each function it appears in.)
+threads/mtx_destroy.c:9: error: syntax error before 'mtx'
+threads/mtx_destroy.c:10: error: implicit declaration of function 'mtx_init'
+threads/mtx_destroy.c:10: error: 'mtx' undeclared (first use in this function)
+threads/mtx_destroy.c:10: error: 'mtx_plain' undeclared (first use in this function)
+threads/mtx_destroy.c:11: error: 'thrd_success' undeclared (first use in this function)
+threads/mtx_destroy.c:13: error: 'thrd_busy' undeclared (first use in this function)
+threads/mtx_destroy.c:14: error: 'thrd_nomem' undeclared (first use in this function)
+threads/mtx_destroy.c:15: error: 'thrd_timedout' undeclared (first use in this function)
+threads/mtx_destroy.c:16: error: 'thrd_error' undeclared (first use in this function)
+threads/mtx_destroy.c:18: error: implicit declaration of function 'mtx_destroy'

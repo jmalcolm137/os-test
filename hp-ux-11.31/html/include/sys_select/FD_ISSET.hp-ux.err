@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_select/FD_ISSET.c -o sys_select/FD_ISSET -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+sys_select/FD_ISSET.c:3: warning: type defaults to 'int' in declaration of 'fd_set'
+sys_select/FD_ISSET.c:3: error: syntax error before '*' token
+sys_select/FD_ISSET.c:3: error: 'FD_ISSET' undeclared here (not in a function)

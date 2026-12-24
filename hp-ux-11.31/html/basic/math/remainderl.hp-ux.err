@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/remainderl.c -o math/remainderl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/remainderl.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/remainderl.c: In function 'test':
+math/remainderl.c:35: error: void value not ignored as it ought to be
+math/remainderl.c:37: error: implicit declaration of function 'remainderl'
+math/remainderl.c:37: warning: incompatible implicit declaration of built-in function 'remainderl'
+math/remainderl.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/remainderl.c:41: error: (Each undeclared identifier is reported only once
+math/remainderl.c:41: error: for each function it appears in.)
+math/remainderl.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/remainderl.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/remainderl.c: In function 'main':
+math/remainderl.c:75: error: implicit declaration of function 'nanl'

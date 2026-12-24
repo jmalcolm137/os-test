@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror string/stpncpy.c -o string/stpncpy -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+string/stpncpy.c:5: error: 'stpncpy' undeclared here (not in a function)

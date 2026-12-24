@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/nanf.c -o math/nanf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/nanf.c:5: error: 'nanf' undeclared here (not in a function)

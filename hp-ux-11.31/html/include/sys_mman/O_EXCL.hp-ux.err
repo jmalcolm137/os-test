@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_mman/O_EXCL.c -o sys_mman/O_EXCL -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+sys_mman/O_EXCL.c:3: error: 'O_EXCL' undeclared here (not in a function)

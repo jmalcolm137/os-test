@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/cpowl.c -o complex/cpowl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/cpowl.c:1:21: error: complex.h: No such file or directory
+complex/cpowl.c:5: error: syntax error before '*' token
+complex/cpowl.c:5: error: redefinition of parameter 'complex'
+complex/cpowl.c:5: error: previous definition of 'complex' was here
+complex/cpowl.c:5: error: 'complex' declared as function returning a function
+complex/cpowl.c:5: error: function 'complex' is initialized like a variable
+complex/cpowl.c:5: error: 'cpowl' undeclared here (not in a function)

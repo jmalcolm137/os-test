@@ -1,0 +1,30 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/tss_set.c -o threads/tss_set -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/tss_set.c:3:21: error: threads.h: No such file or directory
+threads/tss_set.c:7: error: syntax error before 'tss'
+threads/tss_set.c:7: warning: type defaults to 'int' in declaration of 'tss'
+threads/tss_set.c:7: warning: data definition has no type or storage class
+threads/tss_set.c: In function 'start':
+threads/tss_set.c:19: error: implicit declaration of function 'tss_get'
+threads/tss_set.c:21: error: implicit declaration of function 'tss_set'
+threads/tss_set.c:22: error: 'thrd_success' undeclared (first use in this function)
+threads/tss_set.c:22: error: (Each undeclared identifier is reported only once
+threads/tss_set.c:22: error: for each function it appears in.)
+threads/tss_set.c:24: error: 'thrd_busy' undeclared (first use in this function)
+threads/tss_set.c:25: error: 'thrd_nomem' undeclared (first use in this function)
+threads/tss_set.c:26: error: 'thrd_timedout' undeclared (first use in this function)
+threads/tss_set.c:27: error: 'thrd_error' undeclared (first use in this function)
+threads/tss_set.c:29: warning: comparison between pointer and integer
+threads/tss_set.c: In function 'main':
+threads/tss_set.c:36: error: implicit declaration of function 'tss_create'
+threads/tss_set.c:37: error: 'thrd_success' undeclared (first use in this function)
+threads/tss_set.c:39: error: 'thrd_busy' undeclared (first use in this function)
+threads/tss_set.c:40: error: 'thrd_nomem' undeclared (first use in this function)
+threads/tss_set.c:41: error: 'thrd_timedout' undeclared (first use in this function)
+threads/tss_set.c:42: error: 'thrd_error' undeclared (first use in this function)
+threads/tss_set.c:54: warning: comparison between pointer and integer
+threads/tss_set.c:56: error: 'thrd_t' undeclared (first use in this function)
+threads/tss_set.c:56: error: syntax error before 'thrd'
+threads/tss_set.c:57: error: implicit declaration of function 'thrd_create'
+threads/tss_set.c:57: error: 'thrd' undeclared (first use in this function)
+threads/tss_set.c:66: error: implicit declaration of function 'thrd_join'
+threads/tss_set.c:74: warning: comparison between pointer and integer

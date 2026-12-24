@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/lrintf.c -o math/lrintf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/lrintf.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/lrintf.c: In function 'test':
+math/lrintf.c:35: error: void value not ignored as it ought to be
+math/lrintf.c:37: error: implicit declaration of function 'lrintf'
+math/lrintf.c:37: warning: incompatible implicit declaration of built-in function 'lrintf'
+math/lrintf.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/lrintf.c:41: error: (Each undeclared identifier is reported only once
+math/lrintf.c:41: error: for each function it appears in.)
+math/lrintf.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/lrintf.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/lrintf.c: In function 'main':
+math/lrintf.c:64: error: implicit declaration of function 'nanf'
+math/lrintf.c:65: error: implicit declaration of function 'strtof'

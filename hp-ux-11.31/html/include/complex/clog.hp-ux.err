@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/clog.c -o complex/clog -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/clog.c:1:21: error: complex.h: No such file or directory
+complex/clog.c:5: error: syntax error before '*' token
+complex/clog.c:5: error: 'complex' declared as function returning a function
+complex/clog.c:5: error: function 'complex' is initialized like a variable
+complex/clog.c:5: error: 'clog' undeclared here (not in a function)

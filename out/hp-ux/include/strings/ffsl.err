@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror strings/ffsl.c -o strings/ffsl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+strings/ffsl.c:11: error: 'ffsl' undeclared here (not in a function)

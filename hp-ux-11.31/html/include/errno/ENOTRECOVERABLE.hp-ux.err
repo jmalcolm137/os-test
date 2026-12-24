@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror errno/ENOTRECOVERABLE.c -o errno/ENOTRECOVERABLE -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+errno/ENOTRECOVERABLE.c:3:2: error: #error "ENOTRECOVERABLE is not defined"

@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration sys_mman/posix_madvise.c -o sys_mman/posix_madvise -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+sys_mman/posix_madvise.c: In function 'main':
+sys_mman/posix_madvise.c:17: error: implicit declaration of function 'posix_madvise'
+sys_mman/posix_madvise.c:17: error: 'POSIX_MADV_SEQUENTIAL' undeclared (first use in this function)
+sys_mman/posix_madvise.c:17: error: (Each undeclared identifier is reported only once
+sys_mman/posix_madvise.c:17: error: for each function it appears in.)

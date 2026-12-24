@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror string/strlcpy.c -o string/strlcpy -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+string/strlcpy.c:5: error: 'strlcpy' undeclared here (not in a function)

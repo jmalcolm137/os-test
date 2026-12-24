@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/nanf.c -o math/nanf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/nanf.c:9: warning: ignoring #pragma STDC FENV_ACCESS
+math/nanf.c: In function 'main':
+math/nanf.c:13: error: implicit declaration of function 'nanf'

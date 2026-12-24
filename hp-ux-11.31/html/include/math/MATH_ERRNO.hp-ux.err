@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/MATH_ERRNO.c -o math/MATH_ERRNO -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/MATH_ERRNO.c:3:2: error: #error "MATH_ERRNO is not defined"

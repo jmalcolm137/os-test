@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror uchar/c32rtomb.c -o uchar/c32rtomb -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+uchar/c32rtomb.c:1:19: error: uchar.h: No such file or directory
+uchar/c32rtomb.c:5: error: syntax error before '*' token
+uchar/c32rtomb.c:5: error: syntax error before 'char32_t'
+cc1: warnings being treated as errors
+uchar/c32rtomb.c:5: warning: type defaults to 'int' in declaration of 'size_t'
+uchar/c32rtomb.c:5: error: 'size_t' declared as function returning a function
+uchar/c32rtomb.c:5: error: function 'size_t' is initialized like a variable
+uchar/c32rtomb.c:5: error: 'c32rtomb' undeclared here (not in a function)
+uchar/c32rtomb.c:5: warning: data definition has no type or storage class

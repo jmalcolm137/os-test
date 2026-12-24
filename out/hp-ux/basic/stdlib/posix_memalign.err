@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/posix_memalign.c -o stdlib/posix_memalign -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/posix_memalign.c: In function 'main':
+stdlib/posix_memalign.c:12: error: implicit declaration of function 'posix_memalign'

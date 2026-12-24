@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/cargf.c -o complex/cargf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/cargf.c:4:21: error: complex.h: No such file or directory
+complex/cargf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/cargf.c:22: error: syntax error before 'input1'
+complex/cargf.c: In function 'test':
+complex/cargf.c:24: error: implicit declaration of function 'cargf'
+complex/cargf.c:24: warning: incompatible implicit declaration of built-in function 'cargf'
+complex/cargf.c:24: error: 'input1' undeclared (first use in this function)
+complex/cargf.c:24: error: (Each undeclared identifier is reported only once
+complex/cargf.c:24: error: for each function it appears in.)
+complex/cargf.c:25: error: 'flags' undeclared (first use in this function)
+complex/cargf.c:27: error: 'expected' undeclared (first use in this function)
+complex/cargf.c:27: error: non-floating-point argument to function 'isnan'
+complex/cargf.c:29: error: 'lower' undeclared (first use in this function)
+complex/cargf.c:29: error: 'upper' undeclared (first use in this function)
+complex/cargf.c:35: error: 'variant' undeclared (first use in this function)
+complex/cargf.c:35: error: implicit declaration of function 'crealf'
+complex/cargf.c:35: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/cargf.c:35: error: implicit declaration of function 'cimagf'
+complex/cargf.c:35: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/cargf.c: In function 'main':
+complex/cargf.c:46: error: implicit declaration of function 'CMPLXF'
+complex/cargf.c:48: error: implicit declaration of function 'nanf'
+complex/cargf.c:49: error: implicit declaration of function 'strtof'

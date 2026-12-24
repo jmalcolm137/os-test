@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/fmaxf.c -o math/fmaxf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/fmaxf.c:5: error: 'fmaxf' undeclared here (not in a function)

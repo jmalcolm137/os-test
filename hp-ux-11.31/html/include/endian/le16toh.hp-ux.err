@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror endian/le16toh.c -o endian/le16toh -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+endian/le16toh.c:1:20: error: endian.h: No such file or directory
+endian/le16toh.c:3: error: syntax error before '*' token
+cc1: warnings being treated as errors
+endian/le16toh.c:3: warning: type defaults to 'int' in declaration of 'uint16_t'
+endian/le16toh.c:3: warning: parameter names (without types) in function declaration
+endian/le16toh.c:3: error: 'uint16_t' declared as function returning a function
+endian/le16toh.c:3: error: function 'uint16_t' is initialized like a variable
+endian/le16toh.c:3: error: 'le16toh' undeclared here (not in a function)
+endian/le16toh.c:3: warning: data definition has no type or storage class

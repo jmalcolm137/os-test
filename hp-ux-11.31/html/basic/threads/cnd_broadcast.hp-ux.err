@@ -1,0 +1,55 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/cnd_broadcast.c -o threads/cnd_broadcast -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/cnd_broadcast.c:3:21: error: threads.h: No such file or directory
+threads/cnd_broadcast.c:7: error: syntax error before 'cnd_sync'
+threads/cnd_broadcast.c:7: warning: type defaults to 'int' in declaration of 'cnd_sync'
+threads/cnd_broadcast.c:7: warning: data definition has no type or storage class
+threads/cnd_broadcast.c:8: error: syntax error before 'cnd_wake'
+threads/cnd_broadcast.c:8: warning: type defaults to 'int' in declaration of 'cnd_wake'
+threads/cnd_broadcast.c:8: warning: data definition has no type or storage class
+threads/cnd_broadcast.c:9: error: syntax error before 'mtx'
+threads/cnd_broadcast.c:9: warning: type defaults to 'int' in declaration of 'mtx'
+threads/cnd_broadcast.c:9: warning: data definition has no type or storage class
+threads/cnd_broadcast.c:13: error: syntax error before '*' token
+threads/cnd_broadcast.c: In function 'lock':
+threads/cnd_broadcast.c:15: error: implicit declaration of function 'mtx_lock'
+threads/cnd_broadcast.c:16: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_broadcast.c:16: error: (Each undeclared identifier is reported only once
+threads/cnd_broadcast.c:16: error: for each function it appears in.)
+threads/cnd_broadcast.c:18: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_broadcast.c:19: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_broadcast.c:20: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_broadcast.c:21: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_broadcast.c: At top level:
+threads/cnd_broadcast.c:25: error: syntax error before '*' token
+threads/cnd_broadcast.c: In function 'unlock':
+threads/cnd_broadcast.c:27: error: implicit declaration of function 'mtx_unlock'
+threads/cnd_broadcast.c:28: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_broadcast.c:30: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_broadcast.c:31: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_broadcast.c:32: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_broadcast.c:33: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_broadcast.c: In function 'start':
+threads/cnd_broadcast.c:40: error: implicit declaration of function 'thrd_yield'
+threads/cnd_broadcast.c:46: error: implicit declaration of function 'cnd_signal'
+threads/cnd_broadcast.c:47: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_broadcast.c:49: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_broadcast.c:50: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_broadcast.c:51: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_broadcast.c:52: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_broadcast.c:58: error: implicit declaration of function 'cnd_wait'
+threads/cnd_broadcast.c: In function 'main':
+threads/cnd_broadcast.c:73: error: implicit declaration of function 'cnd_init'
+threads/cnd_broadcast.c:74: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_broadcast.c:76: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_broadcast.c:77: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_broadcast.c:78: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_broadcast.c:79: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_broadcast.c:89: error: implicit declaration of function 'mtx_init'
+threads/cnd_broadcast.c:89: error: 'mtx_plain' undeclared (first use in this function)
+threads/cnd_broadcast.c:98: error: 'thrd_t' undeclared (first use in this function)
+threads/cnd_broadcast.c:98: error: syntax error before 'thrd1'
+threads/cnd_broadcast.c:99: error: implicit declaration of function 'thrd_create'
+threads/cnd_broadcast.c:99: error: 'thrd1' undeclared (first use in this function)
+threads/cnd_broadcast.c:107: error: 'thrd2' undeclared (first use in this function)
+threads/cnd_broadcast.c:130: error: implicit declaration of function 'cnd_broadcast'
+threads/cnd_broadcast.c:133: error: implicit declaration of function 'thrd_join'

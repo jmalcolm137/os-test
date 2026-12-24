@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdio/vasprintf.c -o stdio/vasprintf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdio/vasprintf.c:5: error: syntax error before 'va_list'
+stdio/vasprintf.c:5: error: 'vasprintf' undeclared here (not in a function)

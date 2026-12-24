@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/nexttowardf.c -o math/nexttowardf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/nexttowardf.c:5: error: 'nexttowardf' undeclared here (not in a function)

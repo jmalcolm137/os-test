@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdio/fmemopen.c -o stdio/fmemopen -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdio/fmemopen.c:5: error: 'fmemopen' undeclared here (not in a function)

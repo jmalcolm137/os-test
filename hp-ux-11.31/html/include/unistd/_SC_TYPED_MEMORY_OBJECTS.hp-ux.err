@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_SC_TYPED_MEMORY_OBJECTS.c -o unistd/_SC_TYPED_MEMORY_OBJECTS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_SC_TYPED_MEMORY_OBJECTS.c:2: error: '_SC_TYPED_MEMORY_OBJECTS' undeclared here (not in a function)

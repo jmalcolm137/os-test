@@ -1,0 +1,23 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/csqrtl.c -o complex/csqrtl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/csqrtl.c:4:21: error: complex.h: No such file or directory
+complex/csqrtl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/csqrtl.c:22: error: syntax error before 'input1'
+complex/csqrtl.c: In function 'test':
+complex/csqrtl.c:24: error: syntax error before 'output'
+complex/csqrtl.c:25: error: 'flags' undeclared (first use in this function)
+complex/csqrtl.c:25: error: (Each undeclared identifier is reported only once
+complex/csqrtl.c:25: error: for each function it appears in.)
+complex/csqrtl.c:27: error: implicit declaration of function 'creall'
+complex/csqrtl.c:27: warning: incompatible implicit declaration of built-in function 'creall'
+complex/csqrtl.c:27: error: 'output' undeclared (first use in this function)
+complex/csqrtl.c:29: error: 'lower' undeclared (first use in this function)
+complex/csqrtl.c:30: error: 'expected' undeclared (first use in this function)
+complex/csqrtl.c:31: error: 'upper' undeclared (first use in this function)
+complex/csqrtl.c:40: error: 'variant' undeclared (first use in this function)
+complex/csqrtl.c:40: error: 'input1' undeclared (first use in this function)
+complex/csqrtl.c:40: error: implicit declaration of function 'cimagl'
+complex/csqrtl.c:40: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/csqrtl.c:46: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/csqrtl.c: In function 'main':
+complex/csqrtl.c:70: error: implicit declaration of function 'CMPLXL'
+complex/csqrtl.c:72: error: implicit declaration of function 'nanl'

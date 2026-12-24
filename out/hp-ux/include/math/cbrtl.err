@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/cbrtl.c -o math/cbrtl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/cbrtl.c:5: error: 'cbrtl' undeclared here (not in a function)

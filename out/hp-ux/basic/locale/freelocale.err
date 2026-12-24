@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration locale/freelocale.c -o locale/freelocale -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+locale/freelocale.c: In function 'main':
+locale/freelocale.c:9: error: 'locale_t' undeclared (first use in this function)
+locale/freelocale.c:9: error: (Each undeclared identifier is reported only once
+locale/freelocale.c:9: error: for each function it appears in.)
+locale/freelocale.c:9: error: syntax error before 'locale'
+locale/freelocale.c:10: error: 'locale' undeclared (first use in this function)
+locale/freelocale.c:10: error: syntax error before numeric constant
+locale/freelocale.c:12: error: implicit declaration of function 'freelocale'

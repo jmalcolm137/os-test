@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; unix</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="unix"><a href="#unix">unix</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="accept"><a href="#accept">§</a> <a href="accept.c">accept</a></th>
+            <td class="compile_error">hp-ux: <a href="accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind"><a href="#bind">§</a> <a href="bind.c">bind</a></th>
+            <td class="compile_error">hp-ux: <a href="bind.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-accept"><a href="#bind-accept">§</a> <a href="bind-accept.c">bind-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-bind-other"><a href="#bind-bind-other">§</a> <a href="bind-bind-other.c">bind-bind-other</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-bind-other.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-bind-same"><a href="#bind-bind-same">§</a> <a href="bind-bind-same.c">bind-bind-same</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-bind-same.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-connect-other"><a href="#bind-connect-other">§</a> <a href="bind-connect-other.c">bind-connect-other</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-connect-other.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-connect-same"><a href="#bind-connect-same">§</a> <a href="bind-connect-same.c">bind-connect-same</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-connect-same.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-getpeername"><a href="#bind-getpeername">§</a> <a href="bind-getpeername.c">bind-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-getsockname"><a href="#bind-getsockname">§</a> <a href="bind-getsockname.c">bind-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen"><a href="#bind-listen">§</a> <a href="bind-listen.c">bind-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-connect"><a href="#bind-listen-connect">§</a> <a href="bind-listen-connect.c">bind-listen-connect</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-connect.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-connect-shutdown-rw-accept"><a href="#bind-listen-connect-shutdown-rw-accept">§</a> <a href="bind-listen-connect-shutdown-rw-accept.c">bind-listen-connect-shutdown-rw-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-connect-shutdown-rw-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-connect-shutdown-rw-accept-accept"><a href="#bind-listen-connect-shutdown-rw-accept-accept">§</a> <a href="bind-listen-connect-shutdown-rw-accept-accept.c">bind-listen-connect-shutdown-rw-accept-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-connect-shutdown-rw-accept-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-connect-shutdown-rw-poll"><a href="#bind-listen-connect-shutdown-rw-poll">§</a> <a href="bind-listen-connect-shutdown-rw-poll.c">bind-listen-connect-shutdown-rw-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-connect-shutdown-rw-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-getpeername"><a href="#bind-listen-getpeername">§</a> <a href="bind-listen-getpeername.c">bind-listen-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-getsockname"><a href="#bind-listen-getsockname">§</a> <a href="bind-listen-getsockname.c">bind-listen-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-listen"><a href="#bind-listen-listen">§</a> <a href="bind-listen-listen.c">bind-listen-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-poll"><a href="#bind-listen-poll">§</a> <a href="bind-listen-poll.c">bind-listen-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-recv"><a href="#bind-listen-recv">§</a> <a href="bind-listen-recv.c">bind-listen-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-send"><a href="#bind-listen-send">§</a> <a href="bind-listen-send.c">bind-listen-send</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-r-connect-accept"><a href="#bind-listen-shutdown-r-connect-accept">§</a> <a href="bind-listen-shutdown-r-connect-accept.c">bind-listen-shutdown-r-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-r-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw"><a href="#bind-listen-shutdown-rw">§</a> <a href="bind-listen-shutdown-rw.c">bind-listen-shutdown-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-accept"><a href="#bind-listen-shutdown-rw-accept">§</a> <a href="bind-listen-shutdown-rw-accept.c">bind-listen-shutdown-rw-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-bind-other"><a href="#bind-listen-shutdown-rw-bind-other">§</a> <a href="bind-listen-shutdown-rw-bind-other.c">bind-listen-shutdown-rw-bind-other</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-bind-other.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-connect"><a href="#bind-listen-shutdown-rw-connect">§</a> <a href="bind-listen-shutdown-rw-connect.c">bind-listen-shutdown-rw-connect</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-connect.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-connect-accept"><a href="#bind-listen-shutdown-rw-connect-accept">§</a> <a href="bind-listen-shutdown-rw-connect-accept.c">bind-listen-shutdown-rw-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-getpeername"><a href="#bind-listen-shutdown-rw-getpeername">§</a> <a href="bind-listen-shutdown-rw-getpeername.c">bind-listen-shutdown-rw-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-getsockname"><a href="#bind-listen-shutdown-rw-getsockname">§</a> <a href="bind-listen-shutdown-rw-getsockname.c">bind-listen-shutdown-rw-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-listen"><a href="#bind-listen-shutdown-rw-listen">§</a> <a href="bind-listen-shutdown-rw-listen.c">bind-listen-shutdown-rw-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-listen-connect-accept"><a href="#bind-listen-shutdown-rw-listen-connect-accept">§</a> <a href="bind-listen-shutdown-rw-listen-connect-accept.c">bind-listen-shutdown-rw-listen-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-listen-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-poll"><a href="#bind-listen-shutdown-rw-poll">§</a> <a href="bind-listen-shutdown-rw-poll.c">bind-listen-shutdown-rw-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-recv"><a href="#bind-listen-shutdown-rw-recv">§</a> <a href="bind-listen-shutdown-rw-recv.c">bind-listen-shutdown-rw-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-send"><a href="#bind-listen-shutdown-rw-send">§</a> <a href="bind-listen-shutdown-rw-send.c">bind-listen-shutdown-rw-send</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-rw-sockatmark"><a href="#bind-listen-shutdown-rw-sockatmark">§</a> <a href="bind-listen-shutdown-rw-sockatmark.c">bind-listen-shutdown-rw-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-rw-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-shutdown-w-connect-accept"><a href="#bind-listen-shutdown-w-connect-accept">§</a> <a href="bind-listen-shutdown-w-connect-accept.c">bind-listen-shutdown-w-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-shutdown-w-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-listen-sockatmark"><a href="#bind-listen-sockatmark">§</a> <a href="bind-listen-sockatmark.c">bind-listen-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-listen-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-poll"><a href="#bind-poll">§</a> <a href="bind-poll.c">bind-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-recv"><a href="#bind-recv">§</a> <a href="bind-recv.c">bind-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-send"><a href="#bind-send">§</a> <a href="bind-send.c">bind-send</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw"><a href="#bind-shutdown-rw">§</a> <a href="bind-shutdown-rw.c">bind-shutdown-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-connect-other"><a href="#bind-shutdown-rw-connect-other">§</a> <a href="bind-shutdown-rw-connect-other.c">bind-shutdown-rw-connect-other</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-connect-other.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-listen"><a href="#bind-shutdown-rw-listen">§</a> <a href="bind-shutdown-rw-listen.c">bind-shutdown-rw-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-listen-connect-accept"><a href="#bind-shutdown-rw-listen-connect-accept">§</a> <a href="bind-shutdown-rw-listen-connect-accept.c">bind-shutdown-rw-listen-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-listen-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-poll"><a href="#bind-shutdown-rw-poll">§</a> <a href="bind-shutdown-rw-poll.c">bind-shutdown-rw-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-recv"><a href="#bind-shutdown-rw-recv">§</a> <a href="bind-shutdown-rw-recv.c">bind-shutdown-rw-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-shutdown-rw-send"><a href="#bind-shutdown-rw-send">§</a> <a href="bind-shutdown-rw-send.c">bind-shutdown-rw-send</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-shutdown-rw-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-sockatmark"><a href="#bind-sockatmark">§</a> <a href="bind-sockatmark.c">bind-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="bind-stat"><a href="#bind-stat">§</a> <a href="bind-stat.c">bind-stat</a></th>
+            <td class="compile_error">hp-ux: <a href="bind-stat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-accept"><a href="#client-accept">§</a> <a href="client-accept.c">client-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="client-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-getpeername"><a href="#client-getpeername">§</a> <a href="client-getpeername.c">client-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-getsockname"><a href="#client-getsockname">§</a> <a href="client-getsockname.c">client-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-listen"><a href="#client-listen">§</a> <a href="client-listen.c">client-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="client-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-poll"><a href="#client-poll">§</a> <a href="client-poll.c">client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-recv"><a href="#client-recv">§</a> <a href="client-recv.c">client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-send"><a href="#client-send">§</a> <a href="client-send.c">client-send</a></th>
+            <td class="compile_error">hp-ux: <a href="client-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-server-close-getpeername"><a href="#client-server-close-getpeername">§</a> <a href="client-server-close-getpeername.c">client-server-close-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-server-close-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-server-close-getsockname"><a href="#client-server-close-getsockname">§</a> <a href="client-server-close-getsockname.c">client-server-close-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-server-close-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown"><a href="#client-shutdown">§</a> <a href="client-shutdown.c">client-shutdown</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-r-client-getpeername"><a href="#client-shutdown-r-client-getpeername">§</a> <a href="client-shutdown-r-client-getpeername.c">client-shutdown-r-client-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-r-client-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-r-client-getsockname"><a href="#client-shutdown-r-client-getsockname">§</a> <a href="client-shutdown-r-client-getsockname.c">client-shutdown-r-client-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-r-client-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-r-server-getpeername"><a href="#client-shutdown-r-server-getpeername">§</a> <a href="client-shutdown-r-server-getpeername.c">client-shutdown-r-server-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-r-server-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-r-server-getsockname"><a href="#client-shutdown-r-server-getsockname">§</a> <a href="client-shutdown-r-server-getsockname.c">client-shutdown-r-server-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-r-server-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-rw-client-getpeername"><a href="#client-shutdown-rw-client-getpeername">§</a> <a href="client-shutdown-rw-client-getpeername.c">client-shutdown-rw-client-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-rw-client-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-rw-client-getsockname"><a href="#client-shutdown-rw-client-getsockname">§</a> <a href="client-shutdown-rw-client-getsockname.c">client-shutdown-rw-client-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-rw-client-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-rw-server-getpeername"><a href="#client-shutdown-rw-server-getpeername">§</a> <a href="client-shutdown-rw-server-getpeername.c">client-shutdown-rw-server-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-rw-server-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-rw-server-getsockname"><a href="#client-shutdown-rw-server-getsockname">§</a> <a href="client-shutdown-rw-server-getsockname.c">client-shutdown-rw-server-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-rw-server-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-w-client-getpeername"><a href="#client-shutdown-w-client-getpeername">§</a> <a href="client-shutdown-w-client-getpeername.c">client-shutdown-w-client-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-w-client-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-w-client-getsockname"><a href="#client-shutdown-w-client-getsockname">§</a> <a href="client-shutdown-w-client-getsockname.c">client-shutdown-w-client-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-w-client-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-w-server-getpeername"><a href="#client-shutdown-w-server-getpeername">§</a> <a href="client-shutdown-w-server-getpeername.c">client-shutdown-w-server-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-w-server-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-shutdown-w-server-getsockname"><a href="#client-shutdown-w-server-getsockname">§</a> <a href="client-shutdown-w-server-getsockname.c">client-shutdown-w-server-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="client-shutdown-w-server-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="client-sockatmark"><a href="#client-sockatmark">§</a> <a href="client-sockatmark.c">client-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="client-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="connect"><a href="#connect">§</a> <a href="connect.c">connect</a></th>
+            <td class="compile_error">hp-ux: <a href="connect.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getpeername"><a href="#getpeername">§</a> <a href="getpeername.c">getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getsockname"><a href="#getsockname">§</a> <a href="getsockname.c">getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="listen"><a href="#listen">§</a> <a href="listen.c">listen</a></th>
+            <td class="compile_error">hp-ux: <a href="listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="poll"><a href="#poll">§</a> <a href="poll.c">poll</a></th>
+            <td class="compile_error">hp-ux: <a href="poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pread"><a href="#pread">§</a> <a href="pread.c">pread</a></th>
+            <td class="compile_error">hp-ux: <a href="pread.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pwrite"><a href="#pwrite">§</a> <a href="pwrite.c">pwrite</a></th>
+            <td class="compile_error">hp-ux: <a href="pwrite.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="read"><a href="#read">§</a> <a href="read.c">read</a></th>
+            <td class="compile_error">hp-ux: <a href="read.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="recv"><a href="#recv">§</a> <a href="recv.c">recv</a></th>
+            <td class="compile_error">hp-ux: <a href="recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="recvfrom"><a href="#recvfrom">§</a> <a href="recvfrom.c">recvfrom</a></th>
+            <td class="compile_error">hp-ux: <a href="recvfrom.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="recvmsg"><a href="#recvmsg">§</a> <a href="recvmsg.c">recvmsg</a></th>
+            <td class="compile_error">hp-ux: <a href="recvmsg.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="send"><a href="#send">§</a> <a href="send.c">send</a></th>
+            <td class="compile_error">hp-ux: <a href="send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sendmsg"><a href="#sendmsg">§</a> <a href="sendmsg.c">sendmsg</a></th>
+            <td class="compile_error">hp-ux: <a href="sendmsg.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sendto"><a href="#sendto">§</a> <a href="sendto.c">sendto</a></th>
+            <td class="compile_error">hp-ux: <a href="sendto.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-accept"><a href="#server-accept">§</a> <a href="server-accept.c">server-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="server-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-client-close-getpeername"><a href="#server-client-close-getpeername">§</a> <a href="server-client-close-getpeername.c">server-client-close-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="server-client-close-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-client-close-getsockname"><a href="#server-client-close-getsockname">§</a> <a href="server-client-close-getsockname.c">server-client-close-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="server-client-close-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-getpeername"><a href="#server-getpeername">§</a> <a href="server-getpeername.c">server-getpeername</a></th>
+            <td class="compile_error">hp-ux: <a href="server-getpeername.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-getsockname"><a href="#server-getsockname">§</a> <a href="server-getsockname.c">server-getsockname</a></th>
+            <td class="compile_error">hp-ux: <a href="server-getsockname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-listen"><a href="#server-listen">§</a> <a href="server-listen.c">server-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="server-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-poll"><a href="#server-poll">§</a> <a href="server-poll.c">server-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="server-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-recv"><a href="#server-recv">§</a> <a href="server-recv.c">server-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="server-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-send"><a href="#server-send">§</a> <a href="server-send.c">server-send</a></th>
+            <td class="compile_error">hp-ux: <a href="server-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-shutdown"><a href="#server-shutdown">§</a> <a href="server-shutdown.c">server-shutdown</a></th>
+            <td class="compile_error">hp-ux: <a href="server-shutdown.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="server-sockatmark"><a href="#server-sockatmark">§</a> <a href="server-sockatmark.c">server-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="server-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown"><a href="#shutdown">§</a> <a href="shutdown.c">shutdown</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-bind-listen"><a href="#shutdown-rw-bind-listen">§</a> <a href="shutdown-rw-bind-listen.c">shutdown-rw-bind-listen</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-bind-listen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-bind-listen-connect-accept"><a href="#shutdown-rw-bind-listen-connect-accept">§</a> <a href="shutdown-rw-bind-listen-connect-accept.c">shutdown-rw-bind-listen-connect-accept</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-bind-listen-connect-accept.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-connect-other"><a href="#shutdown-rw-connect-other">§</a> <a href="shutdown-rw-connect-other.c">shutdown-rw-connect-other</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-connect-other.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-poll"><a href="#shutdown-rw-poll">§</a> <a href="shutdown-rw-poll.c">shutdown-rw-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-recv"><a href="#shutdown-rw-recv">§</a> <a href="shutdown-rw-recv.c">shutdown-rw-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="shutdown-rw-send"><a href="#shutdown-rw-send">§</a> <a href="shutdown-rw-send.c">shutdown-rw-send</a></th>
+            <td class="compile_error">hp-ux: <a href="shutdown-rw-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sockatmark"><a href="#sockatmark">§</a> <a href="sockatmark.c">sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair"><a href="#socketpair">§</a> <a href="socketpair.c">socketpair</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-r-client-poll"><a href="#socketpair-mutual-shutdown-r-client-poll">§</a> <a href="socketpair-mutual-shutdown-r-client-poll.c">socketpair-mutual-shutdown-r-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-r-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-r-client-recv"><a href="#socketpair-mutual-shutdown-r-client-recv">§</a> <a href="socketpair-mutual-shutdown-r-client-recv.c">socketpair-mutual-shutdown-r-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-r-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-r-server-send-client-recv"><a href="#socketpair-mutual-shutdown-r-server-send-client-recv">§</a> <a href="socketpair-mutual-shutdown-r-server-send-client-recv.c">socketpair-mutual-shutdown-r-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-r-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-rw-client-poll"><a href="#socketpair-mutual-shutdown-rw-client-poll">§</a> <a href="socketpair-mutual-shutdown-rw-client-poll.c">socketpair-mutual-shutdown-rw-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-rw-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-rw-client-recv"><a href="#socketpair-mutual-shutdown-rw-client-recv">§</a> <a href="socketpair-mutual-shutdown-rw-client-recv.c">socketpair-mutual-shutdown-rw-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-rw-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-rw-server-send-client-recv"><a href="#socketpair-mutual-shutdown-rw-server-send-client-recv">§</a> <a href="socketpair-mutual-shutdown-rw-server-send-client-recv.c">socketpair-mutual-shutdown-rw-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-rw-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-w-client-poll"><a href="#socketpair-mutual-shutdown-w-client-poll">§</a> <a href="socketpair-mutual-shutdown-w-client-poll.c">socketpair-mutual-shutdown-w-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-w-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-w-client-recv"><a href="#socketpair-mutual-shutdown-w-client-recv">§</a> <a href="socketpair-mutual-shutdown-w-client-recv.c">socketpair-mutual-shutdown-w-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-w-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-mutual-shutdown-w-server-send-client-recv"><a href="#socketpair-mutual-shutdown-w-server-send-client-recv">§</a> <a href="socketpair-mutual-shutdown-w-server-send-client-recv.c">socketpair-mutual-shutdown-w-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-mutual-shutdown-w-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-poll"><a href="#socketpair-poll">§</a> <a href="socketpair-poll.c">socketpair-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-pwrite-recv"><a href="#socketpair-pwrite-recv">§</a> <a href="socketpair-pwrite-recv.c">socketpair-pwrite-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-pwrite-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-recv"><a href="#socketpair-recv">§</a> <a href="socketpair-recv.c">socketpair-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-fill-poll"><a href="#socketpair-send-fill-poll">§</a> <a href="socketpair-send-fill-poll.c">socketpair-send-fill-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-fill-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-fill-recv"><a href="#socketpair-send-fill-recv">§</a> <a href="socketpair-send-fill-recv.c">socketpair-send-fill-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-fill-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-fill-recv-poll"><a href="#socketpair-send-fill-recv-poll">§</a> <a href="socketpair-send-fill-recv-poll.c">socketpair-send-fill-recv-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-fill-recv-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-poll"><a href="#socketpair-send-poll">§</a> <a href="socketpair-send-poll.c">socketpair-send-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-pread"><a href="#socketpair-send-pread">§</a> <a href="socketpair-send-pread.c">socketpair-send-pread</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-pread.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-read"><a href="#socketpair-send-read">§</a> <a href="socketpair-send-read.c">socketpair-send-read</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-read.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-recv"><a href="#socketpair-send-recv">§</a> <a href="socketpair-send-recv.c">socketpair-send-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-recv-poll"><a href="#socketpair-send-recv-poll">§</a> <a href="socketpair-send-recv-poll.c">socketpair-send-recv-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-recv-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-recvfrom"><a href="#socketpair-send-recvfrom">§</a> <a href="socketpair-send-recvfrom.c">socketpair-send-recvfrom</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-recvfrom.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-recvmsg"><a href="#socketpair-send-recvmsg">§</a> <a href="socketpair-send-recvmsg.c">socketpair-send-recvmsg</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-recvmsg.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-sendmsg-recv"><a href="#socketpair-sendmsg-recv">§</a> <a href="socketpair-sendmsg-recv.c">socketpair-sendmsg-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-sendmsg-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-sendto-recv"><a href="#socketpair-sendto-recv">§</a> <a href="socketpair-sendto-recv.c">socketpair-sendto-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-sendto-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-poll"><a href="#socketpair-server-close-client-poll">§</a> <a href="socketpair-server-close-client-poll.c">socketpair-server-close-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-recv"><a href="#socketpair-server-close-client-recv">§</a> <a href="socketpair-server-close-client-recv.c">socketpair-server-close-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-send"><a href="#socketpair-server-close-client-send">§</a> <a href="socketpair-server-close-client-send.c">socketpair-server-close-client-send</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-send.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-shutdown-r"><a href="#socketpair-server-close-client-shutdown-r">§</a> <a href="socketpair-server-close-client-shutdown-r.c">socketpair-server-close-client-shutdown-r</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-shutdown-r.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-shutdown-rw"><a href="#socketpair-server-close-client-shutdown-rw">§</a> <a href="socketpair-server-close-client-shutdown-rw.c">socketpair-server-close-client-shutdown-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-shutdown-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-shutdown-w"><a href="#socketpair-server-close-client-shutdown-w">§</a> <a href="socketpair-server-close-client-shutdown-w.c">socketpair-server-close-client-shutdown-w</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-shutdown-w.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-close-client-sockatmark"><a href="#socketpair-server-close-client-sockatmark">§</a> <a href="socketpair-server-close-client-sockatmark.c">socketpair-server-close-client-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-close-client-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-send-server-close-client-recv"><a href="#socketpair-server-send-server-close-client-recv">§</a> <a href="socketpair-server-send-server-close-client-recv.c">socketpair-server-send-server-close-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-send-server-close-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-send-shutdown-r-client-recv"><a href="#socketpair-server-send-shutdown-r-client-recv">§</a> <a href="socketpair-server-send-shutdown-r-client-recv.c">socketpair-server-send-shutdown-r-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-send-shutdown-r-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-send-shutdown-rw-client-recv"><a href="#socketpair-server-send-shutdown-rw-client-recv">§</a> <a href="socketpair-server-send-shutdown-rw-client-recv.c">socketpair-server-send-shutdown-rw-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-send-shutdown-rw-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-server-send-shutdown-w-client-recv"><a href="#socketpair-server-send-shutdown-w-client-recv">§</a> <a href="socketpair-server-send-shutdown-w-client-recv.c">socketpair-server-send-shutdown-w-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-server-send-shutdown-w-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-client-poll"><a href="#socketpair-shutdown-r-client-poll">§</a> <a href="socketpair-shutdown-r-client-poll.c">socketpair-shutdown-r-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-client-recv"><a href="#socketpair-shutdown-r-client-recv">§</a> <a href="socketpair-shutdown-r-client-recv.c">socketpair-shutdown-r-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-client-send-server-recv"><a href="#socketpair-shutdown-r-client-send-server-recv">§</a> <a href="socketpair-shutdown-r-client-send-server-recv.c">socketpair-shutdown-r-client-send-server-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-client-send-server-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-client-sockatmark"><a href="#socketpair-shutdown-r-client-sockatmark">§</a> <a href="socketpair-shutdown-r-client-sockatmark.c">socketpair-shutdown-r-client-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-client-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-r"><a href="#socketpair-shutdown-r-r">§</a> <a href="socketpair-shutdown-r-r.c">socketpair-shutdown-r-r</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-r.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-rw"><a href="#socketpair-shutdown-r-rw">§</a> <a href="socketpair-shutdown-r-rw.c">socketpair-shutdown-r-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-server-poll"><a href="#socketpair-shutdown-r-server-poll">§</a> <a href="socketpair-shutdown-r-server-poll.c">socketpair-shutdown-r-server-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-server-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-server-send-client-recv"><a href="#socketpair-shutdown-r-server-send-client-recv">§</a> <a href="socketpair-shutdown-r-server-send-client-recv.c">socketpair-shutdown-r-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-server-sockatmark"><a href="#socketpair-shutdown-r-server-sockatmark">§</a> <a href="socketpair-shutdown-r-server-sockatmark.c">socketpair-shutdown-r-server-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-server-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-r-w"><a href="#socketpair-shutdown-r-w">§</a> <a href="socketpair-shutdown-r-w.c">socketpair-shutdown-r-w</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-r-w.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-client-poll"><a href="#socketpair-shutdown-rw-client-poll">§</a> <a href="socketpair-shutdown-rw-client-poll.c">socketpair-shutdown-rw-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-client-recv"><a href="#socketpair-shutdown-rw-client-recv">§</a> <a href="socketpair-shutdown-rw-client-recv.c">socketpair-shutdown-rw-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-client-send-server-recv"><a href="#socketpair-shutdown-rw-client-send-server-recv">§</a> <a href="socketpair-shutdown-rw-client-send-server-recv.c">socketpair-shutdown-rw-client-send-server-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-client-send-server-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-client-sockatmark"><a href="#socketpair-shutdown-rw-client-sockatmark">§</a> <a href="socketpair-shutdown-rw-client-sockatmark.c">socketpair-shutdown-rw-client-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-client-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-r"><a href="#socketpair-shutdown-rw-r">§</a> <a href="socketpair-shutdown-rw-r.c">socketpair-shutdown-rw-r</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-r.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-rw"><a href="#socketpair-shutdown-rw-rw">§</a> <a href="socketpair-shutdown-rw-rw.c">socketpair-shutdown-rw-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-server-poll"><a href="#socketpair-shutdown-rw-server-poll">§</a> <a href="socketpair-shutdown-rw-server-poll.c">socketpair-shutdown-rw-server-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-server-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-server-send-client-recv"><a href="#socketpair-shutdown-rw-server-send-client-recv">§</a> <a href="socketpair-shutdown-rw-server-send-client-recv.c">socketpair-shutdown-rw-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-server-sockatmark"><a href="#socketpair-shutdown-rw-server-sockatmark">§</a> <a href="socketpair-shutdown-rw-server-sockatmark.c">socketpair-shutdown-rw-server-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-server-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-rw-w"><a href="#socketpair-shutdown-rw-w">§</a> <a href="socketpair-shutdown-rw-w.c">socketpair-shutdown-rw-w</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-rw-w.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-client-poll"><a href="#socketpair-shutdown-w-client-poll">§</a> <a href="socketpair-shutdown-w-client-poll.c">socketpair-shutdown-w-client-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-client-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-client-recv"><a href="#socketpair-shutdown-w-client-recv">§</a> <a href="socketpair-shutdown-w-client-recv.c">socketpair-shutdown-w-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-client-send-server-recv"><a href="#socketpair-shutdown-w-client-send-server-recv">§</a> <a href="socketpair-shutdown-w-client-send-server-recv.c">socketpair-shutdown-w-client-send-server-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-client-send-server-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-client-sockatmark"><a href="#socketpair-shutdown-w-client-sockatmark">§</a> <a href="socketpair-shutdown-w-client-sockatmark.c">socketpair-shutdown-w-client-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-client-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-r"><a href="#socketpair-shutdown-w-r">§</a> <a href="socketpair-shutdown-w-r.c">socketpair-shutdown-w-r</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-r.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-rw"><a href="#socketpair-shutdown-w-rw">§</a> <a href="socketpair-shutdown-w-rw.c">socketpair-shutdown-w-rw</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-rw.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-server-poll"><a href="#socketpair-shutdown-w-server-poll">§</a> <a href="socketpair-shutdown-w-server-poll.c">socketpair-shutdown-w-server-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-server-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-server-send-client-recv"><a href="#socketpair-shutdown-w-server-send-client-recv">§</a> <a href="socketpair-shutdown-w-server-send-client-recv.c">socketpair-shutdown-w-server-send-client-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-server-send-client-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-server-sockatmark"><a href="#socketpair-shutdown-w-server-sockatmark">§</a> <a href="socketpair-shutdown-w-server-sockatmark.c">socketpair-shutdown-w-server-sockatmark</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-server-sockatmark.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-shutdown-w-w"><a href="#socketpair-shutdown-w-w">§</a> <a href="socketpair-shutdown-w-w.c">socketpair-shutdown-w-w</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-shutdown-w-w.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-write-recv"><a href="#socketpair-write-recv">§</a> <a href="socketpair-write-recv.c">socketpair-write-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-write-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="write"><a href="#write">§</a> <a href="write.c">write</a></th>
+            <td class="compile_error">hp-ux: <a href="write.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="readv"><a href="#readv">§</a> <a href="readv.c">readv</a></th>
+            <td class="compile_error">hp-ux: <a href="readv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-send-readv"><a href="#socketpair-send-readv">§</a> <a href="socketpair-send-readv.c">socketpair-send-readv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-send-readv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socketpair-writev-recv"><a href="#socketpair-writev-recv">§</a> <a href="socketpair-writev-recv.c">socketpair-writev-recv</a></th>
+            <td class="compile_error">hp-ux: <a href="socketpair-writev-recv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="writev"><a href="#writev">§</a> <a href="writev.c">writev</a></th>
+            <td class="compile_error">hp-ux: <a href="writev.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

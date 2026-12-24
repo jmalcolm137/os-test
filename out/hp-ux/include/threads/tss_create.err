@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/tss_create.c -o threads/tss_create -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/tss_create.c:1:21: error: threads.h: No such file or directory
+threads/tss_create.c:5: error: syntax error before '*' token
+threads/tss_create.c:5: error: 'tss_create' undeclared here (not in a function)

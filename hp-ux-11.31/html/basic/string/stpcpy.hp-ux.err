@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration string/stpcpy.c -o string/stpcpy -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+string/stpcpy.c: In function 'main':
+string/stpcpy.c:11: error: implicit declaration of function 'stpcpy'
+string/stpcpy.c:11: warning: incompatible implicit declaration of built-in function 'stpcpy'

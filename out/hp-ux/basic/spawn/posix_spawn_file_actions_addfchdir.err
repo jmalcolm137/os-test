@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawn_file_actions_addfchdir.c -o spawn/posix_spawn_file_actions_addfchdir -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawn_file_actions_addfchdir.c:7:19: error: spawn.h: No such file or directory
+spawn/posix_spawn_file_actions_addfchdir.c: In function 'main':
+spawn/posix_spawn_file_actions_addfchdir.c:37: error: 'posix_spawn_file_actions_t' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addfchdir.c:37: error: (Each undeclared identifier is reported only once
+spawn/posix_spawn_file_actions_addfchdir.c:37: error: for each function it appears in.)
+spawn/posix_spawn_file_actions_addfchdir.c:37: error: syntax error before 'actions'
+spawn/posix_spawn_file_actions_addfchdir.c:38: error: implicit declaration of function 'posix_spawn_file_actions_init'
+spawn/posix_spawn_file_actions_addfchdir.c:38: error: 'actions' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addfchdir.c:40: error: 'O_DIRECTORY' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addfchdir.c:44: error: implicit declaration of function 'posix_spawn_file_actions_addfchdir'
+spawn/posix_spawn_file_actions_addfchdir.c:48: error: implicit declaration of function 'setenv'
+spawn/posix_spawn_file_actions_addfchdir.c:57: error: implicit declaration of function 'posix_spawnp'
+spawn/posix_spawn_file_actions_addfchdir.c:66: error: implicit declaration of function 'strsignal'

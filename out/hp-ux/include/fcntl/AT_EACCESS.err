@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/AT_EACCESS.c -o fcntl/AT_EACCESS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/AT_EACCESS.c:2: error: 'AT_EACCESS' undeclared here (not in a function)

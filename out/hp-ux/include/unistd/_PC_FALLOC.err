@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_PC_FALLOC.c -o unistd/_PC_FALLOC -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_PC_FALLOC.c:2: error: '_PC_FALLOC' undeclared here (not in a function)

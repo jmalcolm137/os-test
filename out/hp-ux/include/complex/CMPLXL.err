@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/CMPLXL.c -o complex/CMPLXL -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/CMPLXL.c:1:21: error: complex.h: No such file or directory
+complex/CMPLXL.c:3:2: error: #error "CMPLXL is not defined"

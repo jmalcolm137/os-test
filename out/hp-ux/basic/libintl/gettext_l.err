@@ -1,0 +1,11 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration libintl/gettext_l.c -o libintl/gettext_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+libintl/gettext_l.c:4:21: error: libintl.h: No such file or directory
+libintl/gettext_l.c: In function 'main':
+libintl/gettext_l.c:11: error: 'locale_t' undeclared (first use in this function)
+libintl/gettext_l.c:11: error: (Each undeclared identifier is reported only once
+libintl/gettext_l.c:11: error: for each function it appears in.)
+libintl/gettext_l.c:11: error: syntax error before 'locale'
+libintl/gettext_l.c:12: error: 'locale' undeclared (first use in this function)
+libintl/gettext_l.c:12: error: syntax error before numeric constant
+libintl/gettext_l.c:19: error: implicit declaration of function 'gettext_l'
+libintl/gettext_l.c:19: warning: initialization makes pointer from integer without a cast

@@ -1,0 +1,15 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration locale/duplocale.c -o locale/duplocale -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+locale/duplocale.c: In function 'main':
+locale/duplocale.c:9: error: 'locale_t' undeclared (first use in this function)
+locale/duplocale.c:9: error: (Each undeclared identifier is reported only once
+locale/duplocale.c:9: error: for each function it appears in.)
+locale/duplocale.c:9: error: syntax error before 'locale1'
+locale/duplocale.c:10: error: 'locale1' undeclared (first use in this function)
+locale/duplocale.c:10: error: syntax error before numeric constant
+locale/duplocale.c:13: error: 'locale2' undeclared (first use in this function)
+locale/duplocale.c:13: error: syntax error before numeric constant
+locale/duplocale.c:16: error: 'locale3' undeclared (first use in this function)
+locale/duplocale.c:16: error: syntax error before numeric constant
+locale/duplocale.c:19: error: 'locale4' undeclared (first use in this function)
+locale/duplocale.c:19: error: syntax error before numeric constant
+locale/duplocale.c:21: error: implicit declaration of function 'freelocale'

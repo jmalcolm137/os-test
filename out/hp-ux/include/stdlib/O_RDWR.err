@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/O_RDWR.c -o stdlib/O_RDWR -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/O_RDWR.c:8: error: 'O_RDWR' undeclared here (not in a function)

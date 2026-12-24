@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/mtx_recursive.c -o threads/mtx_recursive -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/mtx_recursive.c:1:21: error: threads.h: No such file or directory
+threads/mtx_recursive.c:2: error: 'mtx_recursive' undeclared here (not in a function)

@@ -1,0 +1,49 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/cnd_wait.c -o threads/cnd_wait -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/cnd_wait.c:3:21: error: threads.h: No such file or directory
+threads/cnd_wait.c:7: error: syntax error before 'cnd'
+threads/cnd_wait.c:7: warning: type defaults to 'int' in declaration of 'cnd'
+threads/cnd_wait.c:7: warning: data definition has no type or storage class
+threads/cnd_wait.c:8: error: syntax error before 'mtx'
+threads/cnd_wait.c:8: warning: type defaults to 'int' in declaration of 'mtx'
+threads/cnd_wait.c:8: warning: data definition has no type or storage class
+threads/cnd_wait.c:11: error: syntax error before '*' token
+threads/cnd_wait.c: In function 'lock':
+threads/cnd_wait.c:13: error: implicit declaration of function 'mtx_lock'
+threads/cnd_wait.c:14: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_wait.c:14: error: (Each undeclared identifier is reported only once
+threads/cnd_wait.c:14: error: for each function it appears in.)
+threads/cnd_wait.c:16: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_wait.c:17: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_wait.c:18: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_wait.c:19: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_wait.c: At top level:
+threads/cnd_wait.c:23: error: syntax error before '*' token
+threads/cnd_wait.c: In function 'unlock':
+threads/cnd_wait.c:25: error: implicit declaration of function 'mtx_unlock'
+threads/cnd_wait.c:26: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_wait.c:28: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_wait.c:29: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_wait.c:30: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_wait.c:31: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_wait.c: In function 'start':
+threads/cnd_wait.c:37: error: implicit declaration of function 'thrd_yield'
+threads/cnd_wait.c:41: error: implicit declaration of function 'cnd_signal'
+threads/cnd_wait.c:42: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_wait.c:44: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_wait.c:45: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_wait.c:46: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_wait.c:47: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_wait.c: In function 'main':
+threads/cnd_wait.c:55: error: implicit declaration of function 'cnd_init'
+threads/cnd_wait.c:56: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_wait.c:58: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_wait.c:59: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_wait.c:60: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_wait.c:61: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_wait.c:63: error: implicit declaration of function 'mtx_init'
+threads/cnd_wait.c:63: error: 'mtx_plain' undeclared (first use in this function)
+threads/cnd_wait.c:72: error: 'thrd_t' undeclared (first use in this function)
+threads/cnd_wait.c:72: error: syntax error before 'thrd'
+threads/cnd_wait.c:73: error: implicit declaration of function 'thrd_create'
+threads/cnd_wait.c:73: error: 'thrd' undeclared (first use in this function)
+threads/cnd_wait.c:83: error: implicit declaration of function 'cnd_wait'

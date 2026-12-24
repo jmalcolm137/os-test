@@ -1,0 +1,11 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_stat/struct-stat-st_atim.c -o sys_stat/struct-stat-st_atim -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from sys_stat/struct-stat-st_atim.c:1:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+sys_stat/struct-stat-st_atim.c: In function 'foo':
+sys_stat/struct-stat-st_atim.c:4: error: dereferencing pointer to incomplete type

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/coshl.c -o math/coshl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/coshl.c:5: error: 'coshl' undeclared here (not in a function)

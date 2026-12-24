@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror limits/SS_REPL_MAX.c -o limits/SS_REPL_MAX -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+limits/SS_REPL_MAX.c:5:2: error: #error "SS_REPL_MAX is not defined"

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/O_CLOEXEC.c -o unistd/O_CLOEXEC -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/O_CLOEXEC.c:2: error: 'O_CLOEXEC' undeclared here (not in a function)

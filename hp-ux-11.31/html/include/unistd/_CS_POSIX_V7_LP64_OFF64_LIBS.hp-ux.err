@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_CS_POSIX_V7_LP64_OFF64_LIBS.c -o unistd/_CS_POSIX_V7_LP64_OFF64_LIBS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_CS_POSIX_V7_LP64_OFF64_LIBS.c:3: error: '_CS_POSIX_V7_LP64_OFF64_LIBS' undeclared here (not in a function)

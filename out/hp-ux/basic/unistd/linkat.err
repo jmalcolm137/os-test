@@ -1,0 +1,17 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/linkat.c -o unistd/linkat -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from unistd/linkat.c:3:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+unistd/linkat.c: In function 'main':
+unistd/linkat.c:45: error: 'O_DIRECTORY' undeclared (first use in this function)
+unistd/linkat.c:45: error: (Each undeclared identifier is reported only once
+unistd/linkat.c:45: error: for each function it appears in.)
+unistd/linkat.c:48: error: implicit declaration of function 'openat'
+unistd/linkat.c:55: error: implicit declaration of function 'linkat'
+unistd/linkat.c:55: error: 'AT_SYMLINK_FOLLOW' undeclared (first use in this function)
+unistd/linkat.c:58: error: implicit declaration of function 'unlinkat'

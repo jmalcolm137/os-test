@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration termios/tcsetwinsize.c -o termios/tcsetwinsize -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+termios/tcsetwinsize.c: In function 'main':
+termios/tcsetwinsize.c:15: error: implicit declaration of function 'posix_openpt'
+termios/tcsetwinsize.c:41: error: implicit declaration of function 'tcsetwinsize'
+termios/tcsetwinsize.c:52: error: implicit declaration of function 'strsignal'

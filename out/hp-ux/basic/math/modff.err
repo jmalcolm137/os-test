@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/modff.c -o math/modff -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/modff.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/modff.c: In function 'test':
+math/modff.c:35: error: void value not ignored as it ought to be
+math/modff.c:38: error: implicit declaration of function 'modff'
+math/modff.c:38: warning: incompatible implicit declaration of built-in function 'modff'
+math/modff.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/modff.c:42: error: (Each undeclared identifier is reported only once
+math/modff.c:42: error: for each function it appears in.)
+math/modff.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/modff.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/modff.c: In function 'main':
+math/modff.c:93: error: implicit declaration of function 'nanf'
+math/modff.c:94: error: implicit declaration of function 'strtof'

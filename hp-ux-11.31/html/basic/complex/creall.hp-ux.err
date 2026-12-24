@@ -1,0 +1,21 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/creall.c -o complex/creall -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/creall.c:4:21: error: complex.h: No such file or directory
+complex/creall.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/creall.c:22: error: syntax error before 'input1'
+complex/creall.c: In function 'test':
+complex/creall.c:24: error: implicit declaration of function 'creall'
+complex/creall.c:24: warning: incompatible implicit declaration of built-in function 'creall'
+complex/creall.c:24: error: 'input1' undeclared (first use in this function)
+complex/creall.c:24: error: (Each undeclared identifier is reported only once
+complex/creall.c:24: error: for each function it appears in.)
+complex/creall.c:25: error: 'flags' undeclared (first use in this function)
+complex/creall.c:27: error: 'expected' undeclared (first use in this function)
+complex/creall.c:27: error: non-floating-point argument to function 'isnan'
+complex/creall.c:29: error: 'lower' undeclared (first use in this function)
+complex/creall.c:29: error: 'upper' undeclared (first use in this function)
+complex/creall.c:35: error: 'variant' undeclared (first use in this function)
+complex/creall.c:35: error: implicit declaration of function 'cimagl'
+complex/creall.c:35: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/creall.c: In function 'main':
+complex/creall.c:46: error: implicit declaration of function 'CMPLXL'
+complex/creall.c:48: error: implicit declaration of function 'nanl'

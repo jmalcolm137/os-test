@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/cacosf.c -o complex/cacosf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/cacosf.c:4:21: error: complex.h: No such file or directory
+complex/cacosf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/cacosf.c:22: error: syntax error before 'input1'
+complex/cacosf.c: In function 'test':
+complex/cacosf.c:24: error: syntax error before 'output'
+complex/cacosf.c:25: error: 'flags' undeclared (first use in this function)
+complex/cacosf.c:25: error: (Each undeclared identifier is reported only once
+complex/cacosf.c:25: error: for each function it appears in.)
+complex/cacosf.c:27: error: implicit declaration of function 'crealf'
+complex/cacosf.c:27: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/cacosf.c:27: error: 'output' undeclared (first use in this function)
+complex/cacosf.c:29: error: 'lower' undeclared (first use in this function)
+complex/cacosf.c:30: error: 'expected' undeclared (first use in this function)
+complex/cacosf.c:31: error: 'upper' undeclared (first use in this function)
+complex/cacosf.c:40: error: 'variant' undeclared (first use in this function)
+complex/cacosf.c:40: error: 'input1' undeclared (first use in this function)
+complex/cacosf.c:40: error: implicit declaration of function 'cimagf'
+complex/cacosf.c:40: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/cacosf.c:46: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/cacosf.c: In function 'main':
+complex/cacosf.c:70: error: implicit declaration of function 'CMPLXF'
+complex/cacosf.c:72: error: implicit declaration of function 'nanf'
+complex/cacosf.c:73: error: implicit declaration of function 'strtof'

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror mqueue/mq_timedreceive.c -o mqueue/mq_timedreceive -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+mqueue/mq_timedreceive.c:6: error: 'mq_timedreceive' undeclared here (not in a function)

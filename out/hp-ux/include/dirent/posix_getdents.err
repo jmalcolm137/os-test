@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/posix_getdents.c -o dirent/posix_getdents -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dirent/posix_getdents.c:5: error: 'posix_getdents' undeclared here (not in a function)

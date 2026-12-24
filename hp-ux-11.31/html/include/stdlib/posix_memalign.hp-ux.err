@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/posix_memalign.c -o stdlib/posix_memalign -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/posix_memalign.c:6: error: 'posix_memalign' undeclared here (not in a function)

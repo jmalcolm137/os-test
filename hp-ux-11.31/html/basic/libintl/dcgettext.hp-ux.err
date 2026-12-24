@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration libintl/dcgettext.c -o libintl/dcgettext -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+libintl/dcgettext.c:4:21: error: libintl.h: No such file or directory
+libintl/dcgettext.c: In function 'main':
+libintl/dcgettext.c:16: error: implicit declaration of function 'dcgettext'
+libintl/dcgettext.c:16: warning: incompatible implicit declaration of built-in function 'dcgettext'

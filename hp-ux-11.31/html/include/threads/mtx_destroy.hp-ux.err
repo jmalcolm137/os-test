@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/mtx_destroy.c -o threads/mtx_destroy -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/mtx_destroy.c:1:21: error: threads.h: No such file or directory
+threads/mtx_destroy.c:5: error: syntax error before '*' token
+threads/mtx_destroy.c:5: error: 'mtx_destroy' undeclared here (not in a function)

@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/remquof.c -o math/remquof -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/remquof.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/remquof.c: In function 'test':
+math/remquof.c:35: error: void value not ignored as it ought to be
+math/remquof.c:38: error: implicit declaration of function 'remquof'
+math/remquof.c:38: warning: incompatible implicit declaration of built-in function 'remquof'
+math/remquof.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/remquof.c:42: error: (Each undeclared identifier is reported only once
+math/remquof.c:42: error: for each function it appears in.)
+math/remquof.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/remquof.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/remquof.c: In function 'main':
+math/remquof.c:82: error: implicit declaration of function 'nanf'
+math/remquof.c:83: error: implicit declaration of function 'strtof'

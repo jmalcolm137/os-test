@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror spawn/posix_spawnattr_init.c -o spawn/posix_spawnattr_init -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+spawn/posix_spawnattr_init.c:2:19: error: spawn.h: No such file or directory
+spawn/posix_spawnattr_init.c:6: error: syntax error before '*' token
+spawn/posix_spawnattr_init.c:6: error: 'posix_spawnattr_init' undeclared here (not in a function)

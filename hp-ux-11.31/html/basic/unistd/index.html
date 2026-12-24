@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">basic</a> &gt; unistd</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="unistd"><a href="#unistd">unistd</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="_Fork"><a href="#_Fork">§</a> <a href="_Fork.c">_Fork</a></th>
+            <td class="compile_error">hp-ux: <a href="_Fork.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="_exit"><a href="#_exit">§</a> <a href="_exit.c">_exit</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="access"><a href="#access">§</a> <a href="access.c">access</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="alarm"><a href="#alarm">§</a> <a href="alarm.c">alarm</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="chdir"><a href="#chdir">§</a> <a href="chdir.c">chdir</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="chown"><a href="#chown">§</a> <a href="chown.c">chown</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="close"><a href="#close">§</a> <a href="close.c">close</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="confstr"><a href="#confstr">§</a> <a href="confstr.c">confstr</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="dup"><a href="#dup">§</a> <a href="dup.c">dup</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="dup2"><a href="#dup2">§</a> <a href="dup2.c">dup2</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="dup3"><a href="#dup3">§</a> <a href="dup3.c">dup3</a></th>
+            <td class="compile_error">hp-ux: <a href="dup3.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="execl"><a href="#execl">§</a> <a href="execl.c">execl</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="execle"><a href="#execle">§</a> <a href="execle.c">execle</a></th>
+            <td class="compile_error">hp-ux: <a href="execle.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="execlp"><a href="#execlp">§</a> <a href="execlp.c">execlp</a></th>
+            <td class="compile_error">hp-ux: <a href="execlp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="execv"><a href="#execv">§</a> <a href="execv.c">execv</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="execve"><a href="#execve">§</a> <a href="execve.c">execve</a></th>
+            <td class="compile_error">hp-ux: <a href="execve.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="execvp"><a href="#execvp">§</a> <a href="execvp.c">execvp</a></th>
+            <td class="compile_error">hp-ux: <a href="execvp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="faccessat"><a href="#faccessat">§</a> <a href="faccessat.c">faccessat</a></th>
+            <td class="undeclared">hp-ux: <a href="faccessat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fchdir"><a href="#fchdir">§</a> <a href="fchdir.c">fchdir</a></th>
+            <td class="undeclared">hp-ux: <a href="fchdir.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fchown"><a href="#fchown">§</a> <a href="fchown.c">fchown</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fchownat"><a href="#fchownat">§</a> <a href="fchownat.c">fchownat</a></th>
+            <td class="undeclared">hp-ux: <a href="fchownat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fexecve"><a href="#fexecve">§</a> <a href="fexecve.c">fexecve</a></th>
+            <td class="compile_error">hp-ux: <a href="fexecve.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork"><a href="#fork">§</a> <a href="fork.c">fork</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fpathconf"><a href="#fpathconf">§</a> <a href="fpathconf.c">fpathconf</a></th>
+            <td class="undeclared">hp-ux: <a href="fpathconf.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="ftruncate"><a href="#ftruncate">§</a> <a href="ftruncate.c">ftruncate</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getcwd"><a href="#getcwd">§</a> <a href="getcwd.c">getcwd</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getegid"><a href="#getegid">§</a> <a href="getegid.c">getegid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getentropy"><a href="#getentropy">§</a> <a href="getentropy.c">getentropy</a></th>
+            <td class="compile_error">hp-ux: <a href="getentropy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="geteuid"><a href="#geteuid">§</a> <a href="geteuid.c">geteuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getgid"><a href="#getgid">§</a> <a href="getgid.c">getgid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getgroups"><a href="#getgroups">§</a> <a href="getgroups.c">getgroups</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="gethostname"><a href="#gethostname">§</a> <a href="gethostname.c">gethostname</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getlogin"><a href="#getlogin">§</a> <a href="getlogin.c">getlogin</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getlogin_r"><a href="#getlogin_r">§</a> <a href="getlogin_r.c">getlogin_r</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getopt"><a href="#getopt">§</a> <a href="getopt.c">getopt</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getpgid"><a href="#getpgid">§</a> <a href="getpgid.c">getpgid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getpgrp"><a href="#getpgrp">§</a> <a href="getpgrp.c">getpgrp</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getpid"><a href="#getpid">§</a> <a href="getpid.c">getpid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getppid"><a href="#getppid">§</a> <a href="getppid.c">getppid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getsid"><a href="#getsid">§</a> <a href="getsid.c">getsid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getuid"><a href="#getuid">§</a> <a href="getuid.c">getuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="isatty"><a href="#isatty">§</a> <a href="isatty.c">isatty</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="lchown"><a href="#lchown">§</a> <a href="lchown.c">lchown</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="link"><a href="#link">§</a> <a href="link.c">link</a></th>
+            <td class="compile_error">hp-ux: <a href="link.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="linkat"><a href="#linkat">§</a> <a href="linkat.c">linkat</a></th>
+            <td class="compile_error">hp-ux: <a href="linkat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lseek"><a href="#lseek">§</a> <a href="lseek.c">lseek</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="pathconf"><a href="#pathconf">§</a> <a href="pathconf.c">pathconf</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="pause"><a href="#pause">§</a> <a href="pause.c">pause</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="pipe"><a href="#pipe">§</a> <a href="pipe.c">pipe</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="pipe2"><a href="#pipe2">§</a> <a href="pipe2.c">pipe2</a></th>
+            <td class="compile_error">hp-ux: <a href="pipe2.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="posix_close"><a href="#posix_close">§</a> <a href="posix_close.c">posix_close</a></th>
+            <td class="compile_error">hp-ux: <a href="posix_close.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pread"><a href="#pread">§</a> <a href="pread.c">pread</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="pwrite"><a href="#pwrite">§</a> <a href="pwrite.c">pwrite</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="read"><a href="#read">§</a> <a href="read.c">read</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="readlink"><a href="#readlink">§</a> <a href="readlink.c">readlink</a></th>
+            <td class="compile_error">hp-ux: <a href="readlink.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="readlinkat"><a href="#readlinkat">§</a> <a href="readlinkat.c">readlinkat</a></th>
+            <td class="compile_error">hp-ux: <a href="readlinkat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="rmdir"><a href="#rmdir">§</a> <a href="rmdir.c">rmdir</a></th>
+            <td class="compile_error">hp-ux: <a href="rmdir.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setegid"><a href="#setegid">§</a> <a href="setegid.c">setegid</a></th>
+            <td class="compile_error">hp-ux: <a href="setegid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="seteuid"><a href="#seteuid">§</a> <a href="seteuid.c">seteuid</a></th>
+            <td class="compile_error">hp-ux: <a href="seteuid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setgid"><a href="#setgid">§</a> <a href="setgid.c">setgid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="setpgid"><a href="#setpgid">§</a> <a href="setpgid.c">setpgid</a></th>
+            <td class="compile_error">hp-ux: <a href="setpgid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setsid"><a href="#setsid">§</a> <a href="setsid.c">setsid</a></th>
+            <td class="compile_error">hp-ux: <a href="setsid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setuid"><a href="#setuid">§</a> <a href="setuid.c">setuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="sleep"><a href="#sleep">§</a> <a href="sleep.c">sleep</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="symlink"><a href="#symlink">§</a> <a href="symlink.c">symlink</a></th>
+            <td class="compile_error">hp-ux: <a href="symlink.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="symlinkat"><a href="#symlinkat">§</a> <a href="symlinkat.c">symlinkat</a></th>
+            <td class="compile_error">hp-ux: <a href="symlinkat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sysconf"><a href="#sysconf">§</a> <a href="sysconf.c">sysconf</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp"><a href="#tcgetpgrp">§</a> <a href="tcgetpgrp.c">tcgetpgrp</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetpgrp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp"><a href="#tcsetpgrp">§</a> <a href="tcsetpgrp.c">tcsetpgrp</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="truncate"><a href="#truncate">§</a> <a href="truncate.c">truncate</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="ttyname"><a href="#ttyname">§</a> <a href="ttyname.c">ttyname</a></th>
+            <td class="compile_error">hp-ux: <a href="ttyname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ttyname_r"><a href="#ttyname_r">§</a> <a href="ttyname_r.c">ttyname_r</a></th>
+            <td class="compile_error">hp-ux: <a href="ttyname_r.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="unlink"><a href="#unlink">§</a> <a href="unlink.c">unlink</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="unlinkat"><a href="#unlinkat">§</a> <a href="unlinkat.c">unlinkat</a></th>
+            <td class="compile_error">hp-ux: <a href="unlinkat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="write"><a href="#write">§</a> <a href="write.c">write</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="FSC"><a href="#FSC">Optional: FSC</a></span><br>
+File Synchronization            </th>
+          </tr>
+          <tr>
+            <th id="fsync"><a href="#fsync">§</a> <a href="fsync.c">fsync</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB_and_XSI"><a href="#OB_and_XSI">Optional: OB XSI</a></span><br>
+Obsolescent&ensp;<i>and</i>&ensp;X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="encrypt"><a href="#encrypt">§</a> <a href="encrypt.c">encrypt</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SIO"><a href="#SIO">Optional: SIO</a></span><br>
+Synchronized Input and Output            </th>
+          </tr>
+          <tr>
+            <th id="fdatasync"><a href="#fdatasync">§</a> <a href="fdatasync.c">fdatasync</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="crypt"><a href="#crypt">§</a> <a href="crypt.c">crypt</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="gethostid"><a href="#gethostid">§</a> <a href="gethostid.c">gethostid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getresgid"><a href="#getresgid">§</a> <a href="getresgid.c">getresgid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="getresuid"><a href="#getresuid">§</a> <a href="getresuid.c">getresuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="lockf"><a href="#lockf">§</a> <a href="lockf.c">lockf</a></th>
+            <td class="compile_error">hp-ux: <a href="lockf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nice"><a href="#nice">§</a> <a href="nice.c">nice</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="setregid"><a href="#setregid">§</a> <a href="setregid.c">setregid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="setresgid"><a href="#setresgid">§</a> <a href="setresgid.c">setresgid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="setresuid"><a href="#setresuid">§</a> <a href="setresuid.c">setresuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="setreuid"><a href="#setreuid">§</a> <a href="setreuid.c">setreuid</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="swab"><a href="#swab">§</a> <a href="swab.c">swab</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="sync"><a href="#sync">§</a> <a href="sync.c">sync</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

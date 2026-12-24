@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration dlfcn/dladdr.c -o dlfcn/dladdr -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+dlfcn/dladdr.c: In function 'main':
+dlfcn/dladdr.c:18: error: 'Dl_info_t' undeclared (first use in this function)
+dlfcn/dladdr.c:18: error: (Each undeclared identifier is reported only once
+dlfcn/dladdr.c:18: error: for each function it appears in.)
+dlfcn/dladdr.c:18: error: syntax error before 'info'
+dlfcn/dladdr.c:19: error: 'info' undeclared (first use in this function)

@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; basic</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <p>This page is an overview of the test results from the contained
+         suites.</p>
+      <p>Each cell contains the percentage scores of the test results for a
+         operating system on a suite, along with the number of good test
+         results and the total number of non-neutral test results. Test outcomes
+         that are unknown, neutral, or otherwise non-good and non-bad are not
+         counted.</p>
+      <p>Click on the the percentages to explore the detailed suite test
+         results.</p>
+      <p>If the cell scored any partial test outcomes, then a smaller alternate
+         percentage is shown beneath, showing what the score would have been if
+         the following minor problems had not occurred:</p>
+      <ul>
+        <li><b>extension</b> - The POSIX feature macro values did not work, but
+            implementation-specific feature macros did work. This outcome
+            typically indicates a recently standardized feature.</li>
+        <li><b>previous_posix</b> - The latest POSIX feature macro values did
+            not work, but the previous values worked. This outcome indicates
+            the headers are not forward compatible with new standards.</li>
+      </ul>
+      <p>The table is sliced into the mandatory POSIX section, and a section
+         for each applicable optional part of POSIX. Each table section is
+         headed by an overall score for the option if multiple suites cover
+         that option.</p>
+      <h2 id="subsuites"><a href="#subsuites">Subsuites</a></h2>
+      <p>The basic suite contains the following subsuites:</p>
+      <ul>
+      <li><a href="aio/index.html#aio">aio</a></li>
+      <li><a href="arpa_inet/index.html#arpa_inet">arpa_inet</a></li>
+      <li><a href="complex/index.html#complex">complex</a></li>
+      <li><a href="ctype/index.html#ctype">ctype</a></li>
+      <li><a href="devctl/index.html#devctl">devctl</a></li>
+      <li><a href="dirent/index.html#dirent">dirent</a></li>
+      <li><a href="dlfcn/index.html#dlfcn">dlfcn</a></li>
+      <li><a href="endian/index.html#endian">endian</a></li>
+      <li><a href="fcntl/index.html#fcntl">fcntl</a></li>
+      <li><a href="fenv/index.html#fenv">fenv</a></li>
+      <li><a href="fmtmsg/index.html#fmtmsg">fmtmsg</a></li>
+      <li><a href="fnmatch/index.html#fnmatch">fnmatch</a></li>
+      <li><a href="ftw/index.html#ftw">ftw</a></li>
+      <li><a href="glob/index.html#glob">glob</a></li>
+      <li><a href="grp/index.html#grp">grp</a></li>
+      <li><a href="iconv/index.html#iconv">iconv</a></li>
+      <li><a href="inttypes/index.html#inttypes">inttypes</a></li>
+      <li><a href="langinfo/index.html#langinfo">langinfo</a></li>
+      <li><a href="libgen/index.html#libgen">libgen</a></li>
+      <li><a href="libintl/index.html#libintl">libintl</a></li>
+      <li><a href="locale/index.html#locale">locale</a></li>
+      <li><a href="math/index.html#math">math</a></li>
+      <li><a href="monetary/index.html#monetary">monetary</a></li>
+      <li><a href="mqueue/index.html#mqueue">mqueue</a></li>
+      <li><a href="ndbm/index.html#ndbm">ndbm</a></li>
+      <li><a href="net_if/index.html#net_if">net_if</a></li>
+      <li><a href="netdb/index.html#netdb">netdb</a></li>
+      <li><a href="netinet_in/index.html#netinet_in">netinet_in</a></li>
+      <li><a href="nl_types/index.html#nl_types">nl_types</a></li>
+      <li><a href="poll/index.html#poll">poll</a></li>
+      <li><a href="pthread/index.html#pthread">pthread</a></li>
+      <li><a href="pwd/index.html#pwd">pwd</a></li>
+      <li><a href="regex/index.html#regex">regex</a></li>
+      <li><a href="sched/index.html#sched">sched</a></li>
+      <li><a href="search/index.html#search">search</a></li>
+      <li><a href="semaphore/index.html#semaphore">semaphore</a></li>
+      <li><a href="setjmp/index.html#setjmp">setjmp</a></li>
+      <li><a href="signal/index.html#signal">signal</a></li>
+      <li><a href="spawn/index.html#spawn">spawn</a></li>
+      <li><a href="stdatomic/index.html#stdatomic">stdatomic</a></li>
+      <li><a href="stdio/index.html#stdio">stdio</a></li>
+      <li><a href="stdlib/index.html#stdlib">stdlib</a></li>
+      <li><a href="string/index.html#string">string</a></li>
+      <li><a href="strings/index.html#strings">strings</a></li>
+      <li><a href="sys_ipc/index.html#sys_ipc">sys_ipc</a></li>
+      <li><a href="sys_mman/index.html#sys_mman">sys_mman</a></li>
+      <li><a href="sys_msg/index.html#sys_msg">sys_msg</a></li>
+      <li><a href="sys_resource/index.html#sys_resource">sys_resource</a></li>
+      <li><a href="sys_select/index.html#sys_select">sys_select</a></li>
+      <li><a href="sys_sem/index.html#sys_sem">sys_sem</a></li>
+      <li><a href="sys_shm/index.html#sys_shm">sys_shm</a></li>
+      <li><a href="sys_socket/index.html#sys_socket">sys_socket</a></li>
+      <li><a href="sys_stat/index.html#sys_stat">sys_stat</a></li>
+      <li><a href="sys_statvfs/index.html#sys_statvfs">sys_statvfs</a></li>
+      <li><a href="sys_time/index.html#sys_time">sys_time</a></li>
+      <li><a href="sys_times/index.html#sys_times">sys_times</a></li>
+      <li><a href="sys_uio/index.html#sys_uio">sys_uio</a></li>
+      <li><a href="sys_utsname/index.html#sys_utsname">sys_utsname</a></li>
+      <li><a href="sys_wait/index.html#sys_wait">sys_wait</a></li>
+      <li><a href="syslog/index.html#syslog">syslog</a></li>
+      <li><a href="termios/index.html#termios">termios</a></li>
+      <li><a href="threads/index.html#threads">threads</a></li>
+      <li><a href="time/index.html#time">time</a></li>
+      <li><a href="uchar/index.html#uchar">uchar</a></li>
+      <li><a href="unistd/index.html#unistd">unistd</a></li>
+      <li><a href="utmpx/index.html#utmpx">utmpx</a></li>
+      <li><a href="wchar/index.html#wchar">wchar</a></li>
+      <li><a href="wctype/index.html#wctype">wctype</a></li>
+      <li><a href="wordexp/index.html#wordexp">wordexp</a></li>
+      </ul>
+      <h2 id="basic"><a href="#basic">basic</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="percentage">
+            <th id="overall"><a href="#overall">§</a> overall</th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score">25%</span><br>
+              (246/979)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="aio"><a href="#aio">§</a> <a href="aio/index.html#aio">aio</a></th>
+            <td class="bad" style="background-color: rgb(255, 145, 128)">hp-ux: <br>
+              <span class="score"><a href="aio/index.html#aio">57%</a></span><br>
+              (4/7)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="arpa_inet"><a href="#arpa_inet">§</a> <a href="arpa_inet/index.html#arpa_inet">arpa_inet</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="arpa_inet/index.html#arpa_inet">0%</a></span><br>
+              (0/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="complex"><a href="#complex">§</a> <a href="complex/index.html#complex">complex</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="complex/index.html#complex">0%</a></span><br>
+              (0/66)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="ctype"><a href="#ctype">§</a> <a href="ctype/index.html#ctype">ctype</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="ctype/index.html#ctype">50%</a></span><br>
+              (14/28)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="dirent"><a href="#dirent">§</a> <a href="dirent/index.html#dirent">dirent</a></th>
+            <td class="bad" style="background-color: rgb(255, 170, 128)">hp-ux: <br>
+              <span class="score"><a href="dirent/index.html#dirent">66%</a></span><br>
+              (6/9)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="dlfcn"><a href="#dlfcn">§</a> <a href="dlfcn/index.html#dlfcn">dlfcn</a></th>
+            <td class="bad" style="background-color: rgb(255, 204, 128)">hp-ux: <br>
+              <span class="score"><a href="dlfcn/index.html#dlfcn">80%</a></span><br>
+              (4/5)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="endian"><a href="#endian">§</a> <a href="endian/index.html#endian">endian</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="endian/index.html#endian">0%</a></span><br>
+              (0/12)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="fcntl"><a href="#fcntl">§</a> <a href="fcntl/index.html#fcntl">fcntl</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="fcntl/index.html#fcntl">50%</a></span><br>
+              (2/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="fenv"><a href="#fenv">§</a> <a href="fenv/index.html#fenv">fenv</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="fenv/index.html#fenv">27%</a></span><br>
+              (3/11)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="fnmatch"><a href="#fnmatch">§</a> <a href="fnmatch/index.html#fnmatch">fnmatch</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="fnmatch/index.html#fnmatch">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="glob"><a href="#glob">§</a> <a href="glob/index.html#glob">glob</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="glob/index.html#glob">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="grp"><a href="#grp">§</a> <a href="grp/index.html#grp">grp</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="grp/index.html#grp">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="iconv"><a href="#iconv">§</a> <a href="iconv/index.html#iconv">iconv</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="iconv/index.html#iconv">0%</a></span><br>
+              (0/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="inttypes"><a href="#inttypes">§</a> <a href="inttypes/index.html#inttypes">inttypes</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="inttypes/index.html#inttypes">0%</a></span><br>
+              (0/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="langinfo"><a href="#langinfo">§</a> <a href="langinfo/index.html#langinfo">langinfo</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="langinfo/index.html#langinfo">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="libintl"><a href="#libintl">§</a> <a href="libintl/index.html#libintl">libintl</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="libintl/index.html#libintl">0%</a></span><br>
+              (0/15)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="locale"><a href="#locale">§</a> <a href="locale/index.html#locale">locale</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="locale/index.html#locale">28%</a></span><br>
+              (2/7)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="math"><a href="#math">§</a> <a href="math/index.html#math">math</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="math/index.html#math">0%</a></span><br>
+              (1/171)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="monetary"><a href="#monetary">§</a> <a href="monetary/index.html#monetary">monetary</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="monetary/index.html#monetary">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="net_if"><a href="#net_if">§</a> <a href="net_if/index.html#net_if">net_if</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="net_if/index.html#net_if">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="netdb"><a href="#netdb">§</a> <a href="netdb/index.html#netdb">netdb</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="netdb/index.html#netdb">0%</a></span><br>
+              (0/22)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="netinet_in"><a href="#netinet_in">§</a> <a href="netinet_in/index.html#netinet_in">netinet_in</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="netinet_in/index.html#netinet_in">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="nl_types"><a href="#nl_types">§</a> <a href="nl_types/index.html#nl_types">nl_types</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="nl_types/index.html#nl_types">0%</a></span><br>
+              (0/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="poll"><a href="#poll">§</a> <a href="poll/index.html#poll">poll</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="poll/index.html#poll">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="pthread"><a href="#pthread">§</a> <a href="pthread/index.html#pthread">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#pthread">0%</a></span><br>
+              (0/73)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="pwd"><a href="#pwd">§</a> <a href="pwd/index.html#pwd">pwd</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="pwd/index.html#pwd">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="regex"><a href="#regex">§</a> <a href="regex/index.html#regex">regex</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="regex/index.html#regex">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sched"><a href="#sched">§</a> <a href="sched/index.html#sched">sched</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sched/index.html#sched">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="semaphore"><a href="#semaphore">§</a> <a href="semaphore/index.html#semaphore">semaphore</a></th>
+            <td class="bad" style="background-color: rgb(255, 208, 128)">hp-ux: <br>
+              <span class="score"><a href="semaphore/index.html#semaphore">81%</a></span><br>
+              (9/11)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="setjmp"><a href="#setjmp">§</a> <a href="setjmp/index.html#setjmp">setjmp</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="setjmp/index.html#setjmp">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="signal"><a href="#signal">§</a> <a href="signal/index.html#signal">signal</a></th>
+            <td class="bad" style="background-color: rgb(255, 173, 128)">hp-ux: <br>
+              <span class="score"><a href="signal/index.html#signal">68%</a></span><br>
+              (15/22)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="stdatomic"><a href="#stdatomic">§</a> <a href="stdatomic/index.html#stdatomic">stdatomic</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="stdatomic/index.html#stdatomic">0%</a></span><br>
+              (0/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="stdio"><a href="#stdio">§</a> <a href="stdio/index.html#stdio">stdio</a></th>
+            <td class="bad" style="background-color: rgb(255, 167, 128)">hp-ux: <br>
+              <span class="score"><a href="stdio/index.html#stdio">65%</a></span><br>
+              (44/67)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="stdlib"><a href="#stdlib">§</a> <a href="stdlib/index.html#stdlib">stdlib</a></th>
+            <td class="bad" style="background-color: rgb(255, 171, 128)">hp-ux: <br>
+              <span class="score"><a href="stdlib/index.html#stdlib">67%</a></span><br>
+              (33/49)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="string"><a href="#string">§</a> <a href="string/index.html#string">string</a></th>
+            <td class="bad" style="background-color: rgb(255, 170, 128)">hp-ux: <br>
+              <span class="score"><a href="string/index.html#string">66%</a></span><br>
+              (24/36)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="strings"><a href="#strings">§</a> <a href="strings/index.html#strings">strings</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="strings/index.html#strings">50%</a></span><br>
+              (2/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_mman"><a href="#sys_mman">§</a> <a href="sys_mman/index.html#sys_mman">sys_mman</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#sys_mman">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_resource"><a href="#sys_resource">§</a> <a href="sys_resource/index.html#sys_resource">sys_resource</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_resource/index.html#sys_resource">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_select"><a href="#sys_select">§</a> <a href="sys_select/index.html#sys_select">sys_select</a></th>
+            <td class="bad" style="background-color: rgb(255, 212, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_select/index.html#sys_select">83%</a></span><br>
+              (5/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_socket"><a href="#sys_socket">§</a> <a href="sys_socket/index.html#sys_socket">sys_socket</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_socket/index.html#sys_socket">0%</a></span><br>
+              (0/19)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_stat"><a href="#sys_stat">§</a> <a href="sys_stat/index.html#sys_stat">sys_stat</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_stat/index.html#sys_stat">0%</a></span><br>
+              (0/14)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_statvfs"><a href="#sys_statvfs">§</a> <a href="sys_statvfs/index.html#sys_statvfs">sys_statvfs</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_statvfs/index.html#sys_statvfs">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_times"><a href="#sys_times">§</a> <a href="sys_times/index.html#sys_times">sys_times</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_times/index.html#sys_times">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_utsname"><a href="#sys_utsname">§</a> <a href="sys_utsname/index.html#sys_utsname">sys_utsname</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_utsname/index.html#sys_utsname">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="sys_wait"><a href="#sys_wait">§</a> <a href="sys_wait/index.html#sys_wait">sys_wait</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_wait/index.html#sys_wait">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="termios"><a href="#termios">§</a> <a href="termios/index.html#termios">termios</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="termios/index.html#termios">30%</a></span><br>
+              (4/13)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="threads"><a href="#threads">§</a> <a href="threads/index.html#threads">threads</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="threads/index.html#threads">0%</a></span><br>
+              (0/25)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="time"><a href="#time">§</a> <a href="time/index.html#time">time</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="time/index.html#time">0%</a></span><br>
+              (0/22)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="uchar"><a href="#uchar">§</a> <a href="uchar/index.html#uchar">uchar</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="uchar/index.html#uchar">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="unistd"><a href="#unistd">§</a> <a href="unistd/index.html#unistd">unistd</a></th>
+            <td class="bad" style="background-color: rgb(255, 153, 128)">hp-ux: <br>
+              <span class="score"><a href="unistd/index.html#unistd">60%</a></span><br>
+              (45/75)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="wchar"><a href="#wchar">§</a> <a href="wchar/index.html#wchar">wchar</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="wchar/index.html#wchar">0%</a></span><br>
+              (0/74)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="wctype"><a href="#wctype">§</a> <a href="wctype/index.html#wctype">wctype</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="wctype/index.html#wctype">0%</a></span><br>
+              (0/36)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="wordexp"><a href="#wordexp">§</a> <a href="wordexp/index.html#wordexp">wordexp</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="wordexp/index.html#wordexp">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="ADV"><a href="#ADV">Optional: ADV</a></span><br>
+Advisory Information            </th>
+          </tr>
+          <tr class="percentage">
+            <th><a href="#ADV">§</a> ADV</th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score">25%</span><br>
+              (1/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="ADV-fcntl"><a href="#ADV-fcntl">§</a> <a href="fcntl/index.html#ADV">fcntl</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="fcntl/index.html#ADV">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="ADV-stdlib"><a href="#ADV-stdlib">§</a> <a href="stdlib/index.html#ADV">stdlib</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="stdlib/index.html#ADV">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="ADV-sys_mman"><a href="#ADV-sys_mman">§</a> <a href="sys_mman/index.html#ADV">sys_mman</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#ADV">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="CPT"><a href="#CPT">Optional: CPT</a></span><br>
+Process CPU-Time Clocks            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="CPT-time"><a href="#CPT-time">§</a> <a href="time/index.html#CPT">time</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="time/index.html#CPT">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="DC"><a href="#DC">Optional: DC</a></span><br>
+Device Control            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="DC-devctl"><a href="#DC-devctl">§</a> <a href="devctl/index.html#DC">devctl</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="devctl/index.html#DC">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="FSC"><a href="#FSC">Optional: FSC</a></span><br>
+File Synchronization            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="FSC-unistd"><a href="#FSC-unistd">§</a> <a href="unistd/index.html#FSC">unistd</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="unistd/index.html#FSC">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="FSC_or_SIO"><a href="#FSC_or_SIO">Optional: FSC|SIO</a></span><br>
+File Synchronization&ensp;<i>or</i>&ensp;Synchronized Input and Output            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="FSC_or_SIO-aio"><a href="#FSC_or_SIO-aio">§</a> <a href="aio/index.html#FSC_or_SIO">aio</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="aio/index.html#FSC_or_SIO">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MC1"><a href="#MC1">Optional: MC1</a></span><br>
+Non-Robust Mutex Priority Protection or Non-Robust Mutex Priority Inheritance or Robust Mutex Priority Protection or Robust Mutex Priority Inheritance            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="MC1-pthread"><a href="#MC1-pthread">§</a> <a href="pthread/index.html#MC1">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#MC1">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="ML"><a href="#ML">Optional: ML</a></span><br>
+Process Memory Locking            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="ML-sys_mman"><a href="#ML-sys_mman">§</a> <a href="sys_mman/index.html#ML">sys_mman</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#ML">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MLR"><a href="#MLR">Optional: MLR</a></span><br>
+Range Memory Locking            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="MLR-sys_mman"><a href="#MLR-sys_mman">§</a> <a href="sys_mman/index.html#MLR">sys_mman</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#MLR">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MSG"><a href="#MSG">Optional: MSG</a></span><br>
+Message Passing            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="MSG-mqueue"><a href="#MSG-mqueue">§</a> <a href="mqueue/index.html#MSG">mqueue</a></th>
+            <td class="bad" style="background-color: rgb(255, 178, 128)">hp-ux: <br>
+              <span class="score"><a href="mqueue/index.html#MSG">70%</a></span><br>
+              (7/10)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB"><a href="#OB">Optional: OB</a></span><br>
+Obsolescent            </th>
+          </tr>
+          <tr class="percentage">
+            <th><a href="#OB">§</a> OB</th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score">0%</span><br>
+              (0/7)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB-arpa_inet"><a href="#OB-arpa_inet">§</a> <a href="arpa_inet/index.html#OB">arpa_inet</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="arpa_inet/index.html#OB">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB-dirent"><a href="#OB-dirent">§</a> <a href="dirent/index.html#OB">dirent</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="dirent/index.html#OB">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB-pthread"><a href="#OB-pthread">§</a> <a href="pthread/index.html#OB">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#OB">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB-stdio"><a href="#OB-stdio">§</a> <a href="stdio/index.html#OB">stdio</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="stdio/index.html#OB">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB-time"><a href="#OB-time">§</a> <a href="time/index.html#OB">time</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="time/index.html#OB">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB_and_XSI"><a href="#OB_and_XSI">Optional: OB XSI</a></span><br>
+Obsolescent&ensp;<i>and</i>&ensp;X/Open System Interfaces            </th>
+          </tr>
+          <tr class="percentage">
+            <th><a href="#OB_and_XSI">§</a> OB XSI</th>
+            <td class="good">hp-ux: <br>
+              <span class="score">100%</span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB_and_XSI-stdlib"><a href="#OB_and_XSI-stdlib">§</a> <a href="stdlib/index.html#OB_and_XSI">stdlib</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="stdlib/index.html#OB_and_XSI">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="OB_and_XSI-unistd"><a href="#OB_and_XSI-unistd">§</a> <a href="unistd/index.html#OB_and_XSI">unistd</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="unistd/index.html#OB_and_XSI">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="PS"><a href="#PS">Optional: PS</a></span><br>
+Process Scheduling            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="PS-sched"><a href="#PS-sched">§</a> <a href="sched/index.html#PS">sched</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sched/index.html#PS">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="PS_or_TPS"><a href="#PS_or_TPS">Optional: PS|TPS</a></span><br>
+Process Scheduling&ensp;<i>or</i>&ensp;Thread Execution Scheduling            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="PS_or_TPS-sched"><a href="#PS_or_TPS-sched">§</a> <a href="sched/index.html#PS_or_TPS">sched</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sched/index.html#PS_or_TPS">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RPP_or_TPP"><a href="#RPP_or_TPP">Optional: RPP|TPP</a></span><br>
+Robust Mutex Priority Protection&ensp;<i>or</i>&ensp;Non-Robust Mutex Priority Protection            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="RPP_or_TPP-pthread"><a href="#RPP_or_TPP-pthread">§</a> <a href="pthread/index.html#RPP_or_TPP">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#RPP_or_TPP">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SHM"><a href="#SHM">Optional: SHM</a></span><br>
+Shared Memory Objects            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="SHM-sys_mman"><a href="#SHM-sys_mman">§</a> <a href="sys_mman/index.html#SHM">sys_mman</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#SHM">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SIO"><a href="#SIO">Optional: SIO</a></span><br>
+Synchronized Input and Output            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="SIO-unistd"><a href="#SIO-unistd">§</a> <a href="unistd/index.html#SIO">unistd</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="unistd/index.html#SIO">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SPN"><a href="#SPN">Optional: SPN</a></span><br>
+Spawn            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="SPN-spawn"><a href="#SPN-spawn">§</a> <a href="spawn/index.html#SPN">spawn</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="spawn/index.html#SPN">0%</a></span><br>
+              (0/19)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SPN_and_PS"><a href="#SPN_and_PS">Optional: SPN PS</a></span><br>
+Spawn&ensp;<i>and</i>&ensp;Process Scheduling            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="SPN_and_PS-spawn"><a href="#SPN_and_PS-spawn">§</a> <a href="spawn/index.html#SPN_and_PS">spawn</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="spawn/index.html#SPN_and_PS">0%</a></span><br>
+              (0/4)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TCT"><a href="#TCT">Optional: TCT</a></span><br>
+Thread CPU-Time Clocks            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TCT-pthread"><a href="#TCT-pthread">§</a> <a href="pthread/index.html#TCT">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#TCT">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TPS"><a href="#TPS">Optional: TPS</a></span><br>
+Thread Execution Scheduling            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TPS-pthread"><a href="#TPS-pthread">§</a> <a href="pthread/index.html#TPS">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#TPS">0%</a></span><br>
+              (0/9)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSA_and_TSS"><a href="#TSA_and_TSS">Optional: TSA TSS</a></span><br>
+Thread Stack Address Attribute&ensp;<i>and</i>&ensp;Thread Stack Size Attribute            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TSA_and_TSS-pthread"><a href="#TSA_and_TSS-pthread">§</a> <a href="pthread/index.html#TSA_and_TSS">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#TSA_and_TSS">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSH"><a href="#TSH">Optional: TSH</a></span><br>
+Thread Process-Shared Synchronization            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TSH-pthread"><a href="#TSH-pthread">§</a> <a href="pthread/index.html#TSH">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#TSH">0%</a></span><br>
+              (0/8)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSS"><a href="#TSS">Optional: TSS</a></span><br>
+Thread Stack Size Attribute            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TSS-pthread"><a href="#TSS-pthread">§</a> <a href="pthread/index.html#TSS">pthread</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pthread/index.html#TSS">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TYM"><a href="#TYM">Optional: TYM</a></span><br>
+Typed Memory Objects            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="TYM-sys_mman"><a href="#TYM-sys_mman">§</a> <a href="sys_mman/index.html#TYM">sys_mman</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#TYM">0%</a></span><br>
+              (0/3)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr class="percentage">
+            <th><a href="#XSI">§</a> XSI</th>
+            <td class="bad" style="background-color: rgb(255, 168, 128)">hp-ux: <br>
+              <span class="score">66%</span><br>
+              (74/112)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-dirent"><a href="#XSI-dirent">§</a> <a href="dirent/index.html#XSI">dirent</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="dirent/index.html#XSI">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-fmtmsg"><a href="#XSI-fmtmsg">§</a> <a href="fmtmsg/index.html#XSI">fmtmsg</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="fmtmsg/index.html#XSI">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-ftw"><a href="#XSI-ftw">§</a> <a href="ftw/index.html#XSI">ftw</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="ftw/index.html#XSI">0%</a></span><br>
+              (0/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-grp"><a href="#XSI-grp">§</a> <a href="grp/index.html#XSI">grp</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="grp/index.html#XSI">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-libgen"><a href="#XSI-libgen">§</a> <a href="libgen/index.html#XSI">libgen</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="libgen/index.html#XSI">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-math"><a href="#XSI-math">§</a> <a href="math/index.html#XSI">math</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="math/index.html#XSI">0%</a></span><br>
+              (0/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-ndbm"><a href="#XSI-ndbm">§</a> <a href="ndbm/index.html#XSI">ndbm</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="ndbm/index.html#XSI">0%</a></span><br>
+              (0/9)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-pwd"><a href="#XSI-pwd">§</a> <a href="pwd/index.html#XSI">pwd</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="pwd/index.html#XSI">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-search"><a href="#XSI-search">§</a> <a href="search/index.html#XSI">search</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="search/index.html#XSI">100%</a></span><br>
+              (11/11)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-signal"><a href="#XSI-signal">§</a> <a href="signal/index.html#XSI">signal</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="signal/index.html#XSI">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-stdlib"><a href="#XSI-stdlib">§</a> <a href="stdlib/index.html#XSI">stdlib</a></th>
+            <td class="bad" style="background-color: rgb(255, 194, 128)">hp-ux: <br>
+              <span class="score"><a href="stdlib/index.html#XSI">76%</a></span><br>
+              (16/21)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-string"><a href="#XSI-string">§</a> <a href="string/index.html#XSI">string</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="string/index.html#XSI">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-strings"><a href="#XSI-strings">§</a> <a href="strings/index.html#XSI">strings</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="strings/index.html#XSI">33%</a></span><br>
+              (1/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_ipc"><a href="#XSI-sys_ipc">§</a> <a href="sys_ipc/index.html#XSI">sys_ipc</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_ipc/index.html#XSI">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_msg"><a href="#XSI-sys_msg">§</a> <a href="sys_msg/index.html#XSI">sys_msg</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_msg/index.html#XSI">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_resource"><a href="#XSI-sys_resource">§</a> <a href="sys_resource/index.html#XSI">sys_resource</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_resource/index.html#XSI">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_sem"><a href="#XSI-sys_sem">§</a> <a href="sys_sem/index.html#XSI">sys_sem</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_sem/index.html#XSI">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_shm"><a href="#XSI-sys_shm">§</a> <a href="sys_shm/index.html#XSI">sys_shm</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_shm/index.html#XSI">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_stat"><a href="#XSI-sys_stat">§</a> <a href="sys_stat/index.html#XSI">sys_stat</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_stat/index.html#XSI">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_time"><a href="#XSI-sys_time">§</a> <a href="sys_time/index.html#XSI">sys_time</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="sys_time/index.html#XSI">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-sys_uio"><a href="#XSI-sys_uio">§</a> <a href="sys_uio/index.html#XSI">sys_uio</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_uio/index.html#XSI">100%</a></span><br>
+              (2/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-syslog"><a href="#XSI-syslog">§</a> <a href="syslog/index.html#XSI">syslog</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="syslog/index.html#XSI">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-time"><a href="#XSI-time">§</a> <a href="time/index.html#XSI">time</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="time/index.html#XSI">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-unistd"><a href="#XSI-unistd">§</a> <a href="unistd/index.html#XSI">unistd</a></th>
+            <td class="bad" style="background-color: rgb(255, 233, 128)">hp-ux: <br>
+              <span class="score"><a href="unistd/index.html#XSI">91%</a></span><br>
+              (11/12)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-utmpx"><a href="#XSI-utmpx">§</a> <a href="utmpx/index.html#XSI">utmpx</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="utmpx/index.html#XSI">0%</a></span><br>
+              (0/6)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-wchar"><a href="#XSI-wchar">§</a> <a href="wchar/index.html#XSI">wchar</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="wchar/index.html#XSI">0%</a></span><br>
+              (0/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI_or_SIO"><a href="#XSI_or_SIO">Optional: XSI|SIO</a></span><br>
+X/Open System Interfaces&ensp;<i>or</i>&ensp;Synchronized Input and Output            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI_or_SIO-sys_mman"><a href="#XSI_or_SIO-sys_mman">§</a> <a href="sys_mman/index.html#XSI_or_SIO">sys_mman</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="sys_mman/index.html#XSI_or_SIO">100%</a></span><br>
+              (1/1)
+</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/casinh.c -o complex/casinh -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/casinh.c:4:21: error: complex.h: No such file or directory
+complex/casinh.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/casinh.c:22: error: syntax error before 'input1'
+complex/casinh.c: In function 'test':
+complex/casinh.c:24: error: syntax error before 'output'
+complex/casinh.c:25: error: 'flags' undeclared (first use in this function)
+complex/casinh.c:25: error: (Each undeclared identifier is reported only once
+complex/casinh.c:25: error: for each function it appears in.)
+complex/casinh.c:27: error: implicit declaration of function 'creal'
+complex/casinh.c:27: warning: incompatible implicit declaration of built-in function 'creal'
+complex/casinh.c:27: error: 'output' undeclared (first use in this function)
+complex/casinh.c:29: error: 'lower' undeclared (first use in this function)
+complex/casinh.c:30: error: 'expected' undeclared (first use in this function)
+complex/casinh.c:31: error: 'upper' undeclared (first use in this function)
+complex/casinh.c:40: error: 'variant' undeclared (first use in this function)
+complex/casinh.c:40: error: 'input1' undeclared (first use in this function)
+complex/casinh.c:40: error: implicit declaration of function 'cimag'
+complex/casinh.c:40: warning: incompatible implicit declaration of built-in function 'cimag'
+complex/casinh.c:46: warning: incompatible implicit declaration of built-in function 'cimag'
+complex/casinh.c: In function 'main':
+complex/casinh.c:70: error: implicit declaration of function 'CMPLX'

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror limits/PAGESIZE.c -o limits/PAGESIZE -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+limits/PAGESIZE.c:4:2: error: #error "PAGESIZE is not defined"

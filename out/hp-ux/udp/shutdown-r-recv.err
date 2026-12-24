@@ -1,0 +1,69 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration shutdown-r-recv.c -o shutdown-r-recv -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from udp.h:5,
+                 from shutdown-r-recv.c:3:
+/usr/include/sys/socket.h:303: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:307: error: syntax error before 'msg_controllen'
+/usr/include/sys/socket.h:309: error: syntax error before '}' token
+/usr/include/sys/socket.h:380: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:384: error: syntax error before '}' token
+/usr/include/sys/socket.h:447: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:448: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:449: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:450: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:451: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:452: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:455: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:460: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:462: error: syntax error before 'socklen_t'
+In file included from shutdown-r-recv.c:3:
+udp.h:13:20: error: endian.h: No such file or directory
+udp.h:17:21: error: ifaddrs.h: No such file or directory
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/netinet/in.h:322,
+                 from /usr/include/netdb.h:77,
+                 from udp.h:20,
+                 from shutdown-r-recv.c:3:
+/usr/include/netinet/in6.h:372: error: syntax error before 'inet6_rth_space'
+/usr/include/netinet/in6.h:373: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:378: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:379: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:381: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:382: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:383: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:385: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:387: error: syntax error before 'socklen_t'
+In file included from udp.h:20,
+                 from shutdown-r-recv.c:3:
+/usr/include/netdb.h:378: error: syntax error before 'socklen_t'
+In file included from /usr/include/sys/mp.h:56,
+                 from /usr/include/sys/malloc.h:59,
+                 from /usr/include/net/netmp.h:13,
+                 from /usr/include/net/if.h:61,
+                 from udp.h:21,
+                 from shutdown-r-recv.c:3:
+/usr/include/machine/sys/getppdp.h:60: error: array type has incomplete element type
+In file included from udp.h:21,
+                 from shutdown-r-recv.c:3:
+/usr/include/net/if.h:247: error: 'IFNAMSIZ' undeclared here (not in a function)
+In file included from /usr/include/net/if.h:398,
+                 from udp.h:21,
+                 from shutdown-r-recv.c:3:
+/usr/include/net/if6.h:76: error: 'IF_NAMESIZE' undeclared here (not in a function)
+In file included from shutdown-r-recv.c:3:
+udp.h: In function 'subnet_mask_of':
+udp.h:58: error: implicit declaration of function 'getifaddrs'
+udp.h:60: error: dereferencing pointer to incomplete type
+udp.h:62: error: dereferencing pointer to incomplete type
+udp.h:62: error: dereferencing pointer to incomplete type
+udp.h:65: error: dereferencing pointer to incomplete type
+udp.h:67: error: dereferencing pointer to incomplete type
+udp.h:72: error: implicit declaration of function 'freeifaddrs'
+udp.h: In function 'is_on_lan':
+udp.h:102: error: dereferencing pointer to incomplete type
+udp.h:104: error: dereferencing pointer to incomplete type
+udp.h:104: error: dereferencing pointer to incomplete type
+udp.h:107: error: dereferencing pointer to incomplete type
+udp.h:109: error: dereferencing pointer to incomplete type
+shutdown-r-recv.c: In function 'main':
+shutdown-r-recv.c:13: error: 'MSG_DONTWAIT' undeclared (first use in this function)
+shutdown-r-recv.c:13: error: (Each undeclared identifier is reported only once
+shutdown-r-recv.c:13: error: for each function it appears in.)

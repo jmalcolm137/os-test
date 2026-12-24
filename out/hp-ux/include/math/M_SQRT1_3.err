@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/M_SQRT1_3.c -o math/M_SQRT1_3 -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/M_SQRT1_3.c:8: error: 'M_SQRT1_3' undeclared here (not in a function)

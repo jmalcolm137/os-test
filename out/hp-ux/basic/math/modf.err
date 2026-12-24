@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/modf.c -o math/modf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/modf.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/modf.c: In function 'test':
+math/modf.c:35: error: void value not ignored as it ought to be
+math/modf.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/modf.c:42: error: (Each undeclared identifier is reported only once
+math/modf.c:42: error: for each function it appears in.)
+math/modf.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/modf.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)

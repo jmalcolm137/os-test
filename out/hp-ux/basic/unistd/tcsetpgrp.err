@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/tcsetpgrp.c -o unistd/tcsetpgrp -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/tcsetpgrp.c: In function 'main':
+unistd/tcsetpgrp.c:14: error: implicit declaration of function 'posix_openpt'
+unistd/tcsetpgrp.c:56: error: implicit declaration of function 'strsignal'

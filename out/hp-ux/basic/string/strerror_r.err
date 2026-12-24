@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration string/strerror_r.c -o string/strerror_r -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+string/strerror_r.c: In function 'main':
+string/strerror_r.c:10: error: implicit declaration of function 'strerror_r'

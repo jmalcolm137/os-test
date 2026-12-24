@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration fenv/feraiseexcept.c -o fenv/feraiseexcept -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+fenv/feraiseexcept.c:7: warning: ignoring #pragma STDC FENV_ACCESS
+fenv/feraiseexcept.c: In function 'main':
+fenv/feraiseexcept.c:26: error: void value not ignored as it ought to be

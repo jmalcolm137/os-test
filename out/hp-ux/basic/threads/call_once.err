@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/call_once.c -o threads/call_once -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/call_once.c:3:21: error: threads.h: No such file or directory
+threads/call_once.c:7: error: syntax error before 'flag'
+threads/call_once.c:7: warning: type defaults to 'int' in declaration of 'flag'
+threads/call_once.c:7: error: 'ONCE_FLAG_INIT' undeclared here (not in a function)
+threads/call_once.c:7: warning: data definition has no type or storage class
+threads/call_once.c: In function 'main':
+threads/call_once.c:17: error: implicit declaration of function 'call_once'

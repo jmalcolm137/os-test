@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/AT_FDCWD.c -o fcntl/AT_FDCWD -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/AT_FDCWD.c:2: error: 'AT_FDCWD' undeclared here (not in a function)

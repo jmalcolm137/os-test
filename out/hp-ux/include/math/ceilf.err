@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/ceilf.c -o math/ceilf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/ceilf.c:5: error: 'ceilf' undeclared here (not in a function)

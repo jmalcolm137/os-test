@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration dirent/readdir_r.c -o dirent/readdir_r -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+dirent/readdir_r.c: In function 'main':
+dirent/readdir_r.c:17: error: implicit declaration of function 'dirfd'

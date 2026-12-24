@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/_Complex_I.c -o complex/_Complex_I -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/_Complex_I.c:1:21: error: complex.h: No such file or directory
+complex/_Complex_I.c:3:2: error: #error "_Complex_I is not defined"

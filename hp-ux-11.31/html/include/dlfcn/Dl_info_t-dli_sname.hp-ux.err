@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dlfcn/Dl_info_t-dli_sname.c -o dlfcn/Dl_info_t-dli_sname -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dlfcn/Dl_info_t-dli_sname.c:2: error: syntax error before '*' token
+dlfcn/Dl_info_t-dli_sname.c: In function 'foo':
+dlfcn/Dl_info_t-dli_sname.c:4: error: 'bar' undeclared (first use in this function)
+dlfcn/Dl_info_t-dli_sname.c:4: error: (Each undeclared identifier is reported only once
+dlfcn/Dl_info_t-dli_sname.c:4: error: for each function it appears in.)

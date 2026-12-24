@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; pthread</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="pthread"><a href="#pthread">pthread</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="PTHREAD_BARRIER_SERIAL_THREAD"><a href="#PTHREAD_BARRIER_SERIAL_THREAD">§</a> <a href="PTHREAD_BARRIER_SERIAL_THREAD.c">PTHREAD_BARRIER_SERIAL_THREAD</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_BARRIER_SERIAL_THREAD.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CANCELED"><a href="#PTHREAD_CANCELED">§</a> <a href="PTHREAD_CANCELED.c">PTHREAD_CANCELED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CANCELED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CANCEL_ASYNCHRONOUS"><a href="#PTHREAD_CANCEL_ASYNCHRONOUS">§</a> <a href="PTHREAD_CANCEL_ASYNCHRONOUS.c">PTHREAD_CANCEL_ASYNCHRONOUS</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CANCEL_ASYNCHRONOUS.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CANCEL_DEFERRED"><a href="#PTHREAD_CANCEL_DEFERRED">§</a> <a href="PTHREAD_CANCEL_DEFERRED.c">PTHREAD_CANCEL_DEFERRED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CANCEL_DEFERRED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CANCEL_DISABLE"><a href="#PTHREAD_CANCEL_DISABLE">§</a> <a href="PTHREAD_CANCEL_DISABLE.c">PTHREAD_CANCEL_DISABLE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CANCEL_DISABLE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CANCEL_ENABLE"><a href="#PTHREAD_CANCEL_ENABLE">§</a> <a href="PTHREAD_CANCEL_ENABLE.c">PTHREAD_CANCEL_ENABLE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CANCEL_ENABLE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_COND_INITIALIZER"><a href="#PTHREAD_COND_INITIALIZER">§</a> <a href="PTHREAD_COND_INITIALIZER.c">PTHREAD_COND_INITIALIZER</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_COND_INITIALIZER.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CREATE_DETACHED"><a href="#PTHREAD_CREATE_DETACHED">§</a> <a href="PTHREAD_CREATE_DETACHED.c">PTHREAD_CREATE_DETACHED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CREATE_DETACHED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_CREATE_JOINABLE"><a href="#PTHREAD_CREATE_JOINABLE">§</a> <a href="PTHREAD_CREATE_JOINABLE.c">PTHREAD_CREATE_JOINABLE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_CREATE_JOINABLE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_DEFAULT"><a href="#PTHREAD_MUTEX_DEFAULT">§</a> <a href="PTHREAD_MUTEX_DEFAULT.c">PTHREAD_MUTEX_DEFAULT</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_DEFAULT.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_ERRORCHECK"><a href="#PTHREAD_MUTEX_ERRORCHECK">§</a> <a href="PTHREAD_MUTEX_ERRORCHECK.c">PTHREAD_MUTEX_ERRORCHECK</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_ERRORCHECK.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_INITIALIZER"><a href="#PTHREAD_MUTEX_INITIALIZER">§</a> <a href="PTHREAD_MUTEX_INITIALIZER.c">PTHREAD_MUTEX_INITIALIZER</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_INITIALIZER.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_NORMAL"><a href="#PTHREAD_MUTEX_NORMAL">§</a> <a href="PTHREAD_MUTEX_NORMAL.c">PTHREAD_MUTEX_NORMAL</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_NORMAL.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_RECURSIVE"><a href="#PTHREAD_MUTEX_RECURSIVE">§</a> <a href="PTHREAD_MUTEX_RECURSIVE.c">PTHREAD_MUTEX_RECURSIVE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_RECURSIVE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_ROBUST"><a href="#PTHREAD_MUTEX_ROBUST">§</a> <a href="PTHREAD_MUTEX_ROBUST.c">PTHREAD_MUTEX_ROBUST</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_ROBUST.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_MUTEX_STALLED"><a href="#PTHREAD_MUTEX_STALLED">§</a> <a href="PTHREAD_MUTEX_STALLED.c">PTHREAD_MUTEX_STALLED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_MUTEX_STALLED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_NULL"><a href="#PTHREAD_NULL">§</a> <a href="PTHREAD_NULL.c">PTHREAD_NULL</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_NULL.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_ONCE_INIT"><a href="#PTHREAD_ONCE_INIT">§</a> <a href="PTHREAD_ONCE_INIT.c">PTHREAD_ONCE_INIT</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_ONCE_INIT.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_PROCESS_PRIVATE"><a href="#PTHREAD_PROCESS_PRIVATE">§</a> <a href="PTHREAD_PROCESS_PRIVATE.c">PTHREAD_PROCESS_PRIVATE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_PROCESS_PRIVATE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_PROCESS_SHARED"><a href="#PTHREAD_PROCESS_SHARED">§</a> <a href="PTHREAD_PROCESS_SHARED.c">PTHREAD_PROCESS_SHARED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_PROCESS_SHARED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_RWLOCK_INITIALIZER"><a href="#PTHREAD_RWLOCK_INITIALIZER">§</a> <a href="PTHREAD_RWLOCK_INITIALIZER.c">PTHREAD_RWLOCK_INITIALIZER</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_RWLOCK_INITIALIZER.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_destroy"><a href="#pthread_attr_destroy">§</a> <a href="pthread_attr_destroy.c">pthread_attr_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getdetachstate"><a href="#pthread_attr_getdetachstate">§</a> <a href="pthread_attr_getdetachstate.c">pthread_attr_getdetachstate</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getdetachstate.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getguardsize"><a href="#pthread_attr_getguardsize">§</a> <a href="pthread_attr_getguardsize.c">pthread_attr_getguardsize</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getguardsize.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getschedparam"><a href="#pthread_attr_getschedparam">§</a> <a href="pthread_attr_getschedparam.c">pthread_attr_getschedparam</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getschedparam.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_init"><a href="#pthread_attr_init">§</a> <a href="pthread_attr_init.c">pthread_attr_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setdetachstate"><a href="#pthread_attr_setdetachstate">§</a> <a href="pthread_attr_setdetachstate.c">pthread_attr_setdetachstate</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setdetachstate.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setguardsize"><a href="#pthread_attr_setguardsize">§</a> <a href="pthread_attr_setguardsize.c">pthread_attr_setguardsize</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setguardsize.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setschedparam"><a href="#pthread_attr_setschedparam">§</a> <a href="pthread_attr_setschedparam.c">pthread_attr_setschedparam</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setschedparam.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_t"><a href="#pthread_attr_t">§</a> <a href="pthread_attr_t.c">pthread_attr_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrier_destroy"><a href="#pthread_barrier_destroy">§</a> <a href="pthread_barrier_destroy.c">pthread_barrier_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrier_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrier_init"><a href="#pthread_barrier_init">§</a> <a href="pthread_barrier_init.c">pthread_barrier_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrier_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrier_t"><a href="#pthread_barrier_t">§</a> <a href="pthread_barrier_t.c">pthread_barrier_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrier_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrier_wait"><a href="#pthread_barrier_wait">§</a> <a href="pthread_barrier_wait.c">pthread_barrier_wait</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrier_wait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrierattr_destroy"><a href="#pthread_barrierattr_destroy">§</a> <a href="pthread_barrierattr_destroy.c">pthread_barrierattr_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrierattr_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrierattr_init"><a href="#pthread_barrierattr_init">§</a> <a href="pthread_barrierattr_init.c">pthread_barrierattr_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrierattr_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrierattr_t"><a href="#pthread_barrierattr_t">§</a> <a href="pthread_barrierattr_t.c">pthread_barrierattr_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrierattr_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cancel"><a href="#pthread_cancel">§</a> <a href="pthread_cancel.c">pthread_cancel</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cancel.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cleanup_pop"><a href="#pthread_cleanup_pop">§</a> <a href="pthread_cleanup_pop.c">pthread_cleanup_pop</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cleanup_pop.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cleanup_push"><a href="#pthread_cleanup_push">§</a> <a href="pthread_cleanup_push.c">pthread_cleanup_push</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cleanup_push.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_broadcast"><a href="#pthread_cond_broadcast">§</a> <a href="pthread_cond_broadcast.c">pthread_cond_broadcast</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_broadcast.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_clockwait"><a href="#pthread_cond_clockwait">§</a> <a href="pthread_cond_clockwait.c">pthread_cond_clockwait</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_clockwait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_destroy"><a href="#pthread_cond_destroy">§</a> <a href="pthread_cond_destroy.c">pthread_cond_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_init"><a href="#pthread_cond_init">§</a> <a href="pthread_cond_init.c">pthread_cond_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_signal"><a href="#pthread_cond_signal">§</a> <a href="pthread_cond_signal.c">pthread_cond_signal</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_signal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_t"><a href="#pthread_cond_t">§</a> <a href="pthread_cond_t.c">pthread_cond_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_timedwait"><a href="#pthread_cond_timedwait">§</a> <a href="pthread_cond_timedwait.c">pthread_cond_timedwait</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_timedwait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_cond_wait"><a href="#pthread_cond_wait">§</a> <a href="pthread_cond_wait.c">pthread_cond_wait</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_cond_wait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_destroy"><a href="#pthread_condattr_destroy">§</a> <a href="pthread_condattr_destroy.c">pthread_condattr_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_getclock"><a href="#pthread_condattr_getclock">§</a> <a href="pthread_condattr_getclock.c">pthread_condattr_getclock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_getclock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_init"><a href="#pthread_condattr_init">§</a> <a href="pthread_condattr_init.c">pthread_condattr_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_setclock"><a href="#pthread_condattr_setclock">§</a> <a href="pthread_condattr_setclock.c">pthread_condattr_setclock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_setclock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_t"><a href="#pthread_condattr_t">§</a> <a href="pthread_condattr_t.c">pthread_condattr_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_create"><a href="#pthread_create">§</a> <a href="pthread_create.c">pthread_create</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_create.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_detach"><a href="#pthread_detach">§</a> <a href="pthread_detach.c">pthread_detach</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_detach.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_equal"><a href="#pthread_equal">§</a> <a href="pthread_equal.c">pthread_equal</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_equal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_exit"><a href="#pthread_exit">§</a> <a href="pthread_exit.c">pthread_exit</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_exit.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_getspecific"><a href="#pthread_getspecific">§</a> <a href="pthread_getspecific.c">pthread_getspecific</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_getspecific.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_join"><a href="#pthread_join">§</a> <a href="pthread_join.c">pthread_join</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_join.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_key_create"><a href="#pthread_key_create">§</a> <a href="pthread_key_create.c">pthread_key_create</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_key_create.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_key_delete"><a href="#pthread_key_delete">§</a> <a href="pthread_key_delete.c">pthread_key_delete</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_key_delete.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_key_t"><a href="#pthread_key_t">§</a> <a href="pthread_key_t.c">pthread_key_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_key_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_clocklock"><a href="#pthread_mutex_clocklock">§</a> <a href="pthread_mutex_clocklock.c">pthread_mutex_clocklock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_clocklock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_consistent"><a href="#pthread_mutex_consistent">§</a> <a href="pthread_mutex_consistent.c">pthread_mutex_consistent</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_consistent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_destroy"><a href="#pthread_mutex_destroy">§</a> <a href="pthread_mutex_destroy.c">pthread_mutex_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_init"><a href="#pthread_mutex_init">§</a> <a href="pthread_mutex_init.c">pthread_mutex_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_lock"><a href="#pthread_mutex_lock">§</a> <a href="pthread_mutex_lock.c">pthread_mutex_lock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_lock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_t"><a href="#pthread_mutex_t">§</a> <a href="pthread_mutex_t.c">pthread_mutex_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_timedlock"><a href="#pthread_mutex_timedlock">§</a> <a href="pthread_mutex_timedlock.c">pthread_mutex_timedlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_timedlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_trylock"><a href="#pthread_mutex_trylock">§</a> <a href="pthread_mutex_trylock.c">pthread_mutex_trylock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_trylock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_unlock"><a href="#pthread_mutex_unlock">§</a> <a href="pthread_mutex_unlock.c">pthread_mutex_unlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_unlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_destroy"><a href="#pthread_mutexattr_destroy">§</a> <a href="pthread_mutexattr_destroy.c">pthread_mutexattr_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_getrobust"><a href="#pthread_mutexattr_getrobust">§</a> <a href="pthread_mutexattr_getrobust.c">pthread_mutexattr_getrobust</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_getrobust.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_gettype"><a href="#pthread_mutexattr_gettype">§</a> <a href="pthread_mutexattr_gettype.c">pthread_mutexattr_gettype</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_gettype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_init"><a href="#pthread_mutexattr_init">§</a> <a href="pthread_mutexattr_init.c">pthread_mutexattr_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_setrobust"><a href="#pthread_mutexattr_setrobust">§</a> <a href="pthread_mutexattr_setrobust.c">pthread_mutexattr_setrobust</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_setrobust.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_settype"><a href="#pthread_mutexattr_settype">§</a> <a href="pthread_mutexattr_settype.c">pthread_mutexattr_settype</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_settype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_t"><a href="#pthread_mutexattr_t">§</a> <a href="pthread_mutexattr_t.c">pthread_mutexattr_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_once"><a href="#pthread_once">§</a> <a href="pthread_once.c">pthread_once</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_once.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_once_t"><a href="#pthread_once_t">§</a> <a href="pthread_once_t.c">pthread_once_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_once_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_clockrdlock"><a href="#pthread_rwlock_clockrdlock">§</a> <a href="pthread_rwlock_clockrdlock.c">pthread_rwlock_clockrdlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_clockrdlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_clockwrlock"><a href="#pthread_rwlock_clockwrlock">§</a> <a href="pthread_rwlock_clockwrlock.c">pthread_rwlock_clockwrlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_clockwrlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_destroy"><a href="#pthread_rwlock_destroy">§</a> <a href="pthread_rwlock_destroy.c">pthread_rwlock_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_init"><a href="#pthread_rwlock_init">§</a> <a href="pthread_rwlock_init.c">pthread_rwlock_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_rdlock"><a href="#pthread_rwlock_rdlock">§</a> <a href="pthread_rwlock_rdlock.c">pthread_rwlock_rdlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_rdlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_t"><a href="#pthread_rwlock_t">§</a> <a href="pthread_rwlock_t.c">pthread_rwlock_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_timedrdlock"><a href="#pthread_rwlock_timedrdlock">§</a> <a href="pthread_rwlock_timedrdlock.c">pthread_rwlock_timedrdlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_timedrdlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_timedwrlock"><a href="#pthread_rwlock_timedwrlock">§</a> <a href="pthread_rwlock_timedwrlock.c">pthread_rwlock_timedwrlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_timedwrlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_tryrdlock"><a href="#pthread_rwlock_tryrdlock">§</a> <a href="pthread_rwlock_tryrdlock.c">pthread_rwlock_tryrdlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_tryrdlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_trywrlock"><a href="#pthread_rwlock_trywrlock">§</a> <a href="pthread_rwlock_trywrlock.c">pthread_rwlock_trywrlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_trywrlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_unlock"><a href="#pthread_rwlock_unlock">§</a> <a href="pthread_rwlock_unlock.c">pthread_rwlock_unlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_unlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlock_wrlock"><a href="#pthread_rwlock_wrlock">§</a> <a href="pthread_rwlock_wrlock.c">pthread_rwlock_wrlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlock_wrlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlockattr_destroy"><a href="#pthread_rwlockattr_destroy">§</a> <a href="pthread_rwlockattr_destroy.c">pthread_rwlockattr_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlockattr_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlockattr_init"><a href="#pthread_rwlockattr_init">§</a> <a href="pthread_rwlockattr_init.c">pthread_rwlockattr_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlockattr_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlockattr_t"><a href="#pthread_rwlockattr_t">§</a> <a href="pthread_rwlockattr_t.c">pthread_rwlockattr_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlockattr_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_self"><a href="#pthread_self">§</a> <a href="pthread_self.c">pthread_self</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_self.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_setcancelstate"><a href="#pthread_setcancelstate">§</a> <a href="pthread_setcancelstate.c">pthread_setcancelstate</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_setcancelstate.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_setcanceltype"><a href="#pthread_setcanceltype">§</a> <a href="pthread_setcanceltype.c">pthread_setcanceltype</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_setcanceltype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_setspecific"><a href="#pthread_setspecific">§</a> <a href="pthread_setspecific.c">pthread_setspecific</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_setspecific.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spin_destroy"><a href="#pthread_spin_destroy">§</a> <a href="pthread_spin_destroy.c">pthread_spin_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spin_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spin_init"><a href="#pthread_spin_init">§</a> <a href="pthread_spin_init.c">pthread_spin_init</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spin_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spin_lock"><a href="#pthread_spin_lock">§</a> <a href="pthread_spin_lock.c">pthread_spin_lock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spin_lock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spin_trylock"><a href="#pthread_spin_trylock">§</a> <a href="pthread_spin_trylock.c">pthread_spin_trylock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spin_trylock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spin_unlock"><a href="#pthread_spin_unlock">§</a> <a href="pthread_spin_unlock.c">pthread_spin_unlock</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spin_unlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_spinlock_t"><a href="#pthread_spinlock_t">§</a> <a href="pthread_spinlock_t.c">pthread_spinlock_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_spinlock_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_t"><a href="#pthread_t">§</a> <a href="pthread_t.c">pthread_t</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_testcancel"><a href="#pthread_testcancel">§</a> <a href="pthread_testcancel.c">pthread_testcancel</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_testcancel.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MC1"><a href="#MC1">Optional: MC1</a></span><br>
+Non-Robust Mutex Priority Protection or Non-Robust Mutex Priority Inheritance or Robust Mutex Priority Protection or Robust Mutex Priority Inheritance            </th>
+          </tr>
+          <tr>
+            <th id="PTHREAD_PRIO_NONE"><a href="#PTHREAD_PRIO_NONE">§</a> <a href="PTHREAD_PRIO_NONE.c">PTHREAD_PRIO_NONE</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_PRIO_NONE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_getprotocol"><a href="#pthread_mutexattr_getprotocol">§</a> <a href="pthread_mutexattr_getprotocol.c">pthread_mutexattr_getprotocol</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_getprotocol.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_setprotocol"><a href="#pthread_mutexattr_setprotocol">§</a> <a href="pthread_mutexattr_setprotocol.c">pthread_mutexattr_setprotocol</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_setprotocol.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB"><a href="#OB">Optional: OB</a></span><br>
+Obsolescent            </th>
+          </tr>
+          <tr>
+            <th id="pthread_atfork"><a href="#pthread_atfork">§</a> <a href="pthread_atfork.c">pthread_atfork</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_atfork.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RPI_or_TPI"><a href="#RPI_or_TPI">Optional: RPI|TPI</a></span><br>
+Robust Mutex Priority Inheritance&ensp;<i>or</i>&ensp;Non-Robust Mutex Priority Inheritance            </th>
+          </tr>
+          <tr>
+            <th id="PTHREAD_PRIO_INHERIT"><a href="#PTHREAD_PRIO_INHERIT">§</a> <a href="PTHREAD_PRIO_INHERIT.c">PTHREAD_PRIO_INHERIT</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_PRIO_INHERIT.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RPP_or_TPP"><a href="#RPP_or_TPP">Optional: RPP|TPP</a></span><br>
+Robust Mutex Priority Protection&ensp;<i>or</i>&ensp;Non-Robust Mutex Priority Protection            </th>
+          </tr>
+          <tr>
+            <th id="PTHREAD_PRIO_PROTECT"><a href="#PTHREAD_PRIO_PROTECT">§</a> <a href="PTHREAD_PRIO_PROTECT.c">PTHREAD_PRIO_PROTECT</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_PRIO_PROTECT.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_getprioceiling"><a href="#pthread_mutex_getprioceiling">§</a> <a href="pthread_mutex_getprioceiling.c">pthread_mutex_getprioceiling</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_getprioceiling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutex_setprioceiling"><a href="#pthread_mutex_setprioceiling">§</a> <a href="pthread_mutex_setprioceiling.c">pthread_mutex_setprioceiling</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutex_setprioceiling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_getprioceiling"><a href="#pthread_mutexattr_getprioceiling">§</a> <a href="pthread_mutexattr_getprioceiling.c">pthread_mutexattr_getprioceiling</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_getprioceiling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_setprioceiling"><a href="#pthread_mutexattr_setprioceiling">§</a> <a href="pthread_mutexattr_setprioceiling.c">pthread_mutexattr_setprioceiling</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_setprioceiling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TCT"><a href="#TCT">Optional: TCT</a></span><br>
+Thread CPU-Time Clocks            </th>
+          </tr>
+          <tr>
+            <th id="pthread_getcpuclockid"><a href="#pthread_getcpuclockid">§</a> <a href="pthread_getcpuclockid.c">pthread_getcpuclockid</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_getcpuclockid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TPS"><a href="#TPS">Optional: TPS</a></span><br>
+Thread Execution Scheduling            </th>
+          </tr>
+          <tr>
+            <th id="PTHREAD_EXPLICIT_SCHED"><a href="#PTHREAD_EXPLICIT_SCHED">§</a> <a href="PTHREAD_EXPLICIT_SCHED.c">PTHREAD_EXPLICIT_SCHED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_EXPLICIT_SCHED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_INHERIT_SCHED"><a href="#PTHREAD_INHERIT_SCHED">§</a> <a href="PTHREAD_INHERIT_SCHED.c">PTHREAD_INHERIT_SCHED</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_INHERIT_SCHED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_SCOPE_PROCESS"><a href="#PTHREAD_SCOPE_PROCESS">§</a> <a href="PTHREAD_SCOPE_PROCESS.c">PTHREAD_SCOPE_PROCESS</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_SCOPE_PROCESS.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PTHREAD_SCOPE_SYSTEM"><a href="#PTHREAD_SCOPE_SYSTEM">§</a> <a href="PTHREAD_SCOPE_SYSTEM.c">PTHREAD_SCOPE_SYSTEM</a></th>
+            <td class="compile_error">hp-ux: <a href="PTHREAD_SCOPE_SYSTEM.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getinheritsched"><a href="#pthread_attr_getinheritsched">§</a> <a href="pthread_attr_getinheritsched.c">pthread_attr_getinheritsched</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getinheritsched.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getschedpolicy"><a href="#pthread_attr_getschedpolicy">§</a> <a href="pthread_attr_getschedpolicy.c">pthread_attr_getschedpolicy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getschedpolicy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getscope"><a href="#pthread_attr_getscope">§</a> <a href="pthread_attr_getscope.c">pthread_attr_getscope</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getscope.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setinheritsched"><a href="#pthread_attr_setinheritsched">§</a> <a href="pthread_attr_setinheritsched.c">pthread_attr_setinheritsched</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setinheritsched.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setschedpolicy"><a href="#pthread_attr_setschedpolicy">§</a> <a href="pthread_attr_setschedpolicy.c">pthread_attr_setschedpolicy</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setschedpolicy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setscope"><a href="#pthread_attr_setscope">§</a> <a href="pthread_attr_setscope.c">pthread_attr_setscope</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setscope.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_getschedparam"><a href="#pthread_getschedparam">§</a> <a href="pthread_getschedparam.c">pthread_getschedparam</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_getschedparam.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_setschedparam"><a href="#pthread_setschedparam">§</a> <a href="pthread_setschedparam.c">pthread_setschedparam</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_setschedparam.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_setschedprio"><a href="#pthread_setschedprio">§</a> <a href="pthread_setschedprio.c">pthread_setschedprio</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_setschedprio.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSA_and_TSS"><a href="#TSA_and_TSS">Optional: TSA TSS</a></span><br>
+Thread Stack Address Attribute&ensp;<i>and</i>&ensp;Thread Stack Size Attribute            </th>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getstack"><a href="#pthread_attr_getstack">§</a> <a href="pthread_attr_getstack.c">pthread_attr_getstack</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getstack.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setstack"><a href="#pthread_attr_setstack">§</a> <a href="pthread_attr_setstack.c">pthread_attr_setstack</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setstack.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSH"><a href="#TSH">Optional: TSH</a></span><br>
+Thread Process-Shared Synchronization            </th>
+          </tr>
+          <tr>
+            <th id="pthread_barrierattr_getpshared"><a href="#pthread_barrierattr_getpshared">§</a> <a href="pthread_barrierattr_getpshared.c">pthread_barrierattr_getpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrierattr_getpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_barrierattr_setpshared"><a href="#pthread_barrierattr_setpshared">§</a> <a href="pthread_barrierattr_setpshared.c">pthread_barrierattr_setpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_barrierattr_setpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_getpshared"><a href="#pthread_condattr_getpshared">§</a> <a href="pthread_condattr_getpshared.c">pthread_condattr_getpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_getpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_condattr_setpshared"><a href="#pthread_condattr_setpshared">§</a> <a href="pthread_condattr_setpshared.c">pthread_condattr_setpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_condattr_setpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_getpshared"><a href="#pthread_mutexattr_getpshared">§</a> <a href="pthread_mutexattr_getpshared.c">pthread_mutexattr_getpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_getpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_mutexattr_setpshared"><a href="#pthread_mutexattr_setpshared">§</a> <a href="pthread_mutexattr_setpshared.c">pthread_mutexattr_setpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_mutexattr_setpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlockattr_getpshared"><a href="#pthread_rwlockattr_getpshared">§</a> <a href="pthread_rwlockattr_getpshared.c">pthread_rwlockattr_getpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlockattr_getpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_rwlockattr_setpshared"><a href="#pthread_rwlockattr_setpshared">§</a> <a href="pthread_rwlockattr_setpshared.c">pthread_rwlockattr_setpshared</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_rwlockattr_setpshared.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSS"><a href="#TSS">Optional: TSS</a></span><br>
+Thread Stack Size Attribute            </th>
+          </tr>
+          <tr>
+            <th id="pthread_attr_getstacksize"><a href="#pthread_attr_getstacksize">§</a> <a href="pthread_attr_getstacksize.c">pthread_attr_getstacksize</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_getstacksize.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pthread_attr_setstacksize"><a href="#pthread_attr_setstacksize">§</a> <a href="pthread_attr_setstacksize.c">pthread_attr_setstacksize</a></th>
+            <td class="compile_error">hp-ux: <a href="pthread_attr_setstacksize.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

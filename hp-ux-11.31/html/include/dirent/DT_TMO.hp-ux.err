@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/DT_TMO.c -o dirent/DT_TMO -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dirent/DT_TMO.c:4:2: error: #error "DT_TMO is not defined"

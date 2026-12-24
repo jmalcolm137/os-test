@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror tgmath/scalbln.c -o tgmath/scalbln -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+tgmath/scalbln.c:1:20: error: tgmath.h: No such file or directory
+tgmath/scalbln.c:3:2: error: #error "scalbln is not defined"

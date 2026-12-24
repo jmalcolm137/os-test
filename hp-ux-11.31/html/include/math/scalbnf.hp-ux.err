@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/scalbnf.c -o math/scalbnf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/scalbnf.c:5: error: 'scalbnf' undeclared here (not in a function)

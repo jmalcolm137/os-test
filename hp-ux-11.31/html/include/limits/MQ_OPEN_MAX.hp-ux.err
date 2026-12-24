@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror limits/MQ_OPEN_MAX.c -o limits/MQ_OPEN_MAX -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+limits/MQ_OPEN_MAX.c:5:2: error: #error "MQ_OPEN_MAX is not defined"

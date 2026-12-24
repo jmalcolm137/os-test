@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/fpathconf.c -o unistd/fpathconf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/fpathconf.c: In function 'main':
+unistd/fpathconf.c:10: error: 'O_DIRECTORY' undeclared (first use in this function)
+unistd/fpathconf.c:10: error: (Each undeclared identifier is reported only once
+unistd/fpathconf.c:10: error: for each function it appears in.)

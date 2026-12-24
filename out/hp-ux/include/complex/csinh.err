@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/csinh.c -o complex/csinh -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/csinh.c:1:21: error: complex.h: No such file or directory
+complex/csinh.c:5: error: syntax error before '*' token
+complex/csinh.c:5: error: 'complex' declared as function returning a function
+complex/csinh.c:5: error: function 'complex' is initialized like a variable
+complex/csinh.c:5: error: 'csinh' undeclared here (not in a function)

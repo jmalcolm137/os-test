@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/DT_FIFO.c -o dirent/DT_FIFO -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dirent/DT_FIFO.c:3:2: error: #error "DT_FIFO is not defined"

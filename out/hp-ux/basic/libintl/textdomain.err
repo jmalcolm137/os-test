@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration libintl/textdomain.c -o libintl/textdomain -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+libintl/textdomain.c:3:21: error: libintl.h: No such file or directory
+libintl/textdomain.c: In function 'main':
+libintl/textdomain.c:12: error: implicit declaration of function 'textdomain'
+libintl/textdomain.c:12: warning: initialization makes pointer from integer without a cast
+libintl/textdomain.c:19: warning: assignment makes pointer from integer without a cast
+libintl/textdomain.c:25: warning: assignment makes pointer from integer without a cast

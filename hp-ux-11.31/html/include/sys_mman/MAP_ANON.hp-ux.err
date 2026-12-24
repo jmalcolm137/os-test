@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_mman/MAP_ANON.c -o sys_mman/MAP_ANON -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+sys_mman/MAP_ANON.c:2: error: 'MAP_ANON' undeclared here (not in a function)

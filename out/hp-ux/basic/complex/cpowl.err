@@ -1,0 +1,23 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/cpowl.c -o complex/cpowl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/cpowl.c:4:21: error: complex.h: No such file or directory
+complex/cpowl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/cpowl.c:22: error: syntax error before 'input1'
+complex/cpowl.c: In function 'test':
+complex/cpowl.c:24: error: syntax error before 'output'
+complex/cpowl.c:25: error: 'flags' undeclared (first use in this function)
+complex/cpowl.c:25: error: (Each undeclared identifier is reported only once
+complex/cpowl.c:25: error: for each function it appears in.)
+complex/cpowl.c:27: error: implicit declaration of function 'creall'
+complex/cpowl.c:27: warning: incompatible implicit declaration of built-in function 'creall'
+complex/cpowl.c:27: error: 'output' undeclared (first use in this function)
+complex/cpowl.c:29: error: 'lower' undeclared (first use in this function)
+complex/cpowl.c:30: error: 'expected' undeclared (first use in this function)
+complex/cpowl.c:31: error: 'upper' undeclared (first use in this function)
+complex/cpowl.c:40: error: 'variant' undeclared (first use in this function)
+complex/cpowl.c:40: error: 'input1' undeclared (first use in this function)
+complex/cpowl.c:40: error: implicit declaration of function 'cimagl'
+complex/cpowl.c:40: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/cpowl.c:40: error: 'input2' undeclared (first use in this function)
+complex/cpowl.c:46: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/cpowl.c: In function 'main':
+complex/cpowl.c:70: error: implicit declaration of function 'CMPLXL'

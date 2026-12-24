@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/thrd_success.c -o threads/thrd_success -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/thrd_success.c:1:21: error: threads.h: No such file or directory
+threads/thrd_success.c:2: error: 'thrd_success' undeclared here (not in a function)

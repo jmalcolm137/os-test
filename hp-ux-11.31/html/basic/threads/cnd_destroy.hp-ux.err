@@ -1,0 +1,15 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/cnd_destroy.c -o threads/cnd_destroy -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/cnd_destroy.c:3:21: error: threads.h: No such file or directory
+threads/cnd_destroy.c: In function 'main':
+threads/cnd_destroy.c:9: error: 'cnd_t' undeclared (first use in this function)
+threads/cnd_destroy.c:9: error: (Each undeclared identifier is reported only once
+threads/cnd_destroy.c:9: error: for each function it appears in.)
+threads/cnd_destroy.c:9: error: syntax error before 'cnd'
+threads/cnd_destroy.c:10: error: implicit declaration of function 'cnd_init'
+threads/cnd_destroy.c:10: error: 'cnd' undeclared (first use in this function)
+threads/cnd_destroy.c:11: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_destroy.c:13: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_destroy.c:14: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_destroy.c:15: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_destroy.c:16: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_destroy.c:18: error: implicit declaration of function 'cnd_destroy'

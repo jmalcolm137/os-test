@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror endian/uint64_t.c -o endian/uint64_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+endian/uint64_t.c:1:20: error: endian.h: No such file or directory
+endian/uint64_t.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+endian/uint64_t.c:2: warning: type defaults to 'int' in declaration of 'foo'
+endian/uint64_t.c:2: warning: data definition has no type or storage class

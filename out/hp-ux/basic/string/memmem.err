@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration string/memmem.c -o string/memmem -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+string/memmem.c: In function 'main':
+string/memmem.c:10: error: implicit declaration of function 'memmem'
+string/memmem.c:10: warning: initialization makes pointer from integer without a cast

@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/cnd_timedwait.c -o threads/cnd_timedwait -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/cnd_timedwait.c:1:21: error: threads.h: No such file or directory
+threads/cnd_timedwait.c:5: error: syntax error before '*' token
+threads/cnd_timedwait.c:5: error: 'cnd_timedwait' undeclared here (not in a function)

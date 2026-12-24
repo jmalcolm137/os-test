@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror libintl/bind_textdomain_codeset.c -o libintl/bind_textdomain_codeset -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+libintl/bind_textdomain_codeset.c:1:21: error: libintl.h: No such file or directory
+libintl/bind_textdomain_codeset.c:5: error: 'bind_textdomain_codeset' undeclared here (not in a function)

@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration locale/getlocalename_l.c -o locale/getlocalename_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+locale/getlocalename_l.c: In function 'main':
+locale/getlocalename_l.c:9: error: implicit declaration of function 'getlocalename_l'
+locale/getlocalename_l.c:9: error: 'LC_GLOBAL_LOCALE' undeclared (first use in this function)
+locale/getlocalename_l.c:9: error: (Each undeclared identifier is reported only once
+locale/getlocalename_l.c:9: error: for each function it appears in.)
+locale/getlocalename_l.c:9: warning: initialization makes pointer from integer without a cast
+locale/getlocalename_l.c:14: error: 'locale_t' undeclared (first use in this function)
+locale/getlocalename_l.c:14: error: syntax error before 'locale'
+locale/getlocalename_l.c:15: error: 'locale' undeclared (first use in this function)
+locale/getlocalename_l.c:15: error: syntax error before numeric constant
+locale/getlocalename_l.c:17: warning: assignment makes pointer from integer without a cast

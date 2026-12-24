@@ -1,0 +1,22 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/clog.c -o complex/clog -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/clog.c:4:21: error: complex.h: No such file or directory
+complex/clog.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/clog.c:22: error: syntax error before 'input1'
+complex/clog.c: In function 'test':
+complex/clog.c:24: error: syntax error before 'output'
+complex/clog.c:25: error: 'flags' undeclared (first use in this function)
+complex/clog.c:25: error: (Each undeclared identifier is reported only once
+complex/clog.c:25: error: for each function it appears in.)
+complex/clog.c:27: error: implicit declaration of function 'creal'
+complex/clog.c:27: warning: incompatible implicit declaration of built-in function 'creal'
+complex/clog.c:27: error: 'output' undeclared (first use in this function)
+complex/clog.c:29: error: 'lower' undeclared (first use in this function)
+complex/clog.c:30: error: 'expected' undeclared (first use in this function)
+complex/clog.c:31: error: 'upper' undeclared (first use in this function)
+complex/clog.c:40: error: 'variant' undeclared (first use in this function)
+complex/clog.c:40: error: 'input1' undeclared (first use in this function)
+complex/clog.c:40: error: implicit declaration of function 'cimag'
+complex/clog.c:40: warning: incompatible implicit declaration of built-in function 'cimag'
+complex/clog.c:46: warning: incompatible implicit declaration of built-in function 'cimag'
+complex/clog.c: In function 'main':
+complex/clog.c:70: error: implicit declaration of function 'CMPLX'

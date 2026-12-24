@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/setegid.c -o unistd/setegid -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/setegid.c: In function 'main':
+unistd/setegid.c:9: error: implicit declaration of function 'setegid'

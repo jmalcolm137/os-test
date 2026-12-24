@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/struct-posix_dent-d_reclen.c -o dirent/struct-posix_dent-d_reclen -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+dirent/struct-posix_dent-d_reclen.c:2: warning: 'struct posix_dent' declared inside parameter list
+dirent/struct-posix_dent-d_reclen.c:2: warning: its scope is only this definition or declaration, which is probably not what you want
+dirent/struct-posix_dent-d_reclen.c: In function 'foo':
+dirent/struct-posix_dent-d_reclen.c:4: error: 'reclen_t' undeclared (first use in this function)
+dirent/struct-posix_dent-d_reclen.c:4: error: (Each undeclared identifier is reported only once
+dirent/struct-posix_dent-d_reclen.c:4: error: for each function it appears in.)
+dirent/struct-posix_dent-d_reclen.c:4: error: 'qux' undeclared (first use in this function)
+dirent/struct-posix_dent-d_reclen.c:4: error: dereferencing pointer to incomplete type

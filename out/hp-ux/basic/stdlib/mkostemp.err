@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/mkostemp.c -o stdlib/mkostemp -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/mkostemp.c: In function 'main':
+stdlib/mkostemp.c:20: error: implicit declaration of function 'mkostemp'
+stdlib/mkostemp.c:20: error: 'O_CLOEXEC' undeclared (first use in this function)
+stdlib/mkostemp.c:20: error: (Each undeclared identifier is reported only once
+stdlib/mkostemp.c:20: error: for each function it appears in.)

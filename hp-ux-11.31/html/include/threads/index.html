@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; threads</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="threads"><a href="#threads">threads</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="ONCE_FLAG_INIT"><a href="#ONCE_FLAG_INIT">§</a> <a href="ONCE_FLAG_INIT.c">ONCE_FLAG_INIT</a></th>
+            <td class="compile_error">hp-ux: <a href="ONCE_FLAG_INIT.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="TSS_DTOR_ITERATIONS"><a href="#TSS_DTOR_ITERATIONS">§</a> <a href="TSS_DTOR_ITERATIONS.c">TSS_DTOR_ITERATIONS</a></th>
+            <td class="compile_error">hp-ux: <a href="TSS_DTOR_ITERATIONS.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="call_once"><a href="#call_once">§</a> <a href="call_once.c">call_once</a></th>
+            <td class="compile_error">hp-ux: <a href="call_once.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_broadcast"><a href="#cnd_broadcast">§</a> <a href="cnd_broadcast.c">cnd_broadcast</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_broadcast.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_destroy"><a href="#cnd_destroy">§</a> <a href="cnd_destroy.c">cnd_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_init"><a href="#cnd_init">§</a> <a href="cnd_init.c">cnd_init</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_signal"><a href="#cnd_signal">§</a> <a href="cnd_signal.c">cnd_signal</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_signal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_t"><a href="#cnd_t">§</a> <a href="cnd_t.c">cnd_t</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_timedwait"><a href="#cnd_timedwait">§</a> <a href="cnd_timedwait.c">cnd_timedwait</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_timedwait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cnd_wait"><a href="#cnd_wait">§</a> <a href="cnd_wait.c">cnd_wait</a></th>
+            <td class="compile_error">hp-ux: <a href="cnd_wait.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_destroy"><a href="#mtx_destroy">§</a> <a href="mtx_destroy.c">mtx_destroy</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_destroy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_init"><a href="#mtx_init">§</a> <a href="mtx_init.c">mtx_init</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_init.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_lock"><a href="#mtx_lock">§</a> <a href="mtx_lock.c">mtx_lock</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_lock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_plain"><a href="#mtx_plain">§</a> <a href="mtx_plain.c">mtx_plain</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_plain.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_recursive"><a href="#mtx_recursive">§</a> <a href="mtx_recursive.c">mtx_recursive</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_recursive.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_t"><a href="#mtx_t">§</a> <a href="mtx_t.c">mtx_t</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_timed"><a href="#mtx_timed">§</a> <a href="mtx_timed.c">mtx_timed</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_timed.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_timedlock"><a href="#mtx_timedlock">§</a> <a href="mtx_timedlock.c">mtx_timedlock</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_timedlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_trylock"><a href="#mtx_trylock">§</a> <a href="mtx_trylock.c">mtx_trylock</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_trylock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="mtx_unlock"><a href="#mtx_unlock">§</a> <a href="mtx_unlock.c">mtx_unlock</a></th>
+            <td class="compile_error">hp-ux: <a href="mtx_unlock.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="once_flag"><a href="#once_flag">§</a> <a href="once_flag.c">once_flag</a></th>
+            <td class="compile_error">hp-ux: <a href="once_flag.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_busy"><a href="#thrd_busy">§</a> <a href="thrd_busy.c">thrd_busy</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_busy.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_create"><a href="#thrd_create">§</a> <a href="thrd_create.c">thrd_create</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_create.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_current"><a href="#thrd_current">§</a> <a href="thrd_current.c">thrd_current</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_current.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_detach"><a href="#thrd_detach">§</a> <a href="thrd_detach.c">thrd_detach</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_detach.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_equal"><a href="#thrd_equal">§</a> <a href="thrd_equal.c">thrd_equal</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_equal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_error"><a href="#thrd_error">§</a> <a href="thrd_error.c">thrd_error</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_error.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_exit"><a href="#thrd_exit">§</a> <a href="thrd_exit.c">thrd_exit</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_exit.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_join"><a href="#thrd_join">§</a> <a href="thrd_join.c">thrd_join</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_join.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_nomem"><a href="#thrd_nomem">§</a> <a href="thrd_nomem.c">thrd_nomem</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_nomem.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_sleep"><a href="#thrd_sleep">§</a> <a href="thrd_sleep.c">thrd_sleep</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_sleep.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_start_t"><a href="#thrd_start_t">§</a> <a href="thrd_start_t.c">thrd_start_t</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_start_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_success"><a href="#thrd_success">§</a> <a href="thrd_success.c">thrd_success</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_success.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_t"><a href="#thrd_t">§</a> <a href="thrd_t.c">thrd_t</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_timedout"><a href="#thrd_timedout">§</a> <a href="thrd_timedout.c">thrd_timedout</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_timedout.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thrd_yield"><a href="#thrd_yield">§</a> <a href="thrd_yield.c">thrd_yield</a></th>
+            <td class="compile_error">hp-ux: <a href="thrd_yield.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="thread_local"><a href="#thread_local">§</a> <a href="thread_local.c">thread_local</a></th>
+            <td class="compile_error">hp-ux: <a href="thread_local.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_create"><a href="#tss_create">§</a> <a href="tss_create.c">tss_create</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_create.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_delete"><a href="#tss_delete">§</a> <a href="tss_delete.c">tss_delete</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_delete.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_dtor_t"><a href="#tss_dtor_t">§</a> <a href="tss_dtor_t.c">tss_dtor_t</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_dtor_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_get"><a href="#tss_get">§</a> <a href="tss_get.c">tss_get</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_get.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_set"><a href="#tss_set">§</a> <a href="tss_set.c">tss_set</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_set.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tss_t"><a href="#tss_t">§</a> <a href="tss_t.c">tss_t</a></th>
+            <td class="compile_error">hp-ux: <a href="tss_t.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

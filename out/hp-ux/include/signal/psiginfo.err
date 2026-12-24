@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror signal/psiginfo.c -o signal/psiginfo -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+signal/psiginfo.c:5: error: 'psiginfo' undeclared here (not in a function)

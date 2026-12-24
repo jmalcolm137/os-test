@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dirent/fdopendir.c -o dirent/fdopendir -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dirent/fdopendir.c:5: error: 'fdopendir' undeclared here (not in a function)

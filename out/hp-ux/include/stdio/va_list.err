@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdio/va_list.c -o stdio/va_list -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdio/va_list.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+stdio/va_list.c:2: warning: type defaults to 'int' in declaration of 'foo'
+stdio/va_list.c:2: warning: data definition has no type or storage class

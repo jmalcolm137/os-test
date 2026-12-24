@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/F_DUPFD_CLOFORK.c -o fcntl/F_DUPFD_CLOFORK -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/F_DUPFD_CLOFORK.c:3:2: error: #error "F_DUPFD_CLOFORK is not defined"

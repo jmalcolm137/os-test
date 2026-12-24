@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; inttypes</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="inttypes"><a href="#inttypes">inttypes</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="PRIX16"><a href="#PRIX16">§</a> <a href="PRIX16.c">PRIX16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIX16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIX32"><a href="#PRIX32">§</a> <a href="PRIX32.c">PRIX32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIX32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIX64"><a href="#PRIX64">§</a> <a href="PRIX64.c">PRIX64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIX64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIX8"><a href="#PRIX8">§</a> <a href="PRIX8.c">PRIX8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIX8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXFAST16"><a href="#PRIXFAST16">§</a> <a href="PRIXFAST16.c">PRIXFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXFAST32"><a href="#PRIXFAST32">§</a> <a href="PRIXFAST32.c">PRIXFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXFAST64"><a href="#PRIXFAST64">§</a> <a href="PRIXFAST64.c">PRIXFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXFAST8"><a href="#PRIXFAST8">§</a> <a href="PRIXFAST8.c">PRIXFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXLEAST16"><a href="#PRIXLEAST16">§</a> <a href="PRIXLEAST16.c">PRIXLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXLEAST32"><a href="#PRIXLEAST32">§</a> <a href="PRIXLEAST32.c">PRIXLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXLEAST64"><a href="#PRIXLEAST64">§</a> <a href="PRIXLEAST64.c">PRIXLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXLEAST8"><a href="#PRIXLEAST8">§</a> <a href="PRIXLEAST8.c">PRIXLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXMAX"><a href="#PRIXMAX">§</a> <a href="PRIXMAX.c">PRIXMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIXPTR"><a href="#PRIXPTR">§</a> <a href="PRIXPTR.c">PRIXPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIXPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRId16"><a href="#PRId16">§</a> <a href="PRId16.c">PRId16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRId16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRId32"><a href="#PRId32">§</a> <a href="PRId32.c">PRId32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRId32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRId64"><a href="#PRId64">§</a> <a href="PRId64.c">PRId64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRId64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRId8"><a href="#PRId8">§</a> <a href="PRId8.c">PRId8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRId8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdFAST16"><a href="#PRIdFAST16">§</a> <a href="PRIdFAST16.c">PRIdFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdFAST32"><a href="#PRIdFAST32">§</a> <a href="PRIdFAST32.c">PRIdFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdFAST64"><a href="#PRIdFAST64">§</a> <a href="PRIdFAST64.c">PRIdFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdFAST8"><a href="#PRIdFAST8">§</a> <a href="PRIdFAST8.c">PRIdFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdLEAST16"><a href="#PRIdLEAST16">§</a> <a href="PRIdLEAST16.c">PRIdLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdLEAST32"><a href="#PRIdLEAST32">§</a> <a href="PRIdLEAST32.c">PRIdLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdLEAST64"><a href="#PRIdLEAST64">§</a> <a href="PRIdLEAST64.c">PRIdLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdLEAST8"><a href="#PRIdLEAST8">§</a> <a href="PRIdLEAST8.c">PRIdLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdMAX"><a href="#PRIdMAX">§</a> <a href="PRIdMAX.c">PRIdMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIdPTR"><a href="#PRIdPTR">§</a> <a href="PRIdPTR.c">PRIdPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIdPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIi16"><a href="#PRIi16">§</a> <a href="PRIi16.c">PRIi16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIi16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIi32"><a href="#PRIi32">§</a> <a href="PRIi32.c">PRIi32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIi32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIi64"><a href="#PRIi64">§</a> <a href="PRIi64.c">PRIi64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIi64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIi8"><a href="#PRIi8">§</a> <a href="PRIi8.c">PRIi8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIi8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiFAST16"><a href="#PRIiFAST16">§</a> <a href="PRIiFAST16.c">PRIiFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiFAST32"><a href="#PRIiFAST32">§</a> <a href="PRIiFAST32.c">PRIiFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiFAST64"><a href="#PRIiFAST64">§</a> <a href="PRIiFAST64.c">PRIiFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiFAST8"><a href="#PRIiFAST8">§</a> <a href="PRIiFAST8.c">PRIiFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiLEAST16"><a href="#PRIiLEAST16">§</a> <a href="PRIiLEAST16.c">PRIiLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiLEAST32"><a href="#PRIiLEAST32">§</a> <a href="PRIiLEAST32.c">PRIiLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiLEAST64"><a href="#PRIiLEAST64">§</a> <a href="PRIiLEAST64.c">PRIiLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiLEAST8"><a href="#PRIiLEAST8">§</a> <a href="PRIiLEAST8.c">PRIiLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiMAX"><a href="#PRIiMAX">§</a> <a href="PRIiMAX.c">PRIiMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIiPTR"><a href="#PRIiPTR">§</a> <a href="PRIiPTR.c">PRIiPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIiPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIo16"><a href="#PRIo16">§</a> <a href="PRIo16.c">PRIo16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIo16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIo32"><a href="#PRIo32">§</a> <a href="PRIo32.c">PRIo32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIo32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIo64"><a href="#PRIo64">§</a> <a href="PRIo64.c">PRIo64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIo64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIo8"><a href="#PRIo8">§</a> <a href="PRIo8.c">PRIo8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIo8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoFAST16"><a href="#PRIoFAST16">§</a> <a href="PRIoFAST16.c">PRIoFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoFAST32"><a href="#PRIoFAST32">§</a> <a href="PRIoFAST32.c">PRIoFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoFAST64"><a href="#PRIoFAST64">§</a> <a href="PRIoFAST64.c">PRIoFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoFAST8"><a href="#PRIoFAST8">§</a> <a href="PRIoFAST8.c">PRIoFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoLEAST16"><a href="#PRIoLEAST16">§</a> <a href="PRIoLEAST16.c">PRIoLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoLEAST32"><a href="#PRIoLEAST32">§</a> <a href="PRIoLEAST32.c">PRIoLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoLEAST64"><a href="#PRIoLEAST64">§</a> <a href="PRIoLEAST64.c">PRIoLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoLEAST8"><a href="#PRIoLEAST8">§</a> <a href="PRIoLEAST8.c">PRIoLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoMAX"><a href="#PRIoMAX">§</a> <a href="PRIoMAX.c">PRIoMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIoPTR"><a href="#PRIoPTR">§</a> <a href="PRIoPTR.c">PRIoPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIoPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIu16"><a href="#PRIu16">§</a> <a href="PRIu16.c">PRIu16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIu16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIu32"><a href="#PRIu32">§</a> <a href="PRIu32.c">PRIu32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIu32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIu64"><a href="#PRIu64">§</a> <a href="PRIu64.c">PRIu64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIu64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIu8"><a href="#PRIu8">§</a> <a href="PRIu8.c">PRIu8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIu8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuFAST16"><a href="#PRIuFAST16">§</a> <a href="PRIuFAST16.c">PRIuFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuFAST32"><a href="#PRIuFAST32">§</a> <a href="PRIuFAST32.c">PRIuFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuFAST64"><a href="#PRIuFAST64">§</a> <a href="PRIuFAST64.c">PRIuFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuFAST8"><a href="#PRIuFAST8">§</a> <a href="PRIuFAST8.c">PRIuFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuLEAST16"><a href="#PRIuLEAST16">§</a> <a href="PRIuLEAST16.c">PRIuLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuLEAST32"><a href="#PRIuLEAST32">§</a> <a href="PRIuLEAST32.c">PRIuLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuLEAST64"><a href="#PRIuLEAST64">§</a> <a href="PRIuLEAST64.c">PRIuLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuLEAST8"><a href="#PRIuLEAST8">§</a> <a href="PRIuLEAST8.c">PRIuLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuMAX"><a href="#PRIuMAX">§</a> <a href="PRIuMAX.c">PRIuMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIuPTR"><a href="#PRIuPTR">§</a> <a href="PRIuPTR.c">PRIuPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIuPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIx16"><a href="#PRIx16">§</a> <a href="PRIx16.c">PRIx16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIx16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIx32"><a href="#PRIx32">§</a> <a href="PRIx32.c">PRIx32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIx32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIx64"><a href="#PRIx64">§</a> <a href="PRIx64.c">PRIx64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIx64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIx8"><a href="#PRIx8">§</a> <a href="PRIx8.c">PRIx8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIx8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxFAST16"><a href="#PRIxFAST16">§</a> <a href="PRIxFAST16.c">PRIxFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxFAST32"><a href="#PRIxFAST32">§</a> <a href="PRIxFAST32.c">PRIxFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxFAST64"><a href="#PRIxFAST64">§</a> <a href="PRIxFAST64.c">PRIxFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxFAST8"><a href="#PRIxFAST8">§</a> <a href="PRIxFAST8.c">PRIxFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxLEAST16"><a href="#PRIxLEAST16">§</a> <a href="PRIxLEAST16.c">PRIxLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxLEAST32"><a href="#PRIxLEAST32">§</a> <a href="PRIxLEAST32.c">PRIxLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxLEAST64"><a href="#PRIxLEAST64">§</a> <a href="PRIxLEAST64.c">PRIxLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxLEAST8"><a href="#PRIxLEAST8">§</a> <a href="PRIxLEAST8.c">PRIxLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxMAX"><a href="#PRIxMAX">§</a> <a href="PRIxMAX.c">PRIxMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="PRIxPTR"><a href="#PRIxPTR">§</a> <a href="PRIxPTR.c">PRIxPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="PRIxPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNd16"><a href="#SCNd16">§</a> <a href="SCNd16.c">SCNd16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNd16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNd32"><a href="#SCNd32">§</a> <a href="SCNd32.c">SCNd32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNd32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNd64"><a href="#SCNd64">§</a> <a href="SCNd64.c">SCNd64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNd64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNd8"><a href="#SCNd8">§</a> <a href="SCNd8.c">SCNd8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNd8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdFAST16"><a href="#SCNdFAST16">§</a> <a href="SCNdFAST16.c">SCNdFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdFAST32"><a href="#SCNdFAST32">§</a> <a href="SCNdFAST32.c">SCNdFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdFAST64"><a href="#SCNdFAST64">§</a> <a href="SCNdFAST64.c">SCNdFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdFAST8"><a href="#SCNdFAST8">§</a> <a href="SCNdFAST8.c">SCNdFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdLEAST16"><a href="#SCNdLEAST16">§</a> <a href="SCNdLEAST16.c">SCNdLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdLEAST32"><a href="#SCNdLEAST32">§</a> <a href="SCNdLEAST32.c">SCNdLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdLEAST64"><a href="#SCNdLEAST64">§</a> <a href="SCNdLEAST64.c">SCNdLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdLEAST8"><a href="#SCNdLEAST8">§</a> <a href="SCNdLEAST8.c">SCNdLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdMAX"><a href="#SCNdMAX">§</a> <a href="SCNdMAX.c">SCNdMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNdPTR"><a href="#SCNdPTR">§</a> <a href="SCNdPTR.c">SCNdPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNdPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNi16"><a href="#SCNi16">§</a> <a href="SCNi16.c">SCNi16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNi16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNi32"><a href="#SCNi32">§</a> <a href="SCNi32.c">SCNi32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNi32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNi64"><a href="#SCNi64">§</a> <a href="SCNi64.c">SCNi64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNi64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNi8"><a href="#SCNi8">§</a> <a href="SCNi8.c">SCNi8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNi8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiFAST16"><a href="#SCNiFAST16">§</a> <a href="SCNiFAST16.c">SCNiFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiFAST32"><a href="#SCNiFAST32">§</a> <a href="SCNiFAST32.c">SCNiFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiFAST64"><a href="#SCNiFAST64">§</a> <a href="SCNiFAST64.c">SCNiFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiFAST8"><a href="#SCNiFAST8">§</a> <a href="SCNiFAST8.c">SCNiFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiLEAST16"><a href="#SCNiLEAST16">§</a> <a href="SCNiLEAST16.c">SCNiLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiLEAST32"><a href="#SCNiLEAST32">§</a> <a href="SCNiLEAST32.c">SCNiLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiLEAST64"><a href="#SCNiLEAST64">§</a> <a href="SCNiLEAST64.c">SCNiLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiLEAST8"><a href="#SCNiLEAST8">§</a> <a href="SCNiLEAST8.c">SCNiLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiMAX"><a href="#SCNiMAX">§</a> <a href="SCNiMAX.c">SCNiMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNiPTR"><a href="#SCNiPTR">§</a> <a href="SCNiPTR.c">SCNiPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNiPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNo16"><a href="#SCNo16">§</a> <a href="SCNo16.c">SCNo16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNo16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNo32"><a href="#SCNo32">§</a> <a href="SCNo32.c">SCNo32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNo32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNo64"><a href="#SCNo64">§</a> <a href="SCNo64.c">SCNo64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNo64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNo8"><a href="#SCNo8">§</a> <a href="SCNo8.c">SCNo8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNo8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoFAST16"><a href="#SCNoFAST16">§</a> <a href="SCNoFAST16.c">SCNoFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoFAST32"><a href="#SCNoFAST32">§</a> <a href="SCNoFAST32.c">SCNoFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoFAST64"><a href="#SCNoFAST64">§</a> <a href="SCNoFAST64.c">SCNoFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoFAST8"><a href="#SCNoFAST8">§</a> <a href="SCNoFAST8.c">SCNoFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoLEAST16"><a href="#SCNoLEAST16">§</a> <a href="SCNoLEAST16.c">SCNoLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoLEAST32"><a href="#SCNoLEAST32">§</a> <a href="SCNoLEAST32.c">SCNoLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoLEAST64"><a href="#SCNoLEAST64">§</a> <a href="SCNoLEAST64.c">SCNoLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoLEAST8"><a href="#SCNoLEAST8">§</a> <a href="SCNoLEAST8.c">SCNoLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoMAX"><a href="#SCNoMAX">§</a> <a href="SCNoMAX.c">SCNoMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNoPTR"><a href="#SCNoPTR">§</a> <a href="SCNoPTR.c">SCNoPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNoPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNu16"><a href="#SCNu16">§</a> <a href="SCNu16.c">SCNu16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNu16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNu32"><a href="#SCNu32">§</a> <a href="SCNu32.c">SCNu32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNu32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNu64"><a href="#SCNu64">§</a> <a href="SCNu64.c">SCNu64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNu64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNu8"><a href="#SCNu8">§</a> <a href="SCNu8.c">SCNu8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNu8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuFAST16"><a href="#SCNuFAST16">§</a> <a href="SCNuFAST16.c">SCNuFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuFAST32"><a href="#SCNuFAST32">§</a> <a href="SCNuFAST32.c">SCNuFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuFAST64"><a href="#SCNuFAST64">§</a> <a href="SCNuFAST64.c">SCNuFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuFAST8"><a href="#SCNuFAST8">§</a> <a href="SCNuFAST8.c">SCNuFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuLEAST16"><a href="#SCNuLEAST16">§</a> <a href="SCNuLEAST16.c">SCNuLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuLEAST32"><a href="#SCNuLEAST32">§</a> <a href="SCNuLEAST32.c">SCNuLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuLEAST64"><a href="#SCNuLEAST64">§</a> <a href="SCNuLEAST64.c">SCNuLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuLEAST8"><a href="#SCNuLEAST8">§</a> <a href="SCNuLEAST8.c">SCNuLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuMAX"><a href="#SCNuMAX">§</a> <a href="SCNuMAX.c">SCNuMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNuPTR"><a href="#SCNuPTR">§</a> <a href="SCNuPTR.c">SCNuPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNuPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNx16"><a href="#SCNx16">§</a> <a href="SCNx16.c">SCNx16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNx16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNx32"><a href="#SCNx32">§</a> <a href="SCNx32.c">SCNx32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNx32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNx64"><a href="#SCNx64">§</a> <a href="SCNx64.c">SCNx64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNx64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNx8"><a href="#SCNx8">§</a> <a href="SCNx8.c">SCNx8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNx8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxFAST16"><a href="#SCNxFAST16">§</a> <a href="SCNxFAST16.c">SCNxFAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxFAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxFAST32"><a href="#SCNxFAST32">§</a> <a href="SCNxFAST32.c">SCNxFAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxFAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxFAST64"><a href="#SCNxFAST64">§</a> <a href="SCNxFAST64.c">SCNxFAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxFAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxFAST8"><a href="#SCNxFAST8">§</a> <a href="SCNxFAST8.c">SCNxFAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxFAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxLEAST16"><a href="#SCNxLEAST16">§</a> <a href="SCNxLEAST16.c">SCNxLEAST16</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxLEAST16.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxLEAST32"><a href="#SCNxLEAST32">§</a> <a href="SCNxLEAST32.c">SCNxLEAST32</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxLEAST32.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxLEAST64"><a href="#SCNxLEAST64">§</a> <a href="SCNxLEAST64.c">SCNxLEAST64</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxLEAST64.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxLEAST8"><a href="#SCNxLEAST8">§</a> <a href="SCNxLEAST8.c">SCNxLEAST8</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxLEAST8.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxMAX"><a href="#SCNxMAX">§</a> <a href="SCNxMAX.c">SCNxMAX</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxMAX.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="SCNxPTR"><a href="#SCNxPTR">§</a> <a href="SCNxPTR.c">SCNxPTR</a></th>
+            <td class="compile_error">hp-ux: <a href="SCNxPTR.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="imaxabs"><a href="#imaxabs">§</a> <a href="imaxabs.c">imaxabs</a></th>
+            <td class="compile_error">hp-ux: <a href="imaxabs.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="imaxdiv"><a href="#imaxdiv">§</a> <a href="imaxdiv.c">imaxdiv</a></th>
+            <td class="compile_error">hp-ux: <a href="imaxdiv.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="imaxdiv_t"><a href="#imaxdiv_t">§</a> <a href="imaxdiv_t.c">imaxdiv_t</a></th>
+            <td class="compile_error">hp-ux: <a href="imaxdiv_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="imaxdiv_t-quot"><a href="#imaxdiv_t-quot">§</a> <a href="imaxdiv_t-quot.c">imaxdiv_t-quot</a></th>
+            <td class="compile_error">hp-ux: <a href="imaxdiv_t-quot.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="imaxdiv_t-rem"><a href="#imaxdiv_t-rem">§</a> <a href="imaxdiv_t-rem.c">imaxdiv_t-rem</a></th>
+            <td class="compile_error">hp-ux: <a href="imaxdiv_t-rem.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="strtoimax"><a href="#strtoimax">§</a> <a href="strtoimax.c">strtoimax</a></th>
+            <td class="compile_error">hp-ux: <a href="strtoimax.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="strtoumax"><a href="#strtoumax">§</a> <a href="strtoumax.c">strtoumax</a></th>
+            <td class="compile_error">hp-ux: <a href="strtoumax.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="wchar_t"><a href="#wchar_t">§</a> <a href="wchar_t.c">wchar_t</a></th>
+            <td class="compile_error">hp-ux: <a href="wchar_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="wcstoimax"><a href="#wcstoimax">§</a> <a href="wcstoimax.c">wcstoimax</a></th>
+            <td class="compile_error">hp-ux: <a href="wcstoimax.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="wcstoumax"><a href="#wcstoumax">§</a> <a href="wcstoumax.c">wcstoumax</a></th>
+            <td class="compile_error">hp-ux: <a href="wcstoumax.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

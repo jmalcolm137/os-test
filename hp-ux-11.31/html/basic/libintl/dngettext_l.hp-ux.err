@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration libintl/dngettext_l.c -o libintl/dngettext_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+libintl/dngettext_l.c:4:21: error: libintl.h: No such file or directory
+libintl/dngettext_l.c: In function 'main':
+libintl/dngettext_l.c:11: error: 'locale_t' undeclared (first use in this function)
+libintl/dngettext_l.c:11: error: (Each undeclared identifier is reported only once
+libintl/dngettext_l.c:11: error: for each function it appears in.)
+libintl/dngettext_l.c:11: error: syntax error before 'locale'
+libintl/dngettext_l.c:12: error: 'locale' undeclared (first use in this function)
+libintl/dngettext_l.c:12: error: syntax error before numeric constant
+libintl/dngettext_l.c:20: error: implicit declaration of function 'dngettext_l'
+libintl/dngettext_l.c:20: warning: initialization makes pointer from integer without a cast
+libintl/dngettext_l.c:28: warning: initialization makes pointer from integer without a cast
+libintl/dngettext_l.c:36: warning: initialization makes pointer from integer without a cast
+libintl/dngettext_l.c:44: warning: initialization makes pointer from integer without a cast

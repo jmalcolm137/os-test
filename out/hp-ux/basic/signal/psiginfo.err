@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration signal/psiginfo.c -o signal/psiginfo -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+signal/psiginfo.c: In function 'main':
+signal/psiginfo.c:16: warning: missing initializer
+signal/psiginfo.c:16: warning: (near initialization for 'info.__data.__proc.__pdata')
+signal/psiginfo.c:20: error: implicit declaration of function 'psiginfo'

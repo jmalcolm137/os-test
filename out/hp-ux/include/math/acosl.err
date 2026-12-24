@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/acosl.c -o math/acosl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/acosl.c:5: error: 'acosl' undeclared here (not in a function)

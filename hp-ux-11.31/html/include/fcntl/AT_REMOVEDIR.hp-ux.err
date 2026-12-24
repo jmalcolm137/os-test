@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/AT_REMOVEDIR.c -o fcntl/AT_REMOVEDIR -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/AT_REMOVEDIR.c:2: error: 'AT_REMOVEDIR' undeclared here (not in a function)

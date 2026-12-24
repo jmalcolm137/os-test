@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/nextafterl.c -o math/nextafterl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/nextafterl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+math/nextafterl.c: In function 'test':
+math/nextafterl.c:36: error: void value not ignored as it ought to be
+math/nextafterl.c:38: error: implicit declaration of function 'nextafterl'
+math/nextafterl.c:38: warning: incompatible implicit declaration of built-in function 'nextafterl'
+math/nextafterl.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/nextafterl.c:42: error: (Each undeclared identifier is reported only once
+math/nextafterl.c:42: error: for each function it appears in.)
+math/nextafterl.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/nextafterl.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/nextafterl.c: In function 'main':
+math/nextafterl.c:76: error: implicit declaration of function 'nanl'

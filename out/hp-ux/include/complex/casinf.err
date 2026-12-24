@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/casinf.c -o complex/casinf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/casinf.c:1:21: error: complex.h: No such file or directory
+complex/casinf.c:5: error: syntax error before '*' token
+complex/casinf.c:5: error: 'complex' declared as function returning a function
+complex/casinf.c:5: error: function 'complex' is initialized like a variable
+complex/casinf.c:5: error: 'casinf' undeclared here (not in a function)

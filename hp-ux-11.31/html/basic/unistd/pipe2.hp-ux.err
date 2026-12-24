@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/pipe2.c -o unistd/pipe2 -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/pipe2.c: In function 'main':
+unistd/pipe2.c:11: error: implicit declaration of function 'pipe2'
+unistd/pipe2.c:11: error: 'O_CLOEXEC' undeclared (first use in this function)
+unistd/pipe2.c:11: error: (Each undeclared identifier is reported only once
+unistd/pipe2.c:11: error: for each function it appears in.)

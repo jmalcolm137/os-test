@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_POSIX2_SYMLINKS.c -o unistd/_POSIX2_SYMLINKS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_POSIX2_SYMLINKS.c:3: error: '_POSIX2_SYMLINKS' undeclared here (not in a function)

@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror endian/htobe32.c -o endian/htobe32 -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+endian/htobe32.c:1:20: error: endian.h: No such file or directory
+endian/htobe32.c:3: error: syntax error before '*' token
+cc1: warnings being treated as errors
+endian/htobe32.c:3: warning: type defaults to 'int' in declaration of 'uint32_t'
+endian/htobe32.c:3: warning: parameter names (without types) in function declaration
+endian/htobe32.c:3: error: 'uint32_t' declared as function returning a function
+endian/htobe32.c:3: error: function 'uint32_t' is initialized like a variable
+endian/htobe32.c:3: error: 'htobe32' undeclared here (not in a function)
+endian/htobe32.c:3: warning: data definition has no type or storage class

@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawn_file_actions_addchdir.c -o spawn/posix_spawn_file_actions_addchdir -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawn_file_actions_addchdir.c:6:19: error: spawn.h: No such file or directory
+spawn/posix_spawn_file_actions_addchdir.c: In function 'main':
+spawn/posix_spawn_file_actions_addchdir.c:36: error: 'posix_spawn_file_actions_t' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addchdir.c:36: error: (Each undeclared identifier is reported only once
+spawn/posix_spawn_file_actions_addchdir.c:36: error: for each function it appears in.)
+spawn/posix_spawn_file_actions_addchdir.c:36: error: syntax error before 'actions'
+spawn/posix_spawn_file_actions_addchdir.c:37: error: implicit declaration of function 'posix_spawn_file_actions_init'
+spawn/posix_spawn_file_actions_addchdir.c:37: error: 'actions' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addchdir.c:40: error: implicit declaration of function 'posix_spawn_file_actions_addchdir'
+spawn/posix_spawn_file_actions_addchdir.c:44: error: implicit declaration of function 'setenv'
+spawn/posix_spawn_file_actions_addchdir.c:53: error: implicit declaration of function 'posix_spawnp'
+spawn/posix_spawn_file_actions_addchdir.c:62: error: implicit declaration of function 'strsignal'

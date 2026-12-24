@@ -1,0 +1,37 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration sys_socket/recvfrom.c -o sys_socket/recvfrom -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from sys_socket/recvfrom.c:3:
+/usr/include/sys/socket.h:303: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:307: error: syntax error before 'msg_controllen'
+/usr/include/sys/socket.h:309: error: syntax error before '}' token
+/usr/include/sys/socket.h:380: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:384: error: syntax error before '}' token
+/usr/include/sys/socket.h:447: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:448: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:449: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:450: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:451: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:452: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:455: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:460: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:462: error: syntax error before 'socklen_t'
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/netinet/in.h:322,
+                 from sys_socket/recvfrom.c:5:
+/usr/include/netinet/in6.h:372: error: syntax error before 'inet6_rth_space'
+/usr/include/netinet/in6.h:373: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:378: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:379: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:381: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:382: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:383: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:385: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:387: error: syntax error before 'socklen_t'
+sys_socket/recvfrom.c: In function 'main':
+sys_socket/recvfrom.c:23: error: 'socklen_t' undeclared (first use in this function)
+sys_socket/recvfrom.c:23: error: (Each undeclared identifier is reported only once
+sys_socket/recvfrom.c:23: error: for each function it appears in.)
+sys_socket/recvfrom.c:23: error: syntax error before 'addr_len'
+sys_socket/recvfrom.c:24: error: 'addr_len' undeclared (first use in this function)
+sys_socket/recvfrom.c:34: error: syntax error before 'name_len'
+sys_socket/recvfrom.c:35: error: 'name_len' undeclared (first use in this function)
+sys_socket/recvfrom.c:44: error: syntax error before 'from_len'
+sys_socket/recvfrom.c:47: error: 'from_len' undeclared (first use in this function)

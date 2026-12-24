@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror limits/POSIX_REC_MIN_XFER_SIZE.c -o limits/POSIX_REC_MIN_XFER_SIZE -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+limits/POSIX_REC_MIN_XFER_SIZE.c:5:2: error: #error "POSIX_REC_MIN_XFER_SIZE is not defined"

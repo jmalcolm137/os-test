@@ -1,0 +1,16 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdio/renameat.c -o stdio/renameat -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from stdio/renameat.c:3:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+stdio/renameat.c: In function 'main':
+stdio/renameat.c:46: error: 'O_DIRECTORY' undeclared (first use in this function)
+stdio/renameat.c:46: error: (Each undeclared identifier is reported only once
+stdio/renameat.c:46: error: for each function it appears in.)
+stdio/renameat.c:49: error: implicit declaration of function 'openat'
+stdio/renameat.c:56: error: implicit declaration of function 'renameat'
+stdio/renameat.c:59: error: implicit declaration of function 'unlinkat'

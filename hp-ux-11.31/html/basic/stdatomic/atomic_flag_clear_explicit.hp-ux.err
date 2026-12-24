@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdatomic/atomic_flag_clear_explicit.c -o stdatomic/atomic_flag_clear_explicit -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdatomic/atomic_flag_clear_explicit.c:3:23: error: stdatomic.h: No such file or directory
+stdatomic/atomic_flag_clear_explicit.c: In function 'main':
+stdatomic/atomic_flag_clear_explicit.c:9: error: syntax error before 'flag'
+stdatomic/atomic_flag_clear_explicit.c:10: error: implicit declaration of function 'atomic_flag_clear_explicit'
+stdatomic/atomic_flag_clear_explicit.c:10: error: 'flag' undeclared (first use in this function)
+stdatomic/atomic_flag_clear_explicit.c:10: error: (Each undeclared identifier is reported only once
+stdatomic/atomic_flag_clear_explicit.c:10: error: for each function it appears in.)
+stdatomic/atomic_flag_clear_explicit.c:10: error: 'memory_order_seq_cst' undeclared (first use in this function)

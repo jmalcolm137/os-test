@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror search/tfind.c -o search/tfind -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+search/tfind.c:11: error: syntax error before '*' token
+search/tfind.c:11: error: syntax error before 'posix_tnode'
+search/tfind.c:11: error: syntax error before ')' token

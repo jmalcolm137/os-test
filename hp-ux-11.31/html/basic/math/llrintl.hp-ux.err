@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/llrintl.c -o math/llrintl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/llrintl.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/llrintl.c: In function 'test':
+math/llrintl.c:35: error: void value not ignored as it ought to be
+math/llrintl.c:37: error: implicit declaration of function 'llrintl'
+math/llrintl.c:37: warning: incompatible implicit declaration of built-in function 'llrintl'
+math/llrintl.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/llrintl.c:41: error: (Each undeclared identifier is reported only once
+math/llrintl.c:41: error: for each function it appears in.)
+math/llrintl.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/llrintl.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/llrintl.c: In function 'main':
+math/llrintl.c:64: error: implicit declaration of function 'nanl'

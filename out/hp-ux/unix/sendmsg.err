@@ -1,0 +1,36 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration sendmsg.c -o sendmsg -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from suite.h:1,
+                 from sendmsg.c:3:
+/usr/include/sys/socket.h:303: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:307: error: syntax error before 'msg_controllen'
+/usr/include/sys/socket.h:309: error: syntax error before '}' token
+/usr/include/sys/socket.h:380: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:384: error: syntax error before '}' token
+/usr/include/sys/socket.h:447: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:448: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:449: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:450: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:451: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:452: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:455: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:460: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:462: error: syntax error before 'socklen_t'
+In file included from /usr/include/sys/stat.h:36,
+                 from suite.h:2,
+                 from sendmsg.c:3:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+sendmsg.c: In function 'main':
+sendmsg.c:12: error: variable 'hdr' has initializer but incomplete type
+sendmsg.c:14: error: unknown field 'msg_iov' specified in initializer
+sendmsg.c:14: warning: excess elements in struct initializer
+sendmsg.c:14: warning: (near initialization for 'hdr')
+sendmsg.c:15: error: unknown field 'msg_iovlen' specified in initializer
+sendmsg.c:15: warning: excess elements in struct initializer
+sendmsg.c:15: warning: (near initialization for 'hdr')
+sendmsg.c:12: error: storage size of 'hdr' isn't known
+sendmsg.c:12: warning: unused variable 'hdr'

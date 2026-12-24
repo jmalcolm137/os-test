@@ -1,0 +1,11 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawnattr_getschedpolicy.c -o spawn/posix_spawnattr_getschedpolicy -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawnattr_getschedpolicy.c:4:19: error: spawn.h: No such file or directory
+spawn/posix_spawnattr_getschedpolicy.c: In function 'main':
+spawn/posix_spawnattr_getschedpolicy.c:10: error: 'posix_spawnattr_t' undeclared (first use in this function)
+spawn/posix_spawnattr_getschedpolicy.c:10: error: (Each undeclared identifier is reported only once
+spawn/posix_spawnattr_getschedpolicy.c:10: error: for each function it appears in.)
+spawn/posix_spawnattr_getschedpolicy.c:10: error: syntax error before 'attr'
+spawn/posix_spawnattr_getschedpolicy.c:11: error: implicit declaration of function 'posix_spawnattr_init'
+spawn/posix_spawnattr_getschedpolicy.c:11: error: 'attr' undeclared (first use in this function)
+spawn/posix_spawnattr_getschedpolicy.c:15: error: implicit declaration of function 'posix_spawnattr_getschedpolicy'
+spawn/posix_spawnattr_getschedpolicy.c:17: error: implicit declaration of function 'posix_spawnattr_setschedpolicy'

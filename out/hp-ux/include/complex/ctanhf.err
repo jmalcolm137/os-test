@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/ctanhf.c -o complex/ctanhf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/ctanhf.c:1:21: error: complex.h: No such file or directory
+complex/ctanhf.c:5: error: syntax error before '*' token
+complex/ctanhf.c:5: error: 'complex' declared as function returning a function
+complex/ctanhf.c:5: error: function 'complex' is initialized like a variable
+complex/ctanhf.c:5: error: 'ctanhf' undeclared here (not in a function)

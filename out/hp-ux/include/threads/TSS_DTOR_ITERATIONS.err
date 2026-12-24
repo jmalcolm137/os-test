@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/TSS_DTOR_ITERATIONS.c -o threads/TSS_DTOR_ITERATIONS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/TSS_DTOR_ITERATIONS.c:1:21: error: threads.h: No such file or directory
+threads/TSS_DTOR_ITERATIONS.c:3:2: error: #error "TSS_DTOR_ITERATIONS is not defined"

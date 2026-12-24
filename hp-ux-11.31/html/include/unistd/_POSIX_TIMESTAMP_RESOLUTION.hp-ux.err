@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_POSIX_TIMESTAMP_RESOLUTION.c -o unistd/_POSIX_TIMESTAMP_RESOLUTION -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_POSIX_TIMESTAMP_RESOLUTION.c:3: error: '_POSIX_TIMESTAMP_RESOLUTION' undeclared here (not in a function)

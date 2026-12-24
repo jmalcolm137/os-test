@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/fexecve.c -o unistd/fexecve -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/fexecve.c: In function 'main':
+unistd/fexecve.c:27: error: implicit declaration of function 'setenv'
+unistd/fexecve.c:30: error: implicit declaration of function 'fexecve'

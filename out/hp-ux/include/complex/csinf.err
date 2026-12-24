@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/csinf.c -o complex/csinf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/csinf.c:1:21: error: complex.h: No such file or directory
+complex/csinf.c:5: error: syntax error before '*' token
+complex/csinf.c:5: error: 'complex' declared as function returning a function
+complex/csinf.c:5: error: function 'complex' is initialized like a variable
+complex/csinf.c:5: error: 'csinf' undeclared here (not in a function)

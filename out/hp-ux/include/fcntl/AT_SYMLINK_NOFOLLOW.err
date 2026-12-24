@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/AT_SYMLINK_NOFOLLOW.c -o fcntl/AT_SYMLINK_NOFOLLOW -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/AT_SYMLINK_NOFOLLOW.c:2: error: 'AT_SYMLINK_NOFOLLOW' undeclared here (not in a function)

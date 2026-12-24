@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror poll/ppoll.c -o poll/ppoll -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+poll/ppoll.c:5: warning: type defaults to 'int' in declaration of 'sigset_t'
+poll/ppoll.c:5: warning: 'struct timespec' declared inside parameter list
+poll/ppoll.c:5: warning: its scope is only this definition or declaration, which is probably not what you want
+poll/ppoll.c:5: error: syntax error before '*' token
+poll/ppoll.c:5: error: 'ppoll' undeclared here (not in a function)

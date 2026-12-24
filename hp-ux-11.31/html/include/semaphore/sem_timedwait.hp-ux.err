@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror semaphore/sem_timedwait.c -o semaphore/sem_timedwait -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+semaphore/sem_timedwait.c:5: error: 'sem_timedwait' undeclared here (not in a function)

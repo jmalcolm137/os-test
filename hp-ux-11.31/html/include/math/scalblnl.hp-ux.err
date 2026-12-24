@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/scalblnl.c -o math/scalblnl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/scalblnl.c:5: error: 'scalblnl' undeclared here (not in a function)

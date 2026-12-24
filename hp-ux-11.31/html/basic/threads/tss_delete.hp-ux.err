@@ -1,0 +1,15 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/tss_delete.c -o threads/tss_delete -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/tss_delete.c:3:21: error: threads.h: No such file or directory
+threads/tss_delete.c: In function 'main':
+threads/tss_delete.c:9: error: 'tss_t' undeclared (first use in this function)
+threads/tss_delete.c:9: error: (Each undeclared identifier is reported only once
+threads/tss_delete.c:9: error: for each function it appears in.)
+threads/tss_delete.c:9: error: syntax error before 'tss'
+threads/tss_delete.c:10: error: implicit declaration of function 'tss_create'
+threads/tss_delete.c:10: error: 'tss' undeclared (first use in this function)
+threads/tss_delete.c:11: error: 'thrd_success' undeclared (first use in this function)
+threads/tss_delete.c:13: error: 'thrd_busy' undeclared (first use in this function)
+threads/tss_delete.c:14: error: 'thrd_nomem' undeclared (first use in this function)
+threads/tss_delete.c:15: error: 'thrd_timedout' undeclared (first use in this function)
+threads/tss_delete.c:16: error: 'thrd_error' undeclared (first use in this function)
+threads/tss_delete.c:18: error: implicit declaration of function 'tss_delete'

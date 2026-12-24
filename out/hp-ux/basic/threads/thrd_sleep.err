@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/thrd_sleep.c -o threads/thrd_sleep -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/thrd_sleep.c:3:21: error: threads.h: No such file or directory
+threads/thrd_sleep.c: In function 'main':
+threads/thrd_sleep.c:11: error: implicit declaration of function 'thrd_sleep'

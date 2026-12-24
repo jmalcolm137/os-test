@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror monetary/strfmon_l.c -o monetary/strfmon_l -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+monetary/strfmon_l.c:5: error: syntax error before 'locale_t'
+monetary/strfmon_l.c:5: error: 'strfmon_l' undeclared here (not in a function)

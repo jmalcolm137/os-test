@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror tgmath/cimag.c -o tgmath/cimag -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+tgmath/cimag.c:1:20: error: tgmath.h: No such file or directory
+tgmath/cimag.c:3:2: error: #error "cimag is not defined"

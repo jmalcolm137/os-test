@@ -1,0 +1,23 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/ctanl.c -o complex/ctanl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/ctanl.c:4:21: error: complex.h: No such file or directory
+complex/ctanl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/ctanl.c:22: error: syntax error before 'input1'
+complex/ctanl.c: In function 'test':
+complex/ctanl.c:24: error: syntax error before 'output'
+complex/ctanl.c:25: error: 'flags' undeclared (first use in this function)
+complex/ctanl.c:25: error: (Each undeclared identifier is reported only once
+complex/ctanl.c:25: error: for each function it appears in.)
+complex/ctanl.c:27: error: implicit declaration of function 'creall'
+complex/ctanl.c:27: warning: incompatible implicit declaration of built-in function 'creall'
+complex/ctanl.c:27: error: 'output' undeclared (first use in this function)
+complex/ctanl.c:29: error: 'lower' undeclared (first use in this function)
+complex/ctanl.c:30: error: 'expected' undeclared (first use in this function)
+complex/ctanl.c:31: error: 'upper' undeclared (first use in this function)
+complex/ctanl.c:40: error: 'variant' undeclared (first use in this function)
+complex/ctanl.c:40: error: 'input1' undeclared (first use in this function)
+complex/ctanl.c:40: error: implicit declaration of function 'cimagl'
+complex/ctanl.c:40: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/ctanl.c:46: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/ctanl.c: In function 'main':
+complex/ctanl.c:70: error: implicit declaration of function 'CMPLXL'
+complex/ctanl.c:72: error: implicit declaration of function 'nanl'

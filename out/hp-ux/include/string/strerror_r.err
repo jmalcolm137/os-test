@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror string/strerror_r.c -o string/strerror_r -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+string/strerror_r.c:5: error: 'strerror_r' undeclared here (not in a function)

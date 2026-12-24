@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/ONCE_FLAG_INIT.c -o threads/ONCE_FLAG_INIT -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/ONCE_FLAG_INIT.c:1:21: error: threads.h: No such file or directory
+threads/ONCE_FLAG_INIT.c:3:2: error: #error "ONCE_FLAG_INIT is not defined"

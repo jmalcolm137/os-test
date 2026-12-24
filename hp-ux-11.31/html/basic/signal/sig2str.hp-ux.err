@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration signal/sig2str.c -o signal/sig2str -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+signal/sig2str.c: In function 'main':
+signal/sig2str.c:9: error: 'SIG2STR_MAX' undeclared (first use in this function)
+signal/sig2str.c:9: error: (Each undeclared identifier is reported only once
+signal/sig2str.c:9: error: for each function it appears in.)
+signal/sig2str.c:10: error: implicit declaration of function 'sig2str'
+signal/sig2str.c:9: warning: unused variable 'name'

@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdio/vfscanf.c -o stdio/vfscanf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdio/vfscanf.c: In function 'indirect':
+stdio/vfscanf.c:13: error: implicit declaration of function 'fmemopen'
+stdio/vfscanf.c:13: warning: initialization makes pointer from integer without a cast

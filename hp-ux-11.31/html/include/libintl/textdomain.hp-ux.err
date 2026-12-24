@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror libintl/textdomain.c -o libintl/textdomain -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+libintl/textdomain.c:1:21: error: libintl.h: No such file or directory
+libintl/textdomain.c:5: error: 'textdomain' undeclared here (not in a function)

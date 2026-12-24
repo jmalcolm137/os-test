@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration strings/strcasecmp_l.c -o strings/strcasecmp_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+strings/strcasecmp_l.c: In function 'main':
+strings/strcasecmp_l.c:10: error: 'locale_t' undeclared (first use in this function)
+strings/strcasecmp_l.c:10: error: (Each undeclared identifier is reported only once
+strings/strcasecmp_l.c:10: error: for each function it appears in.)
+strings/strcasecmp_l.c:10: error: syntax error before 'locale'
+strings/strcasecmp_l.c:11: error: 'locale' undeclared (first use in this function)
+strings/strcasecmp_l.c:11: error: syntax error before numeric constant
+strings/strcasecmp_l.c:13: error: implicit declaration of function 'strcasecmp_l'

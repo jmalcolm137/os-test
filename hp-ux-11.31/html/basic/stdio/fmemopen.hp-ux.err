@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdio/fmemopen.c -o stdio/fmemopen -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdio/fmemopen.c: In function 'main':
+stdio/fmemopen.c:10: error: implicit declaration of function 'fmemopen'
+stdio/fmemopen.c:10: warning: initialization makes pointer from integer without a cast

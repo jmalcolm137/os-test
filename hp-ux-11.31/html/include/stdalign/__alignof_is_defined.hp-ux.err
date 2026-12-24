@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdalign/__alignof_is_defined.c -o stdalign/__alignof_is_defined -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdalign/__alignof_is_defined.c:1:22: error: stdalign.h: No such file or directory
+stdalign/__alignof_is_defined.c:3:2: error: #error "__alignof_is_defined is not defined"

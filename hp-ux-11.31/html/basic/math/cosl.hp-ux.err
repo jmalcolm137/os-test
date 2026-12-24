@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/cosl.c -o math/cosl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/cosl.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/cosl.c: In function 'test':
+math/cosl.c:35: error: void value not ignored as it ought to be
+math/cosl.c:37: error: implicit declaration of function 'cosl'
+math/cosl.c:37: warning: incompatible implicit declaration of built-in function 'cosl'
+math/cosl.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/cosl.c:41: error: (Each undeclared identifier is reported only once
+math/cosl.c:41: error: for each function it appears in.)
+math/cosl.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/cosl.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/cosl.c: In function 'main':
+math/cosl.c:75: error: implicit declaration of function 'nanl'

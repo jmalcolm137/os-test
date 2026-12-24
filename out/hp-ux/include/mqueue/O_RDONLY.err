@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror mqueue/O_RDONLY.c -o mqueue/O_RDONLY -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+mqueue/O_RDONLY.c:4:2: error: #error "O_RDONLY is not defined"

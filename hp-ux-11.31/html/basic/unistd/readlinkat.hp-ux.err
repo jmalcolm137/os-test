@@ -1,0 +1,16 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/readlinkat.c -o unistd/readlinkat -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from unistd/readlinkat.c:3:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+unistd/readlinkat.c: In function 'main':
+unistd/readlinkat.c:53: error: 'O_DIRECTORY' undeclared (first use in this function)
+unistd/readlinkat.c:53: error: (Each undeclared identifier is reported only once
+unistd/readlinkat.c:53: error: for each function it appears in.)
+unistd/readlinkat.c:56: error: implicit declaration of function 'symlinkat'
+unistd/readlinkat.c:63: error: implicit declaration of function 'readlinkat'
+unistd/readlinkat.c:67: error: implicit declaration of function 'unlinkat'

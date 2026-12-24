@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration string/strxfrm_l.c -o string/strxfrm_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+string/strxfrm_l.c: In function 'main':
+string/strxfrm_l.c:10: error: 'locale_t' undeclared (first use in this function)
+string/strxfrm_l.c:10: error: (Each undeclared identifier is reported only once
+string/strxfrm_l.c:10: error: for each function it appears in.)
+string/strxfrm_l.c:10: error: syntax error before 'locale'
+string/strxfrm_l.c:11: error: 'locale' undeclared (first use in this function)
+string/strxfrm_l.c:17: error: implicit declaration of function 'strxfrm_l'
+string/strxfrm_l.c:22: error: implicit declaration of function 'strcoll_l'

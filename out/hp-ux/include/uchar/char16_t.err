@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror uchar/char16_t.c -o uchar/char16_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+uchar/char16_t.c:1:19: error: uchar.h: No such file or directory
+uchar/char16_t.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+uchar/char16_t.c:2: warning: type defaults to 'int' in declaration of 'foo'
+uchar/char16_t.c:2: warning: data definition has no type or storage class

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror string/memmem.c -o string/memmem -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+string/memmem.c:5: error: 'memmem' undeclared here (not in a function)

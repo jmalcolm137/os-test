@@ -1,0 +1,36 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration time/ctime.c -o time/ctime -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from time/ctime.c:4:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from time/ctime.c:4:
+/usr/include/sys/_time.h:111: error: syntax error before 'struct'
+/usr/include/sys/_time.h:116: error: syntax error before 'struct'
+/usr/include/sys/_time.h:121: error: syntax error before 'const'
+/usr/include/sys/_time.h:131: error: syntax error before 'struct'
+/usr/include/sys/_time.h:147: error: syntax error before 'struct'
+/usr/include/sys/_time.h:152: error: syntax error before 'int'
+In file included from /usr/include/sys/_time.h:168,
+                 from /usr/include/time.h:12,
+                 from time/ctime.c:4:
+/usr/include/sys/_timeval.h:33: error: syntax error before 'suseconds_t'
+In file included from /usr/include/time.h:12,
+                 from time/ctime.c:4:
+/usr/include/sys/_time.h:173: error: syntax error before 'int'
+In file included from /usr/include/time.h:15,
+                 from time/ctime.c:4:
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:116: error: syntax error before 'struct'
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:190: error: field 'it_interval' has incomplete type
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:191: error: field 'it_value' has incomplete type
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:657: error: array type has incomplete element type
+In file included from time/ctime.c:4:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from time/../basic.h:1,
+                 from time/ctime.c:6:
+/usr/include/errno.h:21: error: syntax error before 'extern'
+In file included from /usr/include/sys/wait.h:101,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/stdlib.h:399,
+                 from time/../basic.h:4,
+                 from time/ctime.c:6:
+/usr/include/sys/resource.h:106: error: field 'ru_utime' has incomplete type
+/usr/include/sys/resource.h:107: error: field 'ru_stime' has incomplete type

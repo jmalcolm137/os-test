@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/fexecve.c -o unistd/fexecve -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/fexecve.c:5: error: 'fexecve' undeclared here (not in a function)

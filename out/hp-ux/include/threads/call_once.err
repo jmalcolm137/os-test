@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/call_once.c -o threads/call_once -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/call_once.c:1:21: error: threads.h: No such file or directory
+threads/call_once.c:5: error: syntax error before '*' token
+threads/call_once.c:5: error: syntax error before ')' token

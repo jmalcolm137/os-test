@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/seteuid.c -o unistd/seteuid -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/seteuid.c:5: error: 'seteuid' undeclared here (not in a function)

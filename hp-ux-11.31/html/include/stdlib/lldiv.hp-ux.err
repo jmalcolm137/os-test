@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/lldiv.c -o stdlib/lldiv -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/lldiv.c:5: error: syntax error before '*' token
+cc1: warnings being treated as errors
+stdlib/lldiv.c:5: warning: type defaults to 'int' in declaration of 'lldiv_t'
+stdlib/lldiv.c:5: error: 'lldiv_t' declared as function returning a function
+stdlib/lldiv.c:5: error: function 'lldiv_t' is initialized like a variable
+stdlib/lldiv.c:5: error: 'lldiv' undeclared here (not in a function)
+stdlib/lldiv.c:5: warning: data definition has no type or storage class

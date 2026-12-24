@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/lldiv_t-rem.c -o stdlib/lldiv_t-rem -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/lldiv_t-rem.c:2: error: syntax error before '*' token
+stdlib/lldiv_t-rem.c: In function 'foo':
+stdlib/lldiv_t-rem.c:4: error: 'bar' undeclared (first use in this function)
+stdlib/lldiv_t-rem.c:4: error: (Each undeclared identifier is reported only once
+stdlib/lldiv_t-rem.c:4: error: for each function it appears in.)

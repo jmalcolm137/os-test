@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/clogf.c -o complex/clogf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/clogf.c:4:21: error: complex.h: No such file or directory
+complex/clogf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/clogf.c:22: error: syntax error before 'input1'
+complex/clogf.c: In function 'test':
+complex/clogf.c:24: error: syntax error before 'output'
+complex/clogf.c:25: error: 'flags' undeclared (first use in this function)
+complex/clogf.c:25: error: (Each undeclared identifier is reported only once
+complex/clogf.c:25: error: for each function it appears in.)
+complex/clogf.c:27: error: implicit declaration of function 'crealf'
+complex/clogf.c:27: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/clogf.c:27: error: 'output' undeclared (first use in this function)
+complex/clogf.c:29: error: 'lower' undeclared (first use in this function)
+complex/clogf.c:30: error: 'expected' undeclared (first use in this function)
+complex/clogf.c:31: error: 'upper' undeclared (first use in this function)
+complex/clogf.c:40: error: 'variant' undeclared (first use in this function)
+complex/clogf.c:40: error: 'input1' undeclared (first use in this function)
+complex/clogf.c:40: error: implicit declaration of function 'cimagf'
+complex/clogf.c:40: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/clogf.c:46: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/clogf.c: In function 'main':
+complex/clogf.c:70: error: implicit declaration of function 'CMPLXF'
+complex/clogf.c:72: error: implicit declaration of function 'nanf'
+complex/clogf.c:73: error: implicit declaration of function 'strtof'

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/log1pl.c -o math/log1pl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/log1pl.c:5: error: 'log1pl' undeclared here (not in a function)

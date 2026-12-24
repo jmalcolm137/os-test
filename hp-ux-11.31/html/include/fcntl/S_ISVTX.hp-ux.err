@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/S_ISVTX.c -o fcntl/S_ISVTX -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/S_ISVTX.c:9:2: error: #error "S_ISVTX is not defined"

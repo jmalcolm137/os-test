@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/creall.c -o complex/creall -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/creall.c:1:21: error: complex.h: No such file or directory
+complex/creall.c:5: error: 'creall' undeclared here (not in a function)

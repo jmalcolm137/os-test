@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/fabsl.c -o math/fabsl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/fabsl.c:5: error: 'fabsl' undeclared here (not in a function)

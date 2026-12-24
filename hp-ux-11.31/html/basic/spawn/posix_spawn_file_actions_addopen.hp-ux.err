@@ -1,0 +1,27 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawn_file_actions_addopen.c -o spawn/posix_spawn_file_actions_addopen -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from spawn/posix_spawn_file_actions_addopen.c:4:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+spawn/posix_spawn_file_actions_addopen.c:8:19: error: spawn.h: No such file or directory
+spawn/posix_spawn_file_actions_addopen.c: In function 'main':
+spawn/posix_spawn_file_actions_addopen.c:28: error: storage size of 'st0' isn't known
+spawn/posix_spawn_file_actions_addopen.c:28: error: storage size of 'st3' isn't known
+spawn/posix_spawn_file_actions_addopen.c:28: error: storage size of 'st4' isn't known
+spawn/posix_spawn_file_actions_addopen.c:28: warning: unused variable 'st4'
+spawn/posix_spawn_file_actions_addopen.c:28: warning: unused variable 'st3'
+spawn/posix_spawn_file_actions_addopen.c:28: warning: unused variable 'st0'
+spawn/posix_spawn_file_actions_addopen.c:45: error: 'posix_spawn_file_actions_t' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addopen.c:45: error: (Each undeclared identifier is reported only once
+spawn/posix_spawn_file_actions_addopen.c:45: error: for each function it appears in.)
+spawn/posix_spawn_file_actions_addopen.c:45: error: syntax error before 'actions'
+spawn/posix_spawn_file_actions_addopen.c:46: error: implicit declaration of function 'posix_spawn_file_actions_init'
+spawn/posix_spawn_file_actions_addopen.c:46: error: 'actions' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addopen.c:49: error: implicit declaration of function 'posix_spawn_file_actions_addopen'
+spawn/posix_spawn_file_actions_addopen.c:65: error: 'O_CLOEXEC' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_addopen.c:74: error: implicit declaration of function 'posix_spawn'
+spawn/posix_spawn_file_actions_addopen.c:83: error: implicit declaration of function 'strsignal'

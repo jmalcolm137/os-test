@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdio/vsscanf.c -o stdio/vsscanf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdio/vsscanf.c:5: error: syntax error before 'va_list'

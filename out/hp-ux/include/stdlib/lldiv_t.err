@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/lldiv_t.c -o stdlib/lldiv_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/lldiv_t.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+stdlib/lldiv_t.c:2: warning: type defaults to 'int' in declaration of 'foo'
+stdlib/lldiv_t.c:2: warning: data definition has no type or storage class

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_SC_TIMEOUTS.c -o unistd/_SC_TIMEOUTS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_SC_TIMEOUTS.c:2: error: '_SC_TIMEOUTS' undeclared here (not in a function)

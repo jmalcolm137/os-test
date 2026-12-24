@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawnattr_setsigmask.c -o spawn/posix_spawnattr_setsigmask -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawnattr_setsigmask.c:6:19: error: spawn.h: No such file or directory
+spawn/posix_spawnattr_setsigmask.c: In function 'main':
+spawn/posix_spawnattr_setsigmask.c:31: error: 'posix_spawnattr_t' undeclared (first use in this function)
+spawn/posix_spawnattr_setsigmask.c:31: error: (Each undeclared identifier is reported only once
+spawn/posix_spawnattr_setsigmask.c:31: error: for each function it appears in.)
+spawn/posix_spawnattr_setsigmask.c:31: error: syntax error before 'attr'
+spawn/posix_spawnattr_setsigmask.c:32: error: implicit declaration of function 'posix_spawnattr_init'
+spawn/posix_spawnattr_setsigmask.c:32: error: 'attr' undeclared (first use in this function)
+spawn/posix_spawnattr_setsigmask.c:34: error: implicit declaration of function 'posix_spawnattr_setflags'
+spawn/posix_spawnattr_setsigmask.c:34: error: 'POSIX_SPAWN_SETSIGMASK' undeclared (first use in this function)
+spawn/posix_spawnattr_setsigmask.c:39: error: implicit declaration of function 'posix_spawnattr_setsigmask'
+spawn/posix_spawnattr_setsigmask.c:52: error: implicit declaration of function 'posix_spawn'
+spawn/posix_spawnattr_setsigmask.c:60: error: implicit declaration of function 'strsignal'

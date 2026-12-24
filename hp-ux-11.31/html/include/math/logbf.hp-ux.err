@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/logbf.c -o math/logbf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/logbf.c:5: error: 'logbf' undeclared here (not in a function)

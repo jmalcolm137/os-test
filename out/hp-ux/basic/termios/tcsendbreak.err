@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration termios/tcsendbreak.c -o termios/tcsendbreak -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+termios/tcsendbreak.c: In function 'main':
+termios/tcsendbreak.c:15: error: implicit declaration of function 'posix_openpt'
+termios/tcsendbreak.c:51: error: implicit declaration of function 'strsignal'

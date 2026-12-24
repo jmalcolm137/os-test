@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/F_OFD_GETLK.c -o fcntl/F_OFD_GETLK -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/F_OFD_GETLK.c:3:2: error: #error "F_OFD_GETLK is not defined"

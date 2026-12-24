@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_POSIX_THREAD_CPUTIME.c -o unistd/_POSIX_THREAD_CPUTIME -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_POSIX_THREAD_CPUTIME.c:4:2: error: #error "_POSIX_THREAD_CPUTIME is not defined"

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/F_OWNER_PID.c -o fcntl/F_OWNER_PID -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/F_OWNER_PID.c:2: error: 'F_OWNER_PID' undeclared here (not in a function)

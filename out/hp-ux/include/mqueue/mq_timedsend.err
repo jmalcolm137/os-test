@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror mqueue/mq_timedsend.c -o mqueue/mq_timedsend -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+mqueue/mq_timedsend.c:6: error: 'mq_timedsend' undeclared here (not in a function)

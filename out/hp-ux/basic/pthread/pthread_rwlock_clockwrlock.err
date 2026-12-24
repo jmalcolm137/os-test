@@ -1,0 +1,99 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration pthread/pthread_rwlock_clockwrlock.c -o pthread/pthread_rwlock_clockwrlock -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/_time.h:111: error: syntax error before 'struct'
+/usr/include/sys/_time.h:116: error: syntax error before 'struct'
+/usr/include/sys/_time.h:121: error: syntax error before 'const'
+/usr/include/sys/_time.h:131: error: syntax error before 'struct'
+/usr/include/sys/_time.h:147: error: syntax error before 'struct'
+/usr/include/sys/_time.h:152: error: syntax error before 'int'
+In file included from /usr/include/sys/_time.h:168,
+                 from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/_timeval.h:33: error: syntax error before 'suseconds_t'
+In file included from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/_time.h:173: error: syntax error before 'int'
+In file included from /usr/include/time.h:15,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:116: error: syntax error before 'struct'
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:190: error: field 'it_interval' has incomplete type
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:191: error: field 'it_value' has incomplete type
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/sys/time.h:657: error: array type has incomplete element type
+In file included from /usr/include/pthread.h:13,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from /usr/include/sys/signal.h:42,
+                 from /usr/include/sys/pthread.h:41,
+                 from /usr/include/pthread.h:16,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/siginfo.h:110: error: syntax error before 'typedef'
+In file included from /usr/include/pthread.h:16,
+                 from pthread/pthread_rwlock_clockwrlock.c:3:
+/usr/include/sys/pthread.h:695: error: syntax error before '*' token
+/usr/include/sys/pthread.h:695: error: syntax error before ')' token
+/usr/include/sys/pthread.h:899: error: syntax error before '*' token
+/usr/include/sys/pthread.h:900: error: syntax error before '*' token
+/usr/include/sys/pthread.h:901: error: syntax error before '*' token
+/usr/include/sys/pthread.h:903: error: syntax error before '*' token
+/usr/include/sys/pthread.h:904: error: syntax error before '*' token
+/usr/include/sys/pthread.h:906: error: syntax error before '*' token
+/usr/include/sys/pthread.h:907: error: syntax error before '*' token
+/usr/include/sys/pthread.h:909: error: syntax error before '*' token
+/usr/include/sys/pthread.h:910: error: syntax error before '*' token
+/usr/include/sys/pthread.h:911: error: syntax error before '*' token
+/usr/include/sys/pthread.h:912: error: syntax error before '*' token
+/usr/include/sys/pthread.h:914: error: syntax error before '*' token
+/usr/include/sys/pthread.h:941: error: syntax error before '*' token
+/usr/include/sys/pthread.h:943: error: syntax error before '*' token
+/usr/include/sys/pthread.h:944: error: syntax error before '*' token
+/usr/include/sys/pthread.h:945: error: syntax error before '*' token
+/usr/include/sys/pthread.h:946: error: syntax error before '*' token
+/usr/include/sys/pthread.h:947: error: syntax error before '*' token
+/usr/include/sys/pthread.h:948: error: syntax error before '*' token
+/usr/include/sys/pthread.h:971: error: syntax error before '*' token
+/usr/include/sys/pthread.h:972: error: syntax error before '*' token
+/usr/include/sys/pthread.h:973: error: syntax error before '*' token
+/usr/include/sys/pthread.h:974: error: syntax error before '*' token
+/usr/include/sys/pthread.h:985: error: syntax error before '*' token
+/usr/include/sys/pthread.h:986: error: syntax error before '*' token
+/usr/include/sys/pthread.h:988: error: syntax error before '*' token
+/usr/include/sys/pthread.h:989: error: syntax error before '*' token
+/usr/include/sys/pthread.h:990: error: syntax error before '*' token
+/usr/include/sys/pthread.h:992: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1012: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1013: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1014: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1015: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1033: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1035: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1036: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1037: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1038: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1039: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1040: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1059: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1059: error: syntax error before ')' token
+/usr/include/sys/pthread.h:1062: error: syntax error before 'const'
+In file included from /usr/include/sys/wait.h:101,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/stdlib.h:399,
+                 from pthread/../basic.h:4,
+                 from pthread/pthread_rwlock_clockwrlock.c:6:
+/usr/include/sys/resource.h:106: error: field 'ru_utime' has incomplete type
+/usr/include/sys/resource.h:107: error: field 'ru_stime' has incomplete type
+pthread/pthread_rwlock_clockwrlock.c: In function 'main':
+pthread/pthread_rwlock_clockwrlock.c:10: error: 'pthread_rwlock_t' undeclared (first use in this function)
+pthread/pthread_rwlock_clockwrlock.c:10: error: (Each undeclared identifier is reported only once
+pthread/pthread_rwlock_clockwrlock.c:10: error: for each function it appears in.)
+pthread/pthread_rwlock_clockwrlock.c:10: error: syntax error before 'rwlock'
+pthread/pthread_rwlock_clockwrlock.c:11: error: 'rwlock' undeclared (first use in this function)
+pthread/pthread_rwlock_clockwrlock.c:14: error: 'CLOCK_MONOTONIC' undeclared (first use in this function)
+pthread/pthread_rwlock_clockwrlock.c:16: error: implicit declaration of function 'pthread_rwlock_clockwrlock'

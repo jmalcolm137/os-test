@@ -1,0 +1,18 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_socket/struct-msghdr-msg_name.c -o sys_socket/struct-msghdr-msg_name -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+In file included from sys_socket/struct-msghdr-msg_name.c:1:
+/usr/include/sys/socket.h:303: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:307: error: syntax error before 'msg_controllen'
+/usr/include/sys/socket.h:309: error: syntax error before '}' token
+/usr/include/sys/socket.h:380: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:384: error: syntax error before '}' token
+/usr/include/sys/socket.h:447: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:448: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:449: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:450: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:451: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:452: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:455: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:460: error: syntax error before 'socklen_t'
+/usr/include/sys/socket.h:462: error: syntax error before 'socklen_t'
+sys_socket/struct-msghdr-msg_name.c: In function 'foo':
+sys_socket/struct-msghdr-msg_name.c:4: error: dereferencing pointer to incomplete type

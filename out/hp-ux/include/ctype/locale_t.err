@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror ctype/locale_t.c -o ctype/locale_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+ctype/locale_t.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+ctype/locale_t.c:2: warning: type defaults to 'int' in declaration of 'foo'
+ctype/locale_t.c:2: warning: data definition has no type or storage class

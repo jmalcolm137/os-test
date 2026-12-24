@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/lldiv.c -o stdlib/lldiv -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/lldiv.c: In function 'main':
+stdlib/lldiv.c:11: error: 'lldiv_t' undeclared (first use in this function)
+stdlib/lldiv.c:11: error: (Each undeclared identifier is reported only once
+stdlib/lldiv.c:11: error: for each function it appears in.)
+stdlib/lldiv.c:11: error: syntax error before 'result'
+stdlib/lldiv.c:14: error: 'result' undeclared (first use in this function)

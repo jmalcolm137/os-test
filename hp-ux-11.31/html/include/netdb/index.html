@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; netdb</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="netdb"><a href="#netdb">netdb</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="AI_ADDRCONFIG"><a href="#AI_ADDRCONFIG">§</a> <a href="AI_ADDRCONFIG.c">AI_ADDRCONFIG</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_ADDRCONFIG.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_ALL"><a href="#AI_ALL">§</a> <a href="AI_ALL.c">AI_ALL</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_ALL.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_CANONNAME"><a href="#AI_CANONNAME">§</a> <a href="AI_CANONNAME.c">AI_CANONNAME</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_CANONNAME.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_NUMERICHOST"><a href="#AI_NUMERICHOST">§</a> <a href="AI_NUMERICHOST.c">AI_NUMERICHOST</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_NUMERICHOST.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_NUMERICSERV"><a href="#AI_NUMERICSERV">§</a> <a href="AI_NUMERICSERV.c">AI_NUMERICSERV</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_NUMERICSERV.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_PASSIVE"><a href="#AI_PASSIVE">§</a> <a href="AI_PASSIVE.c">AI_PASSIVE</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_PASSIVE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="AI_V4MAPPED"><a href="#AI_V4MAPPED">§</a> <a href="AI_V4MAPPED.c">AI_V4MAPPED</a></th>
+            <td class="compile_error">hp-ux: <a href="AI_V4MAPPED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_AGAIN"><a href="#EAI_AGAIN">§</a> <a href="EAI_AGAIN.c">EAI_AGAIN</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_AGAIN.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_BADFLAGS"><a href="#EAI_BADFLAGS">§</a> <a href="EAI_BADFLAGS.c">EAI_BADFLAGS</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_BADFLAGS.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_FAIL"><a href="#EAI_FAIL">§</a> <a href="EAI_FAIL.c">EAI_FAIL</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_FAIL.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_FAMILY"><a href="#EAI_FAMILY">§</a> <a href="EAI_FAMILY.c">EAI_FAMILY</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_FAMILY.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_MEMORY"><a href="#EAI_MEMORY">§</a> <a href="EAI_MEMORY.c">EAI_MEMORY</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_MEMORY.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_NONAME"><a href="#EAI_NONAME">§</a> <a href="EAI_NONAME.c">EAI_NONAME</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_NONAME.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_OVERFLOW"><a href="#EAI_OVERFLOW">§</a> <a href="EAI_OVERFLOW.c">EAI_OVERFLOW</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_OVERFLOW.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_SERVICE"><a href="#EAI_SERVICE">§</a> <a href="EAI_SERVICE.c">EAI_SERVICE</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_SERVICE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_SOCKTYPE"><a href="#EAI_SOCKTYPE">§</a> <a href="EAI_SOCKTYPE.c">EAI_SOCKTYPE</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_SOCKTYPE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="EAI_SYSTEM"><a href="#EAI_SYSTEM">§</a> <a href="EAI_SYSTEM.c">EAI_SYSTEM</a></th>
+            <td class="compile_error">hp-ux: <a href="EAI_SYSTEM.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="IPPORT_RESERVED"><a href="#IPPORT_RESERVED">§</a> <a href="IPPORT_RESERVED.c">IPPORT_RESERVED</a></th>
+            <td class="compile_error">hp-ux: <a href="IPPORT_RESERVED.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_DGRAM"><a href="#NI_DGRAM">§</a> <a href="NI_DGRAM.c">NI_DGRAM</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_DGRAM.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_NAMEREQD"><a href="#NI_NAMEREQD">§</a> <a href="NI_NAMEREQD.c">NI_NAMEREQD</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_NAMEREQD.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_NOFQDN"><a href="#NI_NOFQDN">§</a> <a href="NI_NOFQDN.c">NI_NOFQDN</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_NOFQDN.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_NUMERICHOST"><a href="#NI_NUMERICHOST">§</a> <a href="NI_NUMERICHOST.c">NI_NUMERICHOST</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_NUMERICHOST.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_NUMERICSCOPE"><a href="#NI_NUMERICSCOPE">§</a> <a href="NI_NUMERICSCOPE.c">NI_NUMERICSCOPE</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_NUMERICSCOPE.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="NI_NUMERICSERV"><a href="#NI_NUMERICSERV">§</a> <a href="NI_NUMERICSERV.c">NI_NUMERICSERV</a></th>
+            <td class="compile_error">hp-ux: <a href="NI_NUMERICSERV.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="endhostent"><a href="#endhostent">§</a> <a href="endhostent.c">endhostent</a></th>
+            <td class="compile_error">hp-ux: <a href="endhostent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="endnetent"><a href="#endnetent">§</a> <a href="endnetent.c">endnetent</a></th>
+            <td class="compile_error">hp-ux: <a href="endnetent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="endprotoent"><a href="#endprotoent">§</a> <a href="endprotoent.c">endprotoent</a></th>
+            <td class="compile_error">hp-ux: <a href="endprotoent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="endservent"><a href="#endservent">§</a> <a href="endservent.c">endservent</a></th>
+            <td class="compile_error">hp-ux: <a href="endservent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="freeaddrinfo"><a href="#freeaddrinfo">§</a> <a href="freeaddrinfo.c">freeaddrinfo</a></th>
+            <td class="compile_error">hp-ux: <a href="freeaddrinfo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="gai_strerror"><a href="#gai_strerror">§</a> <a href="gai_strerror.c">gai_strerror</a></th>
+            <td class="compile_error">hp-ux: <a href="gai_strerror.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getaddrinfo"><a href="#getaddrinfo">§</a> <a href="getaddrinfo.c">getaddrinfo</a></th>
+            <td class="compile_error">hp-ux: <a href="getaddrinfo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="gethostent"><a href="#gethostent">§</a> <a href="gethostent.c">gethostent</a></th>
+            <td class="compile_error">hp-ux: <a href="gethostent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getnameinfo"><a href="#getnameinfo">§</a> <a href="getnameinfo.c">getnameinfo</a></th>
+            <td class="compile_error">hp-ux: <a href="getnameinfo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getnetbyaddr"><a href="#getnetbyaddr">§</a> <a href="getnetbyaddr.c">getnetbyaddr</a></th>
+            <td class="compile_error">hp-ux: <a href="getnetbyaddr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getnetbyname"><a href="#getnetbyname">§</a> <a href="getnetbyname.c">getnetbyname</a></th>
+            <td class="compile_error">hp-ux: <a href="getnetbyname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getnetent"><a href="#getnetent">§</a> <a href="getnetent.c">getnetent</a></th>
+            <td class="compile_error">hp-ux: <a href="getnetent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getprotobyname"><a href="#getprotobyname">§</a> <a href="getprotobyname.c">getprotobyname</a></th>
+            <td class="compile_error">hp-ux: <a href="getprotobyname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getprotobynumber"><a href="#getprotobynumber">§</a> <a href="getprotobynumber.c">getprotobynumber</a></th>
+            <td class="compile_error">hp-ux: <a href="getprotobynumber.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getprotoent"><a href="#getprotoent">§</a> <a href="getprotoent.c">getprotoent</a></th>
+            <td class="compile_error">hp-ux: <a href="getprotoent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getservbyname"><a href="#getservbyname">§</a> <a href="getservbyname.c">getservbyname</a></th>
+            <td class="compile_error">hp-ux: <a href="getservbyname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getservbyport"><a href="#getservbyport">§</a> <a href="getservbyport.c">getservbyport</a></th>
+            <td class="compile_error">hp-ux: <a href="getservbyport.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="getservent"><a href="#getservent">§</a> <a href="getservent.c">getservent</a></th>
+            <td class="compile_error">hp-ux: <a href="getservent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sethostent"><a href="#sethostent">§</a> <a href="sethostent.c">sethostent</a></th>
+            <td class="compile_error">hp-ux: <a href="sethostent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setnetent"><a href="#setnetent">§</a> <a href="setnetent.c">setnetent</a></th>
+            <td class="compile_error">hp-ux: <a href="setnetent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setprotoent"><a href="#setprotoent">§</a> <a href="setprotoent.c">setprotoent</a></th>
+            <td class="compile_error">hp-ux: <a href="setprotoent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="setservent"><a href="#setservent">§</a> <a href="setservent.c">setservent</a></th>
+            <td class="compile_error">hp-ux: <a href="setservent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="socklen_t"><a href="#socklen_t">§</a> <a href="socklen_t.c">socklen_t</a></th>
+            <td class="compile_error">hp-ux: <a href="socklen_t.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo"><a href="#struct-addrinfo">§</a> <a href="struct-addrinfo.c">struct-addrinfo</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_addr"><a href="#struct-addrinfo-ai_addr">§</a> <a href="struct-addrinfo-ai_addr.c">struct-addrinfo-ai_addr</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_addr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_addrlen"><a href="#struct-addrinfo-ai_addrlen">§</a> <a href="struct-addrinfo-ai_addrlen.c">struct-addrinfo-ai_addrlen</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_addrlen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_canonname"><a href="#struct-addrinfo-ai_canonname">§</a> <a href="struct-addrinfo-ai_canonname.c">struct-addrinfo-ai_canonname</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_canonname.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_family"><a href="#struct-addrinfo-ai_family">§</a> <a href="struct-addrinfo-ai_family.c">struct-addrinfo-ai_family</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_family.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_flags"><a href="#struct-addrinfo-ai_flags">§</a> <a href="struct-addrinfo-ai_flags.c">struct-addrinfo-ai_flags</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_flags.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_next"><a href="#struct-addrinfo-ai_next">§</a> <a href="struct-addrinfo-ai_next.c">struct-addrinfo-ai_next</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_next.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_protocol"><a href="#struct-addrinfo-ai_protocol">§</a> <a href="struct-addrinfo-ai_protocol.c">struct-addrinfo-ai_protocol</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_protocol.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-addrinfo-ai_socktype"><a href="#struct-addrinfo-ai_socktype">§</a> <a href="struct-addrinfo-ai_socktype.c">struct-addrinfo-ai_socktype</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-addrinfo-ai_socktype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent"><a href="#struct-hostent">§</a> <a href="struct-hostent.c">struct-hostent</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent-h_addr_list"><a href="#struct-hostent-h_addr_list">§</a> <a href="struct-hostent-h_addr_list.c">struct-hostent-h_addr_list</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent-h_addr_list.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent-h_addrtype"><a href="#struct-hostent-h_addrtype">§</a> <a href="struct-hostent-h_addrtype.c">struct-hostent-h_addrtype</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent-h_addrtype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent-h_aliases"><a href="#struct-hostent-h_aliases">§</a> <a href="struct-hostent-h_aliases.c">struct-hostent-h_aliases</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent-h_aliases.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent-h_length"><a href="#struct-hostent-h_length">§</a> <a href="struct-hostent-h_length.c">struct-hostent-h_length</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent-h_length.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-hostent-h_name"><a href="#struct-hostent-h_name">§</a> <a href="struct-hostent-h_name.c">struct-hostent-h_name</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-hostent-h_name.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-netent"><a href="#struct-netent">§</a> <a href="struct-netent.c">struct-netent</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-netent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-netent-n_addrtype"><a href="#struct-netent-n_addrtype">§</a> <a href="struct-netent-n_addrtype.c">struct-netent-n_addrtype</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-netent-n_addrtype.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-netent-n_aliases"><a href="#struct-netent-n_aliases">§</a> <a href="struct-netent-n_aliases.c">struct-netent-n_aliases</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-netent-n_aliases.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-netent-n_name"><a href="#struct-netent-n_name">§</a> <a href="struct-netent-n_name.c">struct-netent-n_name</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-netent-n_name.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-netent-n_net"><a href="#struct-netent-n_net">§</a> <a href="struct-netent-n_net.c">struct-netent-n_net</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-netent-n_net.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-protoent"><a href="#struct-protoent">§</a> <a href="struct-protoent.c">struct-protoent</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-protoent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-protoent-p_aliases"><a href="#struct-protoent-p_aliases">§</a> <a href="struct-protoent-p_aliases.c">struct-protoent-p_aliases</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-protoent-p_aliases.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-protoent-p_name"><a href="#struct-protoent-p_name">§</a> <a href="struct-protoent-p_name.c">struct-protoent-p_name</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-protoent-p_name.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-protoent-p_proto"><a href="#struct-protoent-p_proto">§</a> <a href="struct-protoent-p_proto.c">struct-protoent-p_proto</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-protoent-p_proto.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-servent"><a href="#struct-servent">§</a> <a href="struct-servent.c">struct-servent</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-servent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-servent-s_aliases"><a href="#struct-servent-s_aliases">§</a> <a href="struct-servent-s_aliases.c">struct-servent-s_aliases</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-servent-s_aliases.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-servent-s_name"><a href="#struct-servent-s_name">§</a> <a href="struct-servent-s_name.c">struct-servent-s_name</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-servent-s_name.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-servent-s_port"><a href="#struct-servent-s_port">§</a> <a href="struct-servent-s_port.c">struct-servent-s_port</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-servent-s_port.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="struct-servent-s_proto"><a href="#struct-servent-s_proto">§</a> <a href="struct-servent-s_proto.c">struct-servent-s_proto</a></th>
+            <td class="compile_error">hp-ux: <a href="struct-servent-s_proto.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="uint32_t"><a href="#uint32_t">§</a> <a href="uint32_t.c">uint32_t</a></th>
+            <td class="compile_error">hp-ux: <a href="uint32_t.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

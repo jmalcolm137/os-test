@@ -1,0 +1,7 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/fchownat.c -o unistd/fchownat -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/fchownat.c: In function 'main':
+unistd/fchownat.c:10: error: 'O_DIRECTORY' undeclared (first use in this function)
+unistd/fchownat.c:10: error: (Each undeclared identifier is reported only once
+unistd/fchownat.c:10: error: for each function it appears in.)
+unistd/fchownat.c:13: error: implicit declaration of function 'fchownat'
+unistd/fchownat.c:14: error: 'AT_SYMLINK_NOFOLLOW' undeclared (first use in this function)

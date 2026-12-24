@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/exp2l.c -o math/exp2l -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/exp2l.c:5: error: 'exp2l' undeclared here (not in a function)

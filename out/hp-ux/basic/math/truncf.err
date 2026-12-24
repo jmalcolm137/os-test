@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/truncf.c -o math/truncf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/truncf.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/truncf.c: In function 'test':
+math/truncf.c:35: error: void value not ignored as it ought to be
+math/truncf.c:37: error: implicit declaration of function 'truncf'
+math/truncf.c:37: warning: incompatible implicit declaration of built-in function 'truncf'
+math/truncf.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/truncf.c:41: error: (Each undeclared identifier is reported only once
+math/truncf.c:41: error: for each function it appears in.)
+math/truncf.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/truncf.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/truncf.c: In function 'main':
+math/truncf.c:75: error: implicit declaration of function 'nanf'
+math/truncf.c:76: error: implicit declaration of function 'strtof'

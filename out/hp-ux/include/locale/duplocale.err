@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror locale/duplocale.c -o locale/duplocale -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+locale/duplocale.c:5: error: syntax error before '*' token
+cc1: warnings being treated as errors
+locale/duplocale.c:5: warning: type defaults to 'int' in declaration of 'locale_t'
+locale/duplocale.c:5: warning: parameter names (without types) in function declaration
+locale/duplocale.c:5: error: 'locale_t' declared as function returning a function
+locale/duplocale.c:5: error: function 'locale_t' is initialized like a variable
+locale/duplocale.c:5: error: 'duplocale' undeclared here (not in a function)
+locale/duplocale.c:5: warning: data definition has no type or storage class

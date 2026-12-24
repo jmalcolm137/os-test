@@ -1,0 +1,22 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/cabs.c -o complex/cabs -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/cabs.c:4:21: error: complex.h: No such file or directory
+complex/cabs.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/cabs.c:22: error: syntax error before 'input1'
+complex/cabs.c: In function 'test':
+complex/cabs.c:24: error: implicit declaration of function 'cabs'
+complex/cabs.c:24: warning: incompatible implicit declaration of built-in function 'cabs'
+complex/cabs.c:24: error: 'input1' undeclared (first use in this function)
+complex/cabs.c:24: error: (Each undeclared identifier is reported only once
+complex/cabs.c:24: error: for each function it appears in.)
+complex/cabs.c:25: error: 'flags' undeclared (first use in this function)
+complex/cabs.c:27: error: 'expected' undeclared (first use in this function)
+complex/cabs.c:27: error: non-floating-point argument to function 'isnan'
+complex/cabs.c:29: error: 'lower' undeclared (first use in this function)
+complex/cabs.c:29: error: 'upper' undeclared (first use in this function)
+complex/cabs.c:35: error: 'variant' undeclared (first use in this function)
+complex/cabs.c:35: error: implicit declaration of function 'creal'
+complex/cabs.c:35: warning: incompatible implicit declaration of built-in function 'creal'
+complex/cabs.c:35: error: implicit declaration of function 'cimag'
+complex/cabs.c:35: warning: incompatible implicit declaration of built-in function 'cimag'
+complex/cabs.c: In function 'main':
+complex/cabs.c:46: error: implicit declaration of function 'CMPLX'

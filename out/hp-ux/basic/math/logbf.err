@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/logbf.c -o math/logbf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/logbf.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/logbf.c: In function 'test':
+math/logbf.c:35: error: void value not ignored as it ought to be
+math/logbf.c:37: error: implicit declaration of function 'logbf'
+math/logbf.c:37: warning: incompatible implicit declaration of built-in function 'logbf'
+math/logbf.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/logbf.c:41: error: (Each undeclared identifier is reported only once
+math/logbf.c:41: error: for each function it appears in.)
+math/logbf.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/logbf.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/logbf.c: In function 'main':
+math/logbf.c:75: error: implicit declaration of function 'nanf'
+math/logbf.c:76: error: implicit declaration of function 'strtof'

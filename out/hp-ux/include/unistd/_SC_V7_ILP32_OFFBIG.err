@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_SC_V7_ILP32_OFFBIG.c -o unistd/_SC_V7_ILP32_OFFBIG -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_SC_V7_ILP32_OFFBIG.c:3: error: '_SC_V7_ILP32_OFFBIG' undeclared here (not in a function)

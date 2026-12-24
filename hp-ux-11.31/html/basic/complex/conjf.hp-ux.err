@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/conjf.c -o complex/conjf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/conjf.c:4:21: error: complex.h: No such file or directory
+complex/conjf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/conjf.c:22: error: syntax error before 'input1'
+complex/conjf.c: In function 'test':
+complex/conjf.c:24: error: syntax error before 'output'
+complex/conjf.c:25: error: 'flags' undeclared (first use in this function)
+complex/conjf.c:25: error: (Each undeclared identifier is reported only once
+complex/conjf.c:25: error: for each function it appears in.)
+complex/conjf.c:27: error: implicit declaration of function 'crealf'
+complex/conjf.c:27: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/conjf.c:27: error: 'output' undeclared (first use in this function)
+complex/conjf.c:29: error: 'lower' undeclared (first use in this function)
+complex/conjf.c:30: error: 'expected' undeclared (first use in this function)
+complex/conjf.c:31: error: 'upper' undeclared (first use in this function)
+complex/conjf.c:40: error: 'variant' undeclared (first use in this function)
+complex/conjf.c:40: error: 'input1' undeclared (first use in this function)
+complex/conjf.c:40: error: implicit declaration of function 'cimagf'
+complex/conjf.c:40: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/conjf.c:46: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/conjf.c: In function 'main':
+complex/conjf.c:70: error: implicit declaration of function 'CMPLXF'
+complex/conjf.c:72: error: implicit declaration of function 'nanf'
+complex/conjf.c:73: error: implicit declaration of function 'strtof'

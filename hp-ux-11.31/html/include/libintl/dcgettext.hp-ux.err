@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror libintl/dcgettext.c -o libintl/dcgettext -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+libintl/dcgettext.c:1:21: error: libintl.h: No such file or directory
+libintl/dcgettext.c:5: error: 'dcgettext' undeclared here (not in a function)

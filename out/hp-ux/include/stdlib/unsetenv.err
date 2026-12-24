@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/unsetenv.c -o stdlib/unsetenv -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/unsetenv.c:5: error: 'unsetenv' undeclared here (not in a function)

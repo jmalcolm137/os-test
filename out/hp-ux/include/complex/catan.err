@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/catan.c -o complex/catan -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/catan.c:1:21: error: complex.h: No such file or directory
+complex/catan.c:5: error: syntax error before '*' token
+complex/catan.c:5: error: 'complex' declared as function returning a function
+complex/catan.c:5: error: function 'complex' is initialized like a variable
+complex/catan.c:5: error: 'catan' undeclared here (not in a function)

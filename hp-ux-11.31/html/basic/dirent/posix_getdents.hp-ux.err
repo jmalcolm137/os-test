@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration dirent/posix_getdents.c -o dirent/posix_getdents -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+dirent/posix_getdents.c: In function 'main':
+dirent/posix_getdents.c:14: error: 'O_DIRECTORY' undeclared (first use in this function)
+dirent/posix_getdents.c:14: error: (Each undeclared identifier is reported only once
+dirent/posix_getdents.c:14: error: for each function it appears in.)
+dirent/posix_getdents.c:20: error: invalid application of 'sizeof' to incomplete type 'struct posix_dent' 
+dirent/posix_getdents.c:26: error: implicit declaration of function 'posix_getdents'
+dirent/posix_getdents.c:32: error: dereferencing pointer to incomplete type
+dirent/posix_getdents.c:34: error: dereferencing pointer to incomplete type

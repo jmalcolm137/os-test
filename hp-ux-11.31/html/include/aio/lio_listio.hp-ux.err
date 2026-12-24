@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror aio/lio_listio.c -o aio/lio_listio -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+aio/lio_listio.c:5: error: static or type qualifiers in abstract declarator
+cc1: warnings being treated as errors
+aio/lio_listio.c:5: warning: initialization from incompatible pointer type

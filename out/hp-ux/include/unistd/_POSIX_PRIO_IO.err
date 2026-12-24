@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_POSIX_PRIO_IO.c -o unistd/_POSIX_PRIO_IO -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_POSIX_PRIO_IO.c:4:2: error: #error "_POSIX_PRIO_IO is not defined"

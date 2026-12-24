@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration libintl/dngettext.c -o libintl/dngettext -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+libintl/dngettext.c:3:21: error: libintl.h: No such file or directory
+libintl/dngettext.c: In function 'main':
+libintl/dngettext.c:16: error: implicit declaration of function 'dngettext'
+libintl/dngettext.c:16: warning: initialization makes pointer from integer without a cast
+libintl/dngettext.c:24: warning: initialization makes pointer from integer without a cast
+libintl/dngettext.c:32: warning: initialization makes pointer from integer without a cast
+libintl/dngettext.c:40: warning: initialization makes pointer from integer without a cast

@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration ctype/isdigit_l.c -o ctype/isdigit_l -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+ctype/isdigit_l.c: In function 'main':
+ctype/isdigit_l.c:10: error: 'locale_t' undeclared (first use in this function)
+ctype/isdigit_l.c:10: error: (Each undeclared identifier is reported only once
+ctype/isdigit_l.c:10: error: for each function it appears in.)
+ctype/isdigit_l.c:10: error: syntax error before 'locale'
+ctype/isdigit_l.c:11: error: 'locale' undeclared (first use in this function)
+ctype/isdigit_l.c:11: error: syntax error before numeric constant
+ctype/isdigit_l.c:15: error: implicit declaration of function 'isdigit_l'

@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration locale/newlocale.c -o locale/newlocale -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+locale/newlocale.c: In function 'main':
+locale/newlocale.c:9: error: 'locale_t' undeclared (first use in this function)
+locale/newlocale.c:9: error: (Each undeclared identifier is reported only once
+locale/newlocale.c:9: error: for each function it appears in.)
+locale/newlocale.c:9: error: syntax error before 'locale'
+locale/newlocale.c:10: error: 'locale' undeclared (first use in this function)
+locale/newlocale.c:10: error: syntax error before numeric constant

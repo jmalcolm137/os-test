@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/copysignl.c -o math/copysignl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/copysignl.c:5: error: 'copysignl' undeclared here (not in a function)

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror float/LDBL_TRUE_MIN.c -o float/LDBL_TRUE_MIN -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+float/LDBL_TRUE_MIN.c:3:2: error: #error "LDBL_TRUE_MIN is not defined"

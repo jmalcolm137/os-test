@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/aligned_alloc.c -o stdlib/aligned_alloc -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/aligned_alloc.c: In function 'main':
+stdlib/aligned_alloc.c:10: error: implicit declaration of function 'aligned_alloc'
+stdlib/aligned_alloc.c:10: warning: initialization makes pointer from integer without a cast

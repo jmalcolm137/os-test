@@ -1,0 +1,75 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration pthread/pthread_mutexattr_setpshared.c -o pthread/pthread_mutexattr_setpshared -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from /usr/include/pthread.h:13,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/sys/_time.h:173: error: syntax error before 'int'
+In file included from /usr/include/pthread.h:13,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/time.h:20: error: syntax error before '_BEGIN_EXT_CDECL'
+In file included from /usr/include/pthread.h:13,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from /usr/include/sys/pthread.h:48,
+                 from /usr/include/pthread.h:16,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/sys/sched.h:43: error: syntax error before 'struct'
+In file included from /usr/include/pthread.h:16,
+                 from pthread/pthread_mutexattr_setpshared.c:7:
+/usr/include/sys/pthread.h:695: error: syntax error before '*' token
+/usr/include/sys/pthread.h:695: error: syntax error before ')' token
+/usr/include/sys/pthread.h:899: error: syntax error before '*' token
+/usr/include/sys/pthread.h:900: error: syntax error before '*' token
+/usr/include/sys/pthread.h:901: error: syntax error before '*' token
+/usr/include/sys/pthread.h:903: error: syntax error before '*' token
+/usr/include/sys/pthread.h:904: error: syntax error before '*' token
+/usr/include/sys/pthread.h:906: error: syntax error before '*' token
+/usr/include/sys/pthread.h:907: error: syntax error before '*' token
+/usr/include/sys/pthread.h:909: error: syntax error before '*' token
+/usr/include/sys/pthread.h:910: error: syntax error before '*' token
+/usr/include/sys/pthread.h:911: error: syntax error before '*' token
+/usr/include/sys/pthread.h:912: error: syntax error before '*' token
+/usr/include/sys/pthread.h:914: error: syntax error before '*' token
+/usr/include/sys/pthread.h:941: error: syntax error before '*' token
+/usr/include/sys/pthread.h:943: error: syntax error before '*' token
+/usr/include/sys/pthread.h:944: error: syntax error before '*' token
+/usr/include/sys/pthread.h:945: error: syntax error before '*' token
+/usr/include/sys/pthread.h:946: error: syntax error before '*' token
+/usr/include/sys/pthread.h:947: error: syntax error before '*' token
+/usr/include/sys/pthread.h:948: error: syntax error before '*' token
+/usr/include/sys/pthread.h:971: error: syntax error before '*' token
+/usr/include/sys/pthread.h:972: error: syntax error before '*' token
+/usr/include/sys/pthread.h:973: error: syntax error before '*' token
+/usr/include/sys/pthread.h:974: error: syntax error before '*' token
+/usr/include/sys/pthread.h:985: error: syntax error before '*' token
+/usr/include/sys/pthread.h:986: error: syntax error before '*' token
+/usr/include/sys/pthread.h:988: error: syntax error before '*' token
+/usr/include/sys/pthread.h:989: error: syntax error before '*' token
+/usr/include/sys/pthread.h:990: error: syntax error before '*' token
+/usr/include/sys/pthread.h:992: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1012: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1013: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1014: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1015: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1033: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1035: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1036: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1037: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1038: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1039: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1040: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1059: error: syntax error before '*' token
+/usr/include/sys/pthread.h:1059: error: syntax error before ')' token
+/usr/include/sys/pthread.h:1062: error: syntax error before 'const'
+pthread/pthread_mutexattr_setpshared.c: In function 'main':
+pthread/pthread_mutexattr_setpshared.c:20: error: 'pthread_mutexattr_t' undeclared (first use in this function)
+pthread/pthread_mutexattr_setpshared.c:20: error: (Each undeclared identifier is reported only once
+pthread/pthread_mutexattr_setpshared.c:20: error: for each function it appears in.)
+pthread/pthread_mutexattr_setpshared.c:20: error: syntax error before 'attr'
+pthread/pthread_mutexattr_setpshared.c:21: error: 'attr' undeclared (first use in this function)
+pthread/pthread_mutexattr_setpshared.c:29: error: 'pthread_mutex_t' undeclared (first use in this function)
+pthread/pthread_mutexattr_setpshared.c:35: error: 'mutex' undeclared (first use in this function)
+pthread/pthread_mutexattr_setpshared.c:87: error: implicit declaration of function 'strsignal'

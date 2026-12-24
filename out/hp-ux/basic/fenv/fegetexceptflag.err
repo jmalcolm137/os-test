@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration fenv/fegetexceptflag.c -o fenv/fegetexceptflag -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+fenv/fegetexceptflag.c:7: warning: ignoring #pragma STDC FENV_ACCESS
+fenv/fegetexceptflag.c: In function 'main':
+fenv/fegetexceptflag.c:12: error: void value not ignored as it ought to be

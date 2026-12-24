@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/unsetenv.c -o stdlib/unsetenv -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/unsetenv.c: In function 'main':
+stdlib/unsetenv.c:9: error: implicit declaration of function 'setenv'
+stdlib/unsetenv.c:16: error: implicit declaration of function 'unsetenv'

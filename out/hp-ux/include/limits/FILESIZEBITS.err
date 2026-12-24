@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror limits/FILESIZEBITS.c -o limits/FILESIZEBITS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+limits/FILESIZEBITS.c:4:2: error: #error "FILESIZEBITS is not defined"

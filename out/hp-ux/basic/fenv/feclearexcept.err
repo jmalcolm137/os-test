@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration fenv/feclearexcept.c -o fenv/feclearexcept -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+fenv/feclearexcept.c:7: warning: ignoring #pragma STDC FENV_ACCESS
+fenv/feclearexcept.c: In function 'main':
+fenv/feclearexcept.c:23: warning: ignoring #pragma STDC FENV_ACCESS
+fenv/feclearexcept.c:27: error: void value not ignored as it ought to be
+fenv/feclearexcept.c:32: error: void value not ignored as it ought to be

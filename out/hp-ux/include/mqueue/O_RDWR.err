@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror mqueue/O_RDWR.c -o mqueue/O_RDWR -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+mqueue/O_RDWR.c:4:2: error: #error "O_RDWR is not defined"

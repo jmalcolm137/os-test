@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/M_EGAMMAl.c -o math/M_EGAMMAl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/M_EGAMMAl.c:8: error: 'M_EGAMMAl' undeclared here (not in a function)

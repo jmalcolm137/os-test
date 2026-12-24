@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/O_CLOEXEC.c -o fcntl/O_CLOEXEC -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/O_CLOEXEC.c:3:2: error: #error "O_CLOEXEC is not defined"

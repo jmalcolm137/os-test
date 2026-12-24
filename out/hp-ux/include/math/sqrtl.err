@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/sqrtl.c -o math/sqrtl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/sqrtl.c:5: error: 'sqrtl' undeclared here (not in a function)

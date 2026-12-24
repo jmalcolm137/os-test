@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/tss_get.c -o threads/tss_get -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/tss_get.c:1:21: error: threads.h: No such file or directory
+cc1: warnings being treated as errors
+threads/tss_get.c:5: warning: parameter names (without types) in function declaration
+threads/tss_get.c:5: error: 'tss_get' undeclared here (not in a function)

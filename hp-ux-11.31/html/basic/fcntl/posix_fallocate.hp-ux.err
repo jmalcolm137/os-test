@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration fcntl/posix_fallocate.c -o fcntl/posix_fallocate -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from fcntl/posix_fallocate.c:4:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+fcntl/posix_fallocate.c: In function 'main':
+fcntl/posix_fallocate.c:16: error: implicit declaration of function 'posix_fallocate'
+fcntl/posix_fallocate.c:18: error: storage size of 'st' isn't known
+fcntl/posix_fallocate.c:18: warning: unused variable 'st'

@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror locale/newlocale.c -o locale/newlocale -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+locale/newlocale.c:5: error: syntax error before '*' token
+locale/newlocale.c:5: error: syntax error before 'locale_t'
+cc1: warnings being treated as errors
+locale/newlocale.c:5: warning: type defaults to 'int' in declaration of 'locale_t'
+locale/newlocale.c:5: error: 'locale_t' declared as function returning a function
+locale/newlocale.c:5: error: function 'locale_t' is initialized like a variable
+locale/newlocale.c:5: error: 'newlocale' undeclared here (not in a function)
+locale/newlocale.c:5: warning: data definition has no type or storage class

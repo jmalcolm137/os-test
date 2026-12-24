@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; namespace</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="pollution">Namespace pollution</td>
+          <td class="missing_header">Missing header</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if all declarations in the
+         header are allowed per POSIX under the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros, and each declaration
+         had the correct type.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Namespace pollution.</b> A cell is <samp>pollution</samp> if the
+         header contained a declaration that is not allowed by the POSIX
+         standard under the effective feature macro, or if it had the wrong
+         type. Click the pollution link in the cell to see the rejected
+         declarations.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="namespace"><a href="#namespace">namespace</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="aio"><a href="#aio">§</a> <a href="aio.c">aio</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="arpa_inet"><a href="#arpa_inet">§</a> <a href="arpa_inet.c">arpa_inet</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="assert"><a href="#assert">§</a> <a href="assert.c">assert</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="complex"><a href="#complex">§</a> <a href="complex.c">complex</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="cpio"><a href="#cpio">§</a> <a href="cpio.c">cpio</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="ctype"><a href="#ctype">§</a> <a href="ctype.c">ctype</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="dirent"><a href="#dirent">§</a> <a href="dirent.c">dirent</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="dlfcn"><a href="#dlfcn">§</a> <a href="dlfcn.c">dlfcn</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="endian"><a href="#endian">§</a> <a href="endian.c">endian</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="errno"><a href="#errno">§</a> <a href="errno.c">errno</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fcntl"><a href="#fcntl">§</a> <a href="fcntl.c">fcntl</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fenv"><a href="#fenv">§</a> <a href="fenv.c">fenv</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="float"><a href="#float">§</a> <a href="float.c">float</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fnmatch"><a href="#fnmatch">§</a> <a href="fnmatch.c">fnmatch</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="glob"><a href="#glob">§</a> <a href="glob.c">glob</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="grp"><a href="#grp">§</a> <a href="grp.c">grp</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="iconv"><a href="#iconv">§</a> <a href="iconv.c">iconv</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="inttypes"><a href="#inttypes">§</a> <a href="inttypes.c">inttypes</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="iso646"><a href="#iso646">§</a> <a href="iso646.c">iso646</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="langinfo"><a href="#langinfo">§</a> <a href="langinfo.c">langinfo</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="libintl"><a href="#libintl">§</a> <a href="libintl.c">libintl</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="limits"><a href="#limits">§</a> <a href="limits.c">limits</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="locale"><a href="#locale">§</a> <a href="locale.c">locale</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="math"><a href="#math">§</a> <a href="math.c">math</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="monetary"><a href="#monetary">§</a> <a href="monetary.c">monetary</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="net_if"><a href="#net_if">§</a> <a href="net_if.c">net_if</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netdb"><a href="#netdb">§</a> <a href="netdb.c">netdb</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netinet_in"><a href="#netinet_in">§</a> <a href="netinet_in.c">netinet_in</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netinet_tcp"><a href="#netinet_tcp">§</a> <a href="netinet_tcp.c">netinet_tcp</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="nl_types"><a href="#nl_types">§</a> <a href="nl_types.c">nl_types</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="poll"><a href="#poll">§</a> <a href="poll.c">poll</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="pthread"><a href="#pthread">§</a> <a href="pthread.c">pthread</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="pwd"><a href="#pwd">§</a> <a href="pwd.c">pwd</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="regex"><a href="#regex">§</a> <a href="regex.c">regex</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sched"><a href="#sched">§</a> <a href="sched.c">sched</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="semaphore"><a href="#semaphore">§</a> <a href="semaphore.c">semaphore</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="setjmp"><a href="#setjmp">§</a> <a href="setjmp.c">setjmp</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="signal"><a href="#signal">§</a> <a href="signal.c">signal</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdalign"><a href="#stdalign">§</a> <a href="stdalign.c">stdalign</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdarg"><a href="#stdarg">§</a> <a href="stdarg.c">stdarg</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdatomic"><a href="#stdatomic">§</a> <a href="stdatomic.c">stdatomic</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdbool"><a href="#stdbool">§</a> <a href="stdbool.c">stdbool</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stddef"><a href="#stddef">§</a> <a href="stddef.c">stddef</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdint"><a href="#stdint">§</a> <a href="stdint.c">stdint</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdio"><a href="#stdio">§</a> <a href="stdio.c">stdio</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdlib"><a href="#stdlib">§</a> <a href="stdlib.c">stdlib</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdnoreturn"><a href="#stdnoreturn">§</a> <a href="stdnoreturn.c">stdnoreturn</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="string"><a href="#string">§</a> <a href="string.c">string</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="strings"><a href="#strings">§</a> <a href="strings.c">strings</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_mman"><a href="#sys_mman">§</a> <a href="sys_mman.c">sys_mman</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_resource"><a href="#sys_resource">§</a> <a href="sys_resource.c">sys_resource</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_select"><a href="#sys_select">§</a> <a href="sys_select.c">sys_select</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_socket"><a href="#sys_socket">§</a> <a href="sys_socket.c">sys_socket</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_stat"><a href="#sys_stat">§</a> <a href="sys_stat.c">sys_stat</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_statvfs"><a href="#sys_statvfs">§</a> <a href="sys_statvfs.c">sys_statvfs</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_times"><a href="#sys_times">§</a> <a href="sys_times.c">sys_times</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_types"><a href="#sys_types">§</a> <a href="sys_types.c">sys_types</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_un"><a href="#sys_un">§</a> <a href="sys_un.c">sys_un</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_utsname"><a href="#sys_utsname">§</a> <a href="sys_utsname.c">sys_utsname</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_wait"><a href="#sys_wait">§</a> <a href="sys_wait.c">sys_wait</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="tar"><a href="#tar">§</a> <a href="tar.c">tar</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="termios"><a href="#termios">§</a> <a href="termios.c">termios</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="tgmath"><a href="#tgmath">§</a> <a href="tgmath.c">tgmath</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="threads"><a href="#threads">§</a> <a href="threads.c">threads</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="time"><a href="#time">§</a> <a href="time.c">time</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="uchar"><a href="#uchar">§</a> <a href="uchar.c">uchar</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="unistd"><a href="#unistd">§</a> <a href="unistd.c">unistd</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wchar"><a href="#wchar">§</a> <a href="wchar.c">wchar</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wctype"><a href="#wctype">§</a> <a href="wctype.c">wctype</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wordexp"><a href="#wordexp">§</a> <a href="wordexp.c">wordexp</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="DC"><a href="#DC">Optional: DC</a></span><br>
+Device Control            </th>
+          </tr>
+          <tr>
+            <th id="devctl"><a href="#devctl">§</a> <a href="devctl.c">devctl</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MSG"><a href="#MSG">Optional: MSG</a></span><br>
+Message Passing            </th>
+          </tr>
+          <tr>
+            <th id="mqueue"><a href="#mqueue">§</a> <a href="mqueue.c">mqueue</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SPN"><a href="#SPN">Optional: SPN</a></span><br>
+Spawn            </th>
+          </tr>
+          <tr>
+            <th id="spawn"><a href="#spawn">§</a> <a href="spawn.c">spawn</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="aio-xsi"><a href="#aio-xsi">§</a> <a href="aio-xsi.c">aio-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="arpa_inet-xsi"><a href="#arpa_inet-xsi">§</a> <a href="arpa_inet-xsi.c">arpa_inet-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="assert-xsi"><a href="#assert-xsi">§</a> <a href="assert-xsi.c">assert-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="complex-xsi"><a href="#complex-xsi">§</a> <a href="complex-xsi.c">complex-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="cpio-xsi"><a href="#cpio-xsi">§</a> <a href="cpio-xsi.c">cpio-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="ctype-xsi"><a href="#ctype-xsi">§</a> <a href="ctype-xsi.c">ctype-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="devctl-xsi"><a href="#devctl-xsi">§</a> <a href="devctl-xsi.c">devctl-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="dirent-xsi"><a href="#dirent-xsi">§</a> <a href="dirent-xsi.c">dirent-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="dlfcn-xsi"><a href="#dlfcn-xsi">§</a> <a href="dlfcn-xsi.c">dlfcn-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="endian-xsi"><a href="#endian-xsi">§</a> <a href="endian-xsi.c">endian-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="errno-xsi"><a href="#errno-xsi">§</a> <a href="errno-xsi.c">errno-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fcntl-xsi"><a href="#fcntl-xsi">§</a> <a href="fcntl-xsi.c">fcntl-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fenv-xsi"><a href="#fenv-xsi">§</a> <a href="fenv-xsi.c">fenv-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="float-xsi"><a href="#float-xsi">§</a> <a href="float-xsi.c">float-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fmtmsg-xsi"><a href="#fmtmsg-xsi">§</a> <a href="fmtmsg-xsi.c">fmtmsg-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="fnmatch-xsi"><a href="#fnmatch-xsi">§</a> <a href="fnmatch-xsi.c">fnmatch-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="ftw-xsi"><a href="#ftw-xsi">§</a> <a href="ftw-xsi.c">ftw-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="glob-xsi"><a href="#glob-xsi">§</a> <a href="glob-xsi.c">glob-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="grp-xsi"><a href="#grp-xsi">§</a> <a href="grp-xsi.c">grp-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="iconv-xsi"><a href="#iconv-xsi">§</a> <a href="iconv-xsi.c">iconv-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="inttypes-xsi"><a href="#inttypes-xsi">§</a> <a href="inttypes-xsi.c">inttypes-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="iso646-xsi"><a href="#iso646-xsi">§</a> <a href="iso646-xsi.c">iso646-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="langinfo-xsi"><a href="#langinfo-xsi">§</a> <a href="langinfo-xsi.c">langinfo-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="libgen-xsi"><a href="#libgen-xsi">§</a> <a href="libgen-xsi.c">libgen-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="libintl-xsi"><a href="#libintl-xsi">§</a> <a href="libintl-xsi.c">libintl-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="limits-xsi"><a href="#limits-xsi">§</a> <a href="limits-xsi.c">limits-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="locale-xsi"><a href="#locale-xsi">§</a> <a href="locale-xsi.c">locale-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="math-xsi"><a href="#math-xsi">§</a> <a href="math-xsi.c">math-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="monetary-xsi"><a href="#monetary-xsi">§</a> <a href="monetary-xsi.c">monetary-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="mqueue-xsi"><a href="#mqueue-xsi">§</a> <a href="mqueue-xsi.c">mqueue-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="ndbm-xsi"><a href="#ndbm-xsi">§</a> <a href="ndbm-xsi.c">ndbm-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="net_if-xsi"><a href="#net_if-xsi">§</a> <a href="net_if-xsi.c">net_if-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netdb-xsi"><a href="#netdb-xsi">§</a> <a href="netdb-xsi.c">netdb-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netinet_in-xsi"><a href="#netinet_in-xsi">§</a> <a href="netinet_in-xsi.c">netinet_in-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="netinet_tcp-xsi"><a href="#netinet_tcp-xsi">§</a> <a href="netinet_tcp-xsi.c">netinet_tcp-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="nl_types-xsi"><a href="#nl_types-xsi">§</a> <a href="nl_types-xsi.c">nl_types-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="poll-xsi"><a href="#poll-xsi">§</a> <a href="poll-xsi.c">poll-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="pthread-xsi"><a href="#pthread-xsi">§</a> <a href="pthread-xsi.c">pthread-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="pwd-xsi"><a href="#pwd-xsi">§</a> <a href="pwd-xsi.c">pwd-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="regex-xsi"><a href="#regex-xsi">§</a> <a href="regex-xsi.c">regex-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sched-xsi"><a href="#sched-xsi">§</a> <a href="sched-xsi.c">sched-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="search-xsi"><a href="#search-xsi">§</a> <a href="search-xsi.c">search-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="semaphore-xsi"><a href="#semaphore-xsi">§</a> <a href="semaphore-xsi.c">semaphore-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="setjmp-xsi"><a href="#setjmp-xsi">§</a> <a href="setjmp-xsi.c">setjmp-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="signal-xsi"><a href="#signal-xsi">§</a> <a href="signal-xsi.c">signal-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="spawn-xsi"><a href="#spawn-xsi">§</a> <a href="spawn-xsi.c">spawn-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdalign-xsi"><a href="#stdalign-xsi">§</a> <a href="stdalign-xsi.c">stdalign-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdarg-xsi"><a href="#stdarg-xsi">§</a> <a href="stdarg-xsi.c">stdarg-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdatomic-xsi"><a href="#stdatomic-xsi">§</a> <a href="stdatomic-xsi.c">stdatomic-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdbool-xsi"><a href="#stdbool-xsi">§</a> <a href="stdbool-xsi.c">stdbool-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stddef-xsi"><a href="#stddef-xsi">§</a> <a href="stddef-xsi.c">stddef-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdint-xsi"><a href="#stdint-xsi">§</a> <a href="stdint-xsi.c">stdint-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdio-xsi"><a href="#stdio-xsi">§</a> <a href="stdio-xsi.c">stdio-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdlib-xsi"><a href="#stdlib-xsi">§</a> <a href="stdlib-xsi.c">stdlib-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="stdnoreturn-xsi"><a href="#stdnoreturn-xsi">§</a> <a href="stdnoreturn-xsi.c">stdnoreturn-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="string-xsi"><a href="#string-xsi">§</a> <a href="string-xsi.c">string-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="strings-xsi"><a href="#strings-xsi">§</a> <a href="strings-xsi.c">strings-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_ipc-xsi"><a href="#sys_ipc-xsi">§</a> <a href="sys_ipc-xsi.c">sys_ipc-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_mman-xsi"><a href="#sys_mman-xsi">§</a> <a href="sys_mman-xsi.c">sys_mman-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_msg-xsi"><a href="#sys_msg-xsi">§</a> <a href="sys_msg-xsi.c">sys_msg-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_resource-xsi"><a href="#sys_resource-xsi">§</a> <a href="sys_resource-xsi.c">sys_resource-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_select-xsi"><a href="#sys_select-xsi">§</a> <a href="sys_select-xsi.c">sys_select-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_sem-xsi"><a href="#sys_sem-xsi">§</a> <a href="sys_sem-xsi.c">sys_sem-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_shm-xsi"><a href="#sys_shm-xsi">§</a> <a href="sys_shm-xsi.c">sys_shm-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_socket-xsi"><a href="#sys_socket-xsi">§</a> <a href="sys_socket-xsi.c">sys_socket-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_stat-xsi"><a href="#sys_stat-xsi">§</a> <a href="sys_stat-xsi.c">sys_stat-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_statvfs-xsi"><a href="#sys_statvfs-xsi">§</a> <a href="sys_statvfs-xsi.c">sys_statvfs-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_time-xsi"><a href="#sys_time-xsi">§</a> <a href="sys_time-xsi.c">sys_time-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_times-xsi"><a href="#sys_times-xsi">§</a> <a href="sys_times-xsi.c">sys_times-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_types-xsi"><a href="#sys_types-xsi">§</a> <a href="sys_types-xsi.c">sys_types-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_uio-xsi"><a href="#sys_uio-xsi">§</a> <a href="sys_uio-xsi.c">sys_uio-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_un-xsi"><a href="#sys_un-xsi">§</a> <a href="sys_un-xsi.c">sys_un-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_utsname-xsi"><a href="#sys_utsname-xsi">§</a> <a href="sys_utsname-xsi.c">sys_utsname-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="sys_wait-xsi"><a href="#sys_wait-xsi">§</a> <a href="sys_wait-xsi.c">sys_wait-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="syslog-xsi"><a href="#syslog-xsi">§</a> <a href="syslog-xsi.c">syslog-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="tar-xsi"><a href="#tar-xsi">§</a> <a href="tar-xsi.c">tar-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="termios-xsi"><a href="#termios-xsi">§</a> <a href="termios-xsi.c">termios-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="tgmath-xsi"><a href="#tgmath-xsi">§</a> <a href="tgmath-xsi.c">tgmath-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="threads-xsi"><a href="#threads-xsi">§</a> <a href="threads-xsi.c">threads-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="time-xsi"><a href="#time-xsi">§</a> <a href="time-xsi.c">time-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="uchar-xsi"><a href="#uchar-xsi">§</a> <a href="uchar-xsi.c">uchar-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="unistd-xsi"><a href="#unistd-xsi">§</a> <a href="unistd-xsi.c">unistd-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="utmpx-xsi"><a href="#utmpx-xsi">§</a> <a href="utmpx-xsi.c">utmpx-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wchar-xsi"><a href="#wchar-xsi">§</a> <a href="wchar-xsi.c">wchar-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wctype-xsi"><a href="#wctype-xsi">§</a> <a href="wctype-xsi.c">wctype-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+          <tr>
+            <th id="wordexp-xsi"><a href="#wordexp-xsi">§</a> <a href="wordexp-xsi.c">wordexp-xsi</a></th>
+            <td class="none">hp-ux: none</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

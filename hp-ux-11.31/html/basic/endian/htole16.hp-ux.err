@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration endian/htole16.c -o endian/htole16 -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+endian/htole16.c:3:20: error: endian.h: No such file or directory
+endian/htole16.c: In function 'main':
+endian/htole16.c:17: error: implicit declaration of function 'htole16'

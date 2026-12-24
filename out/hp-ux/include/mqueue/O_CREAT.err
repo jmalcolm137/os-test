@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror mqueue/O_CREAT.c -o mqueue/O_CREAT -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+mqueue/O_CREAT.c:4:2: error: #error "O_CREAT is not defined"

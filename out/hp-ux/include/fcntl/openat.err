@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/openat.c -o fcntl/openat -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/openat.c:5: error: 'openat' undeclared here (not in a function)

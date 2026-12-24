@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/lroundl.c -o math/lroundl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/lroundl.c:5: error: 'lroundl' undeclared here (not in a function)

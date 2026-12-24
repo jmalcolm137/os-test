@@ -1,0 +1,17 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror wchar/putwchar.c -o wchar/putwchar -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from wchar/putwchar.c:1:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from wchar/putwchar.c:1:
+/usr/include/sys/_time.h:173: error: syntax error before ',' token
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from wchar/putwchar.c:1:
+/usr/include/time.h:20: error: syntax error before '_BEGIN_EXT_CDECL'
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from wchar/putwchar.c:1:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from wchar/putwchar.c:1:
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:54: error: syntax error before 'typedef'

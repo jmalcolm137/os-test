@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror dlfcn/dladdr.c -o dlfcn/dladdr -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+dlfcn/dladdr.c:5: error: syntax error before 'Dl_info_t'

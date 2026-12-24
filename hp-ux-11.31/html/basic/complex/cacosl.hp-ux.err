@@ -1,0 +1,23 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/cacosl.c -o complex/cacosl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/cacosl.c:4:21: error: complex.h: No such file or directory
+complex/cacosl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/cacosl.c:22: error: syntax error before 'input1'
+complex/cacosl.c: In function 'test':
+complex/cacosl.c:24: error: syntax error before 'output'
+complex/cacosl.c:25: error: 'flags' undeclared (first use in this function)
+complex/cacosl.c:25: error: (Each undeclared identifier is reported only once
+complex/cacosl.c:25: error: for each function it appears in.)
+complex/cacosl.c:27: error: implicit declaration of function 'creall'
+complex/cacosl.c:27: warning: incompatible implicit declaration of built-in function 'creall'
+complex/cacosl.c:27: error: 'output' undeclared (first use in this function)
+complex/cacosl.c:29: error: 'lower' undeclared (first use in this function)
+complex/cacosl.c:30: error: 'expected' undeclared (first use in this function)
+complex/cacosl.c:31: error: 'upper' undeclared (first use in this function)
+complex/cacosl.c:40: error: 'variant' undeclared (first use in this function)
+complex/cacosl.c:40: error: 'input1' undeclared (first use in this function)
+complex/cacosl.c:40: error: implicit declaration of function 'cimagl'
+complex/cacosl.c:40: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/cacosl.c:46: warning: incompatible implicit declaration of built-in function 'cimagl'
+complex/cacosl.c: In function 'main':
+complex/cacosl.c:70: error: implicit declaration of function 'CMPLXL'
+complex/cacosl.c:72: error: implicit declaration of function 'nanl'

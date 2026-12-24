@@ -1,0 +1,27 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration iconv/iconv.c -o iconv/iconv -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from /usr/include/iconv.h:24,
+                 from iconv/iconv.c:3:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from /usr/include/iconv.h:24,
+                 from iconv/iconv.c:3:
+/usr/include/sys/_time.h:173: error: syntax error before 'int'
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from /usr/include/iconv.h:24,
+                 from iconv/iconv.c:3:
+/usr/include/time.h:20: error: syntax error before '_BEGIN_EXT_CDECL'
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:36,
+                 from /usr/include/iconv.h:24,
+                 from iconv/iconv.c:3:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from /usr/include/iconv.h:24,
+                 from iconv/iconv.c:3:
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/wchar.h:54: error: syntax error before 'typedef'
+iconv/iconv.c: In function 'main':
+iconv/iconv.c:22: error: 'u8' undeclared (first use in this function)
+iconv/iconv.c:22: error: (Each undeclared identifier is reported only once
+iconv/iconv.c:22: error: for each function it appears in.)
+iconv/iconv.c:22: error: syntax error before string constant

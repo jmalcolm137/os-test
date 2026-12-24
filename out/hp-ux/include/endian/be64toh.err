@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror endian/be64toh.c -o endian/be64toh -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+endian/be64toh.c:1:20: error: endian.h: No such file or directory
+endian/be64toh.c:3: error: syntax error before '*' token
+cc1: warnings being treated as errors
+endian/be64toh.c:3: warning: type defaults to 'int' in declaration of 'uint64_t'
+endian/be64toh.c:3: warning: parameter names (without types) in function declaration
+endian/be64toh.c:3: error: 'uint64_t' declared as function returning a function
+endian/be64toh.c:3: error: function 'uint64_t' is initialized like a variable
+endian/be64toh.c:3: error: 'be64toh' undeclared here (not in a function)
+endian/be64toh.c:3: warning: data definition has no type or storage class

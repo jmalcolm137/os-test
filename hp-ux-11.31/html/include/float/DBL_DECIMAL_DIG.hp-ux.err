@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror float/DBL_DECIMAL_DIG.c -o float/DBL_DECIMAL_DIG -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+float/DBL_DECIMAL_DIG.c:3:2: error: #error "DBL_DECIMAL_DIG is not defined"

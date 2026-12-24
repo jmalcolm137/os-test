@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/roundl.c -o math/roundl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/roundl.c:5: error: 'roundl' undeclared here (not in a function)

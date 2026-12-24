@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/O_DSYNC.c -o stdlib/O_DSYNC -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/O_DSYNC.c:3: error: 'O_DSYNC' undeclared here (not in a function)

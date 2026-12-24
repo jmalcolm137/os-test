@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration sys_select/pselect.c -o sys_select/pselect -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+sys_select/pselect.c: In function 'main':
+sys_select/pselect.c:52: error: implicit declaration of function 'pselect'

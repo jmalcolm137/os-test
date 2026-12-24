@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror langinfo/ABALTMON_3.c -o langinfo/ABALTMON_3 -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+langinfo/ABALTMON_3.c:2: error: 'ABALTMON_3' undeclared here (not in a function)

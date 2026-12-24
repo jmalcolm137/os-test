@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/posix_openpt.c -o stdlib/posix_openpt -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/posix_openpt.c: In function 'main':
+stdlib/posix_openpt.c:11: error: implicit declaration of function 'posix_openpt'

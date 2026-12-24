@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/atanf.c -o math/atanf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/atanf.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/atanf.c: In function 'test':
+math/atanf.c:35: error: void value not ignored as it ought to be
+math/atanf.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/atanf.c:41: error: (Each undeclared identifier is reported only once
+math/atanf.c:41: error: for each function it appears in.)
+math/atanf.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/atanf.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/atanf.c: In function 'main':
+math/atanf.c:75: error: implicit declaration of function 'nanf'
+math/atanf.c:76: error: implicit declaration of function 'strtof'

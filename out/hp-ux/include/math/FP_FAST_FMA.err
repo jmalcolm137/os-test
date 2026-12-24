@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/FP_FAST_FMA.c -o math/FP_FAST_FMA -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/FP_FAST_FMA.c:4:2: error: #error "FP_FAST_FMA is not defined"

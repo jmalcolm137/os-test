@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/asin.c -o math/asin -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/asin.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/asin.c: In function 'test':
+math/asin.c:35: error: void value not ignored as it ought to be
+math/asin.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/asin.c:41: error: (Each undeclared identifier is reported only once
+math/asin.c:41: error: for each function it appears in.)
+math/asin.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/asin.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)

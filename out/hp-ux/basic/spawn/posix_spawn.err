@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawn.c -o spawn/posix_spawn -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+spawn/posix_spawn.c:6:19: error: spawn.h: No such file or directory
+spawn/posix_spawn.c: In function 'main':
+spawn/posix_spawn.c:26: error: implicit declaration of function 'setenv'
+spawn/posix_spawn.c:37: error: implicit declaration of function 'posix_spawn'
+spawn/posix_spawn.c:46: error: implicit declaration of function 'strsignal'

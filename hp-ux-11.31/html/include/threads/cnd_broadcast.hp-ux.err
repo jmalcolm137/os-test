@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/cnd_broadcast.c -o threads/cnd_broadcast -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/cnd_broadcast.c:1:21: error: threads.h: No such file or directory
+threads/cnd_broadcast.c:5: error: syntax error before '*' token
+threads/cnd_broadcast.c:5: error: 'cnd_broadcast' undeclared here (not in a function)

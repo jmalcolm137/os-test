@@ -1,0 +1,26 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration spawn/posix_spawn_file_actions_adddup2.c -o spawn/posix_spawn_file_actions_adddup2 -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/sys/stat.h:36,
+                 from spawn/posix_spawn_file_actions_adddup2.c:4:
+/usr/include/sys/_stat_body.h:63: error: syntax error before 'blksize_t'
+/usr/include/sys/_stat_body.h:66: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:68: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:69: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:70: error: syntax error before ':' token
+/usr/include/sys/_stat_body.h:88: error: syntax error before '}' token
+spawn/posix_spawn_file_actions_adddup2.c:8:19: error: spawn.h: No such file or directory
+spawn/posix_spawn_file_actions_adddup2.c: In function 'main':
+spawn/posix_spawn_file_actions_adddup2.c:32: error: storage size of 'st' isn't known
+spawn/posix_spawn_file_actions_adddup2.c:32: warning: unused variable 'st'
+spawn/posix_spawn_file_actions_adddup2.c:48: error: 'O_DIRECTORY' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_adddup2.c:48: error: (Each undeclared identifier is reported only once
+spawn/posix_spawn_file_actions_adddup2.c:48: error: for each function it appears in.)
+spawn/posix_spawn_file_actions_adddup2.c:48: error: 'O_CLOEXEC' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_adddup2.c:53: error: storage size of 'st' isn't known
+spawn/posix_spawn_file_actions_adddup2.c:67: error: 'posix_spawn_file_actions_t' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_adddup2.c:67: error: syntax error before 'actions'
+spawn/posix_spawn_file_actions_adddup2.c:68: error: implicit declaration of function 'posix_spawn_file_actions_init'
+spawn/posix_spawn_file_actions_adddup2.c:68: error: 'actions' undeclared (first use in this function)
+spawn/posix_spawn_file_actions_adddup2.c:76: error: implicit declaration of function 'posix_spawn_file_actions_adddup2'
+spawn/posix_spawn_file_actions_adddup2.c:88: error: implicit declaration of function 'posix_spawn'
+spawn/posix_spawn_file_actions_adddup2.c:97: error: implicit declaration of function 'strsignal'
+spawn/posix_spawn_file_actions_adddup2.c:53: warning: unused variable 'st'

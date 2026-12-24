@@ -1,0 +1,14 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/tss_create.c -o threads/tss_create -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/tss_create.c:3:21: error: threads.h: No such file or directory
+threads/tss_create.c: In function 'main':
+threads/tss_create.c:9: error: 'tss_t' undeclared (first use in this function)
+threads/tss_create.c:9: error: (Each undeclared identifier is reported only once
+threads/tss_create.c:9: error: for each function it appears in.)
+threads/tss_create.c:9: error: syntax error before 'tss'
+threads/tss_create.c:10: error: implicit declaration of function 'tss_create'
+threads/tss_create.c:10: error: 'tss' undeclared (first use in this function)
+threads/tss_create.c:11: error: 'thrd_success' undeclared (first use in this function)
+threads/tss_create.c:13: error: 'thrd_busy' undeclared (first use in this function)
+threads/tss_create.c:14: error: 'thrd_nomem' undeclared (first use in this function)
+threads/tss_create.c:15: error: 'thrd_timedout' undeclared (first use in this function)
+threads/tss_create.c:16: error: 'thrd_error' undeclared (first use in this function)

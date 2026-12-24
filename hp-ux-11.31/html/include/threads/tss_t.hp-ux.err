@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/tss_t.c -o threads/tss_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/tss_t.c:1:21: error: threads.h: No such file or directory
+threads/tss_t.c:2: error: syntax error before '*' token
+cc1: warnings being treated as errors
+threads/tss_t.c:2: warning: type defaults to 'int' in declaration of 'foo'
+threads/tss_t.c:2: warning: data definition has no type or storage class

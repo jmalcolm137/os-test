@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; unistd</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="unistd"><a href="#unistd">unistd</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="F_OK"><a href="#F_OK">§</a> <a href="F_OK.c">F_OK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="NULL"><a href="#NULL">§</a> <a href="NULL.c">NULL</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="O_CLOEXEC"><a href="#O_CLOEXEC">§</a> <a href="O_CLOEXEC.c">O_CLOEXEC</a></th>
+            <td class="undeclared">hp-ux: <a href="O_CLOEXEC.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="O_CLOFORK"><a href="#O_CLOFORK">§</a> <a href="O_CLOFORK.c">O_CLOFORK</a></th>
+            <td class="undeclared">hp-ux: <a href="O_CLOFORK.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="POSIX_CLOSE_RESTART"><a href="#POSIX_CLOSE_RESTART">§</a> <a href="POSIX_CLOSE_RESTART.c">POSIX_CLOSE_RESTART</a></th>
+            <td class="undeclared">hp-ux: <a href="POSIX_CLOSE_RESTART.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="R_OK"><a href="#R_OK">§</a> <a href="R_OK.c">R_OK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SEEK_CUR"><a href="#SEEK_CUR">§</a> <a href="SEEK_CUR.c">SEEK_CUR</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SEEK_DATA"><a href="#SEEK_DATA">§</a> <a href="SEEK_DATA.c">SEEK_DATA</a></th>
+            <td class="undeclared">hp-ux: <a href="SEEK_DATA.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="SEEK_END"><a href="#SEEK_END">§</a> <a href="SEEK_END.c">SEEK_END</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SEEK_HOLE"><a href="#SEEK_HOLE">§</a> <a href="SEEK_HOLE.c">SEEK_HOLE</a></th>
+            <td class="undeclared">hp-ux: <a href="SEEK_HOLE.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="SEEK_SET"><a href="#SEEK_SET">§</a> <a href="SEEK_SET.c">SEEK_SET</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="STDERR_FILENO"><a href="#STDERR_FILENO">§</a> <a href="STDERR_FILENO.c">STDERR_FILENO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="STDIN_FILENO"><a href="#STDIN_FILENO">§</a> <a href="STDIN_FILENO.c">STDIN_FILENO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="STDOUT_FILENO"><a href="#STDOUT_FILENO">§</a> <a href="STDOUT_FILENO.c">STDOUT_FILENO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="W_OK"><a href="#W_OK">§</a> <a href="W_OK.c">W_OK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="X_OK"><a href="#X_OK">§</a> <a href="X_OK.c">X_OK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_CS_PATH"><a href="#_CS_PATH">§</a> <a href="_CS_PATH.c">_CS_PATH</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFF32_CFLAGS"><a href="#_CS_POSIX_V8_ILP32_OFF32_CFLAGS">§</a> <a href="_CS_POSIX_V8_ILP32_OFF32_CFLAGS.c">_CS_POSIX_V8_ILP32_OFF32_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFF32_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFF32_LDFLAGS"><a href="#_CS_POSIX_V8_ILP32_OFF32_LDFLAGS">§</a> <a href="_CS_POSIX_V8_ILP32_OFF32_LDFLAGS.c">_CS_POSIX_V8_ILP32_OFF32_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFF32_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFF32_LIBS"><a href="#_CS_POSIX_V8_ILP32_OFF32_LIBS">§</a> <a href="_CS_POSIX_V8_ILP32_OFF32_LIBS.c">_CS_POSIX_V8_ILP32_OFF32_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFF32_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFFBIG_CFLAGS"><a href="#_CS_POSIX_V8_ILP32_OFFBIG_CFLAGS">§</a> <a href="_CS_POSIX_V8_ILP32_OFFBIG_CFLAGS.c">_CS_POSIX_V8_ILP32_OFFBIG_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFFBIG_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFFBIG_LDFLAGS"><a href="#_CS_POSIX_V8_ILP32_OFFBIG_LDFLAGS">§</a> <a href="_CS_POSIX_V8_ILP32_OFFBIG_LDFLAGS.c">_CS_POSIX_V8_ILP32_OFFBIG_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFFBIG_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_ILP32_OFFBIG_LIBS"><a href="#_CS_POSIX_V8_ILP32_OFFBIG_LIBS">§</a> <a href="_CS_POSIX_V8_ILP32_OFFBIG_LIBS.c">_CS_POSIX_V8_ILP32_OFFBIG_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_ILP32_OFFBIG_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LP64_OFF64_CFLAGS"><a href="#_CS_POSIX_V8_LP64_OFF64_CFLAGS">§</a> <a href="_CS_POSIX_V8_LP64_OFF64_CFLAGS.c">_CS_POSIX_V8_LP64_OFF64_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LP64_OFF64_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LP64_OFF64_LDFLAGS"><a href="#_CS_POSIX_V8_LP64_OFF64_LDFLAGS">§</a> <a href="_CS_POSIX_V8_LP64_OFF64_LDFLAGS.c">_CS_POSIX_V8_LP64_OFF64_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LP64_OFF64_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LP64_OFF64_LIBS"><a href="#_CS_POSIX_V8_LP64_OFF64_LIBS">§</a> <a href="_CS_POSIX_V8_LP64_OFF64_LIBS.c">_CS_POSIX_V8_LP64_OFF64_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LP64_OFF64_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LPBIG_OFFBIG_CFLAGS"><a href="#_CS_POSIX_V8_LPBIG_OFFBIG_CFLAGS">§</a> <a href="_CS_POSIX_V8_LPBIG_OFFBIG_CFLAGS.c">_CS_POSIX_V8_LPBIG_OFFBIG_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LPBIG_OFFBIG_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LPBIG_OFFBIG_LDFLAGS"><a href="#_CS_POSIX_V8_LPBIG_OFFBIG_LDFLAGS">§</a> <a href="_CS_POSIX_V8_LPBIG_OFFBIG_LDFLAGS.c">_CS_POSIX_V8_LPBIG_OFFBIG_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LPBIG_OFFBIG_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_LPBIG_OFFBIG_LIBS"><a href="#_CS_POSIX_V8_LPBIG_OFFBIG_LIBS">§</a> <a href="_CS_POSIX_V8_LPBIG_OFFBIG_LIBS.c">_CS_POSIX_V8_LPBIG_OFFBIG_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_LPBIG_OFFBIG_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_THREADS_CFLAGS"><a href="#_CS_POSIX_V8_THREADS_CFLAGS">§</a> <a href="_CS_POSIX_V8_THREADS_CFLAGS.c">_CS_POSIX_V8_THREADS_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_THREADS_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_THREADS_LDFLAGS"><a href="#_CS_POSIX_V8_THREADS_LDFLAGS">§</a> <a href="_CS_POSIX_V8_THREADS_LDFLAGS.c">_CS_POSIX_V8_THREADS_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_THREADS_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V8_WIDTH_RESTRICTED_ENVS"><a href="#_CS_POSIX_V8_WIDTH_RESTRICTED_ENVS">§</a> <a href="_CS_POSIX_V8_WIDTH_RESTRICTED_ENVS.c">_CS_POSIX_V8_WIDTH_RESTRICTED_ENVS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V8_WIDTH_RESTRICTED_ENVS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_V8_ENV"><a href="#_CS_V8_ENV">§</a> <a href="_CS_V8_ENV.c">_CS_V8_ENV</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_V8_ENV.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_Fork"><a href="#_Fork">§</a> <a href="_Fork.c">_Fork</a></th>
+            <td class="undeclared">hp-ux: <a href="_Fork.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_2_SYMLINKS"><a href="#_PC_2_SYMLINKS">§</a> <a href="_PC_2_SYMLINKS.c">_PC_2_SYMLINKS</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_2_SYMLINKS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_ALLOC_SIZE_MIN"><a href="#_PC_ALLOC_SIZE_MIN">§</a> <a href="_PC_ALLOC_SIZE_MIN.c">_PC_ALLOC_SIZE_MIN</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_ALLOC_SIZE_MIN.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_ASYNC_IO"><a href="#_PC_ASYNC_IO">§</a> <a href="_PC_ASYNC_IO.c">_PC_ASYNC_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_CHOWN_RESTRICTED"><a href="#_PC_CHOWN_RESTRICTED">§</a> <a href="_PC_CHOWN_RESTRICTED.c">_PC_CHOWN_RESTRICTED</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_FALLOC"><a href="#_PC_FALLOC">§</a> <a href="_PC_FALLOC.c">_PC_FALLOC</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_FALLOC.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_FILESIZEBITS"><a href="#_PC_FILESIZEBITS">§</a> <a href="_PC_FILESIZEBITS.c">_PC_FILESIZEBITS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_LINK_MAX"><a href="#_PC_LINK_MAX">§</a> <a href="_PC_LINK_MAX.c">_PC_LINK_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_MAX_CANON"><a href="#_PC_MAX_CANON">§</a> <a href="_PC_MAX_CANON.c">_PC_MAX_CANON</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_MAX_INPUT"><a href="#_PC_MAX_INPUT">§</a> <a href="_PC_MAX_INPUT.c">_PC_MAX_INPUT</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_NAME_MAX"><a href="#_PC_NAME_MAX">§</a> <a href="_PC_NAME_MAX.c">_PC_NAME_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_NO_TRUNC"><a href="#_PC_NO_TRUNC">§</a> <a href="_PC_NO_TRUNC.c">_PC_NO_TRUNC</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_PATH_MAX"><a href="#_PC_PATH_MAX">§</a> <a href="_PC_PATH_MAX.c">_PC_PATH_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_PIPE_BUF"><a href="#_PC_PIPE_BUF">§</a> <a href="_PC_PIPE_BUF.c">_PC_PIPE_BUF</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_PRIO_IO"><a href="#_PC_PRIO_IO">§</a> <a href="_PC_PRIO_IO.c">_PC_PRIO_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_REC_INCR_XFER_SIZE"><a href="#_PC_REC_INCR_XFER_SIZE">§</a> <a href="_PC_REC_INCR_XFER_SIZE.c">_PC_REC_INCR_XFER_SIZE</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_REC_INCR_XFER_SIZE.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_REC_MAX_XFER_SIZE"><a href="#_PC_REC_MAX_XFER_SIZE">§</a> <a href="_PC_REC_MAX_XFER_SIZE.c">_PC_REC_MAX_XFER_SIZE</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_REC_MAX_XFER_SIZE.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_REC_MIN_XFER_SIZE"><a href="#_PC_REC_MIN_XFER_SIZE">§</a> <a href="_PC_REC_MIN_XFER_SIZE.c">_PC_REC_MIN_XFER_SIZE</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_REC_MIN_XFER_SIZE.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_REC_XFER_ALIGN"><a href="#_PC_REC_XFER_ALIGN">§</a> <a href="_PC_REC_XFER_ALIGN.c">_PC_REC_XFER_ALIGN</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_REC_XFER_ALIGN.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_SYMLINK_MAX"><a href="#_PC_SYMLINK_MAX">§</a> <a href="_PC_SYMLINK_MAX.c">_PC_SYMLINK_MAX</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_SYMLINK_MAX.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_SYNC_IO"><a href="#_PC_SYNC_IO">§</a> <a href="_PC_SYNC_IO.c">_PC_SYNC_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_PC_TEXTDOMAIN_MAX"><a href="#_PC_TEXTDOMAIN_MAX">§</a> <a href="_PC_TEXTDOMAIN_MAX.c">_PC_TEXTDOMAIN_MAX</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_TEXTDOMAIN_MAX.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_TIMESTAMP_RESOLUTION"><a href="#_PC_TIMESTAMP_RESOLUTION">§</a> <a href="_PC_TIMESTAMP_RESOLUTION.c">_PC_TIMESTAMP_RESOLUTION</a></th>
+            <td class="undeclared">hp-ux: <a href="_PC_TIMESTAMP_RESOLUTION.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_PC_VDISABLE"><a href="#_PC_VDISABLE">§</a> <a href="_PC_VDISABLE.c">_PC_VDISABLE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX2_CHAR_TERM"><a href="#_POSIX2_CHAR_TERM">§</a> <a href="_POSIX2_CHAR_TERM.c">_POSIX2_CHAR_TERM</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX2_C_BIND"><a href="#_POSIX2_C_BIND">§</a> <a href="_POSIX2_C_BIND.c">_POSIX2_C_BIND</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX2_LOCALEDEF"><a href="#_POSIX2_LOCALEDEF">§</a> <a href="_POSIX2_LOCALEDEF.c">_POSIX2_LOCALEDEF</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX2_SYMLINKS"><a href="#_POSIX2_SYMLINKS">§</a> <a href="_POSIX2_SYMLINKS.c">_POSIX2_SYMLINKS</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX2_SYMLINKS.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX2_VERSION"><a href="#_POSIX2_VERSION">§</a> <a href="_POSIX2_VERSION.c">_POSIX2_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_ASYNCHRONOUS_IO"><a href="#_POSIX_ASYNCHRONOUS_IO">§</a> <a href="_POSIX_ASYNCHRONOUS_IO.c">_POSIX_ASYNCHRONOUS_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_ASYNC_IO"><a href="#_POSIX_ASYNC_IO">§</a> <a href="_POSIX_ASYNC_IO.c">_POSIX_ASYNC_IO</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_ASYNC_IO.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_BARRIERS"><a href="#_POSIX_BARRIERS">§</a> <a href="_POSIX_BARRIERS.c">_POSIX_BARRIERS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_BARRIERS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_CHOWN_RESTRICTED"><a href="#_POSIX_CHOWN_RESTRICTED">§</a> <a href="_POSIX_CHOWN_RESTRICTED.c">_POSIX_CHOWN_RESTRICTED</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_CHOWN_RESTRICTED.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_CLOCK_SELECTION"><a href="#_POSIX_CLOCK_SELECTION">§</a> <a href="_POSIX_CLOCK_SELECTION.c">_POSIX_CLOCK_SELECTION</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_CLOCK_SELECTION.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_FALLOC"><a href="#_POSIX_FALLOC">§</a> <a href="_POSIX_FALLOC.c">_POSIX_FALLOC</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_FALLOC.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_JOB_CONTROL"><a href="#_POSIX_JOB_CONTROL">§</a> <a href="_POSIX_JOB_CONTROL.c">_POSIX_JOB_CONTROL</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_MAPPED_FILES"><a href="#_POSIX_MAPPED_FILES">§</a> <a href="_POSIX_MAPPED_FILES.c">_POSIX_MAPPED_FILES</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_MAPPED_FILES.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_MEMORY_PROTECTION"><a href="#_POSIX_MEMORY_PROTECTION">§</a> <a href="_POSIX_MEMORY_PROTECTION.c">_POSIX_MEMORY_PROTECTION</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_MEMORY_PROTECTION.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_MONOTONIC_CLOCK"><a href="#_POSIX_MONOTONIC_CLOCK">§</a> <a href="_POSIX_MONOTONIC_CLOCK.c">_POSIX_MONOTONIC_CLOCK</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_MONOTONIC_CLOCK.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_NO_TRUNC"><a href="#_POSIX_NO_TRUNC">§</a> <a href="_POSIX_NO_TRUNC.c">_POSIX_NO_TRUNC</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_NO_TRUNC.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_PRIO_IO"><a href="#_POSIX_PRIO_IO">§</a> <a href="_POSIX_PRIO_IO.c">_POSIX_PRIO_IO</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_PRIO_IO.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_READER_WRITER_LOCKS"><a href="#_POSIX_READER_WRITER_LOCKS">§</a> <a href="_POSIX_READER_WRITER_LOCKS.c">_POSIX_READER_WRITER_LOCKS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_READER_WRITER_LOCKS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_REALTIME_SIGNALS"><a href="#_POSIX_REALTIME_SIGNALS">§</a> <a href="_POSIX_REALTIME_SIGNALS.c">_POSIX_REALTIME_SIGNALS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_REGEXP"><a href="#_POSIX_REGEXP">§</a> <a href="_POSIX_REGEXP.c">_POSIX_REGEXP</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_REGEXP.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_SAVED_IDS"><a href="#_POSIX_SAVED_IDS">§</a> <a href="_POSIX_SAVED_IDS.c">_POSIX_SAVED_IDS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_SEMAPHORES"><a href="#_POSIX_SEMAPHORES">§</a> <a href="_POSIX_SEMAPHORES.c">_POSIX_SEMAPHORES</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_SHELL"><a href="#_POSIX_SHELL">§</a> <a href="_POSIX_SHELL.c">_POSIX_SHELL</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_SHELL.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_SPIN_LOCKS"><a href="#_POSIX_SPIN_LOCKS">§</a> <a href="_POSIX_SPIN_LOCKS.c">_POSIX_SPIN_LOCKS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_SPIN_LOCKS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_SYNC_IO"><a href="#_POSIX_SYNC_IO">§</a> <a href="_POSIX_SYNC_IO.c">_POSIX_SYNC_IO</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_SYNC_IO.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREADS"><a href="#_POSIX_THREADS">§</a> <a href="_POSIX_THREADS.c">_POSIX_THREADS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREADS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_SAFE_FUNCTIONS"><a href="#_POSIX_THREAD_SAFE_FUNCTIONS">§</a> <a href="_POSIX_THREAD_SAFE_FUNCTIONS.c">_POSIX_THREAD_SAFE_FUNCTIONS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_TIMEOUTS"><a href="#_POSIX_TIMEOUTS">§</a> <a href="_POSIX_TIMEOUTS.c">_POSIX_TIMEOUTS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_TIMEOUTS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_TIMERS"><a href="#_POSIX_TIMERS">§</a> <a href="_POSIX_TIMERS.c">_POSIX_TIMERS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_TIMESTAMP_RESOLUTION"><a href="#_POSIX_TIMESTAMP_RESOLUTION">§</a> <a href="_POSIX_TIMESTAMP_RESOLUTION.c">_POSIX_TIMESTAMP_RESOLUTION</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_TIMESTAMP_RESOLUTION.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V8_ILP32_OFF32"><a href="#_POSIX_V8_ILP32_OFF32">§</a> <a href="_POSIX_V8_ILP32_OFF32.c">_POSIX_V8_ILP32_OFF32</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V8_ILP32_OFF32.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V8_ILP32_OFFBIG"><a href="#_POSIX_V8_ILP32_OFFBIG">§</a> <a href="_POSIX_V8_ILP32_OFFBIG.c">_POSIX_V8_ILP32_OFFBIG</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V8_ILP32_OFFBIG.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V8_LP64_OFF64"><a href="#_POSIX_V8_LP64_OFF64">§</a> <a href="_POSIX_V8_LP64_OFF64.c">_POSIX_V8_LP64_OFF64</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V8_LP64_OFF64.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V8_LPBIG_OFFBIG"><a href="#_POSIX_V8_LPBIG_OFFBIG">§</a> <a href="_POSIX_V8_LPBIG_OFFBIG.c">_POSIX_V8_LPBIG_OFFBIG</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V8_LPBIG_OFFBIG.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_VDISABLE"><a href="#_POSIX_VDISABLE">§</a> <a href="_POSIX_VDISABLE.c">_POSIX_VDISABLE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_POSIX_VERSION"><a href="#_POSIX_VERSION">§</a> <a href="_POSIX_VERSION.c">_POSIX_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_CHAR_TERM"><a href="#_SC_2_CHAR_TERM">§</a> <a href="_SC_2_CHAR_TERM.c">_SC_2_CHAR_TERM</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_C_BIND"><a href="#_SC_2_C_BIND">§</a> <a href="_SC_2_C_BIND.c">_SC_2_C_BIND</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_C_DEV"><a href="#_SC_2_C_DEV">§</a> <a href="_SC_2_C_DEV.c">_SC_2_C_DEV</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_FORT_RUN"><a href="#_SC_2_FORT_RUN">§</a> <a href="_SC_2_FORT_RUN.c">_SC_2_FORT_RUN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_LOCALEDEF"><a href="#_SC_2_LOCALEDEF">§</a> <a href="_SC_2_LOCALEDEF.c">_SC_2_LOCALEDEF</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_SW_DEV"><a href="#_SC_2_SW_DEV">§</a> <a href="_SC_2_SW_DEV.c">_SC_2_SW_DEV</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_UPE"><a href="#_SC_2_UPE">§</a> <a href="_SC_2_UPE.c">_SC_2_UPE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_2_VERSION"><a href="#_SC_2_VERSION">§</a> <a href="_SC_2_VERSION.c">_SC_2_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_ADVISORY_INFO"><a href="#_SC_ADVISORY_INFO">§</a> <a href="_SC_ADVISORY_INFO.c">_SC_ADVISORY_INFO</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_ADVISORY_INFO.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_AIO_LISTIO_MAX"><a href="#_SC_AIO_LISTIO_MAX">§</a> <a href="_SC_AIO_LISTIO_MAX.c">_SC_AIO_LISTIO_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_AIO_MAX"><a href="#_SC_AIO_MAX">§</a> <a href="_SC_AIO_MAX.c">_SC_AIO_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_AIO_PRIO_DELTA_MAX"><a href="#_SC_AIO_PRIO_DELTA_MAX">§</a> <a href="_SC_AIO_PRIO_DELTA_MAX.c">_SC_AIO_PRIO_DELTA_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_ARG_MAX"><a href="#_SC_ARG_MAX">§</a> <a href="_SC_ARG_MAX.c">_SC_ARG_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_ASYNCHRONOUS_IO"><a href="#_SC_ASYNCHRONOUS_IO">§</a> <a href="_SC_ASYNCHRONOUS_IO.c">_SC_ASYNCHRONOUS_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_ATEXIT_MAX"><a href="#_SC_ATEXIT_MAX">§</a> <a href="_SC_ATEXIT_MAX.c">_SC_ATEXIT_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_BARRIERS"><a href="#_SC_BARRIERS">§</a> <a href="_SC_BARRIERS.c">_SC_BARRIERS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_BARRIERS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_BC_BASE_MAX"><a href="#_SC_BC_BASE_MAX">§</a> <a href="_SC_BC_BASE_MAX.c">_SC_BC_BASE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_BC_DIM_MAX"><a href="#_SC_BC_DIM_MAX">§</a> <a href="_SC_BC_DIM_MAX.c">_SC_BC_DIM_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_BC_SCALE_MAX"><a href="#_SC_BC_SCALE_MAX">§</a> <a href="_SC_BC_SCALE_MAX.c">_SC_BC_SCALE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_BC_STRING_MAX"><a href="#_SC_BC_STRING_MAX">§</a> <a href="_SC_BC_STRING_MAX.c">_SC_BC_STRING_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_CHILD_MAX"><a href="#_SC_CHILD_MAX">§</a> <a href="_SC_CHILD_MAX.c">_SC_CHILD_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_CLK_TCK"><a href="#_SC_CLK_TCK">§</a> <a href="_SC_CLK_TCK.c">_SC_CLK_TCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_CLOCK_SELECTION"><a href="#_SC_CLOCK_SELECTION">§</a> <a href="_SC_CLOCK_SELECTION.c">_SC_CLOCK_SELECTION</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_CLOCK_SELECTION.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_COLL_WEIGHTS_MAX"><a href="#_SC_COLL_WEIGHTS_MAX">§</a> <a href="_SC_COLL_WEIGHTS_MAX.c">_SC_COLL_WEIGHTS_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_CPUTIME"><a href="#_SC_CPUTIME">§</a> <a href="_SC_CPUTIME.c">_SC_CPUTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_CPUTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_DELAYTIMER_MAX"><a href="#_SC_DELAYTIMER_MAX">§</a> <a href="_SC_DELAYTIMER_MAX.c">_SC_DELAYTIMER_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_DEVICE_CONTROL"><a href="#_SC_DEVICE_CONTROL">§</a> <a href="_SC_DEVICE_CONTROL.c">_SC_DEVICE_CONTROL</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_DEVICE_CONTROL.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_EXPR_NEST_MAX"><a href="#_SC_EXPR_NEST_MAX">§</a> <a href="_SC_EXPR_NEST_MAX.c">_SC_EXPR_NEST_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_FSYNC"><a href="#_SC_FSYNC">§</a> <a href="_SC_FSYNC.c">_SC_FSYNC</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_GETGR_R_SIZE_MAX"><a href="#_SC_GETGR_R_SIZE_MAX">§</a> <a href="_SC_GETGR_R_SIZE_MAX.c">_SC_GETGR_R_SIZE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_GETPW_R_SIZE_MAX"><a href="#_SC_GETPW_R_SIZE_MAX">§</a> <a href="_SC_GETPW_R_SIZE_MAX.c">_SC_GETPW_R_SIZE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_HOST_NAME_MAX"><a href="#_SC_HOST_NAME_MAX">§</a> <a href="_SC_HOST_NAME_MAX.c">_SC_HOST_NAME_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_IOV_MAX"><a href="#_SC_IOV_MAX">§</a> <a href="_SC_IOV_MAX.c">_SC_IOV_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_IPV6"><a href="#_SC_IPV6">§</a> <a href="_SC_IPV6.c">_SC_IPV6</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_IPV6.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_JOB_CONTROL"><a href="#_SC_JOB_CONTROL">§</a> <a href="_SC_JOB_CONTROL.c">_SC_JOB_CONTROL</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_LINE_MAX"><a href="#_SC_LINE_MAX">§</a> <a href="_SC_LINE_MAX.c">_SC_LINE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_LOGIN_NAME_MAX"><a href="#_SC_LOGIN_NAME_MAX">§</a> <a href="_SC_LOGIN_NAME_MAX.c">_SC_LOGIN_NAME_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MAPPED_FILES"><a href="#_SC_MAPPED_FILES">§</a> <a href="_SC_MAPPED_FILES.c">_SC_MAPPED_FILES</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MEMLOCK"><a href="#_SC_MEMLOCK">§</a> <a href="_SC_MEMLOCK.c">_SC_MEMLOCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MEMLOCK_RANGE"><a href="#_SC_MEMLOCK_RANGE">§</a> <a href="_SC_MEMLOCK_RANGE.c">_SC_MEMLOCK_RANGE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MEMORY_PROTECTION"><a href="#_SC_MEMORY_PROTECTION">§</a> <a href="_SC_MEMORY_PROTECTION.c">_SC_MEMORY_PROTECTION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MESSAGE_PASSING"><a href="#_SC_MESSAGE_PASSING">§</a> <a href="_SC_MESSAGE_PASSING.c">_SC_MESSAGE_PASSING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MONOTONIC_CLOCK"><a href="#_SC_MONOTONIC_CLOCK">§</a> <a href="_SC_MONOTONIC_CLOCK.c">_SC_MONOTONIC_CLOCK</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_MONOTONIC_CLOCK.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_MQ_OPEN_MAX"><a href="#_SC_MQ_OPEN_MAX">§</a> <a href="_SC_MQ_OPEN_MAX.c">_SC_MQ_OPEN_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_MQ_PRIO_MAX"><a href="#_SC_MQ_PRIO_MAX">§</a> <a href="_SC_MQ_PRIO_MAX.c">_SC_MQ_PRIO_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_NGROUPS_MAX"><a href="#_SC_NGROUPS_MAX">§</a> <a href="_SC_NGROUPS_MAX.c">_SC_NGROUPS_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_NPROCESSORS_CONF"><a href="#_SC_NPROCESSORS_CONF">§</a> <a href="_SC_NPROCESSORS_CONF.c">_SC_NPROCESSORS_CONF</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_NPROCESSORS_CONF.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_NPROCESSORS_ONLN"><a href="#_SC_NPROCESSORS_ONLN">§</a> <a href="_SC_NPROCESSORS_ONLN.c">_SC_NPROCESSORS_ONLN</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_NPROCESSORS_ONLN.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_NSIG"><a href="#_SC_NSIG">§</a> <a href="_SC_NSIG.c">_SC_NSIG</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_NSIG.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_OPEN_MAX"><a href="#_SC_OPEN_MAX">§</a> <a href="_SC_OPEN_MAX.c">_SC_OPEN_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_PAGESIZE"><a href="#_SC_PAGESIZE">§</a> <a href="_SC_PAGESIZE.c">_SC_PAGESIZE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_PAGE_SIZE"><a href="#_SC_PAGE_SIZE">§</a> <a href="_SC_PAGE_SIZE.c">_SC_PAGE_SIZE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_PRIORITIZED_IO"><a href="#_SC_PRIORITIZED_IO">§</a> <a href="_SC_PRIORITIZED_IO.c">_SC_PRIORITIZED_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_PRIORITY_SCHEDULING"><a href="#_SC_PRIORITY_SCHEDULING">§</a> <a href="_SC_PRIORITY_SCHEDULING.c">_SC_PRIORITY_SCHEDULING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_RAW_SOCKETS"><a href="#_SC_RAW_SOCKETS">§</a> <a href="_SC_RAW_SOCKETS.c">_SC_RAW_SOCKETS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_RAW_SOCKETS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_READER_WRITER_LOCKS"><a href="#_SC_READER_WRITER_LOCKS">§</a> <a href="_SC_READER_WRITER_LOCKS.c">_SC_READER_WRITER_LOCKS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_READER_WRITER_LOCKS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_REALTIME_SIGNALS"><a href="#_SC_REALTIME_SIGNALS">§</a> <a href="_SC_REALTIME_SIGNALS.c">_SC_REALTIME_SIGNALS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_REGEXP"><a href="#_SC_REGEXP">§</a> <a href="_SC_REGEXP.c">_SC_REGEXP</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_REGEXP.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_RE_DUP_MAX"><a href="#_SC_RE_DUP_MAX">§</a> <a href="_SC_RE_DUP_MAX.c">_SC_RE_DUP_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_RTSIG_MAX"><a href="#_SC_RTSIG_MAX">§</a> <a href="_SC_RTSIG_MAX.c">_SC_RTSIG_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SAVED_IDS"><a href="#_SC_SAVED_IDS">§</a> <a href="_SC_SAVED_IDS.c">_SC_SAVED_IDS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SEMAPHORES"><a href="#_SC_SEMAPHORES">§</a> <a href="_SC_SEMAPHORES.c">_SC_SEMAPHORES</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SEM_NSEMS_MAX"><a href="#_SC_SEM_NSEMS_MAX">§</a> <a href="_SC_SEM_NSEMS_MAX.c">_SC_SEM_NSEMS_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SEM_VALUE_MAX"><a href="#_SC_SEM_VALUE_MAX">§</a> <a href="_SC_SEM_VALUE_MAX.c">_SC_SEM_VALUE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SHARED_MEMORY_OBJECTS"><a href="#_SC_SHARED_MEMORY_OBJECTS">§</a> <a href="_SC_SHARED_MEMORY_OBJECTS.c">_SC_SHARED_MEMORY_OBJECTS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SHELL"><a href="#_SC_SHELL">§</a> <a href="_SC_SHELL.c">_SC_SHELL</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SHELL.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_SIGQUEUE_MAX"><a href="#_SC_SIGQUEUE_MAX">§</a> <a href="_SC_SIGQUEUE_MAX.c">_SC_SIGQUEUE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SPAWN"><a href="#_SC_SPAWN">§</a> <a href="_SC_SPAWN.c">_SC_SPAWN</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SPAWN.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_SPIN_LOCKS"><a href="#_SC_SPIN_LOCKS">§</a> <a href="_SC_SPIN_LOCKS.c">_SC_SPIN_LOCKS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SPIN_LOCKS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_SPORADIC_SERVER"><a href="#_SC_SPORADIC_SERVER">§</a> <a href="_SC_SPORADIC_SERVER.c">_SC_SPORADIC_SERVER</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SPORADIC_SERVER.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_SS_REPL_MAX"><a href="#_SC_SS_REPL_MAX">§</a> <a href="_SC_SS_REPL_MAX.c">_SC_SS_REPL_MAX</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SS_REPL_MAX.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_STREAM_MAX"><a href="#_SC_STREAM_MAX">§</a> <a href="_SC_STREAM_MAX.c">_SC_STREAM_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_SYMLOOP_MAX"><a href="#_SC_SYMLOOP_MAX">§</a> <a href="_SC_SYMLOOP_MAX.c">_SC_SYMLOOP_MAX</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_SYMLOOP_MAX.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_SYNCHRONIZED_IO"><a href="#_SC_SYNCHRONIZED_IO">§</a> <a href="_SC_SYNCHRONIZED_IO.c">_SC_SYNCHRONIZED_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREADS"><a href="#_SC_THREADS">§</a> <a href="_SC_THREADS.c">_SC_THREADS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_ATTR_STACKADDR"><a href="#_SC_THREAD_ATTR_STACKADDR">§</a> <a href="_SC_THREAD_ATTR_STACKADDR.c">_SC_THREAD_ATTR_STACKADDR</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_ATTR_STACKSIZE"><a href="#_SC_THREAD_ATTR_STACKSIZE">§</a> <a href="_SC_THREAD_ATTR_STACKSIZE.c">_SC_THREAD_ATTR_STACKSIZE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_CPUTIME"><a href="#_SC_THREAD_CPUTIME">§</a> <a href="_SC_THREAD_CPUTIME.c">_SC_THREAD_CPUTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_THREAD_CPUTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_DESTRUCTOR_ITERATIONS"><a href="#_SC_THREAD_DESTRUCTOR_ITERATIONS">§</a> <a href="_SC_THREAD_DESTRUCTOR_ITERATIONS.c">_SC_THREAD_DESTRUCTOR_ITERATIONS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_KEYS_MAX"><a href="#_SC_THREAD_KEYS_MAX">§</a> <a href="_SC_THREAD_KEYS_MAX.c">_SC_THREAD_KEYS_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_PRIORITY_SCHEDULING"><a href="#_SC_THREAD_PRIORITY_SCHEDULING">§</a> <a href="_SC_THREAD_PRIORITY_SCHEDULING.c">_SC_THREAD_PRIORITY_SCHEDULING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_PRIO_INHERIT"><a href="#_SC_THREAD_PRIO_INHERIT">§</a> <a href="_SC_THREAD_PRIO_INHERIT.c">_SC_THREAD_PRIO_INHERIT</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_PRIO_PROTECT"><a href="#_SC_THREAD_PRIO_PROTECT">§</a> <a href="_SC_THREAD_PRIO_PROTECT.c">_SC_THREAD_PRIO_PROTECT</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_PROCESS_SHARED"><a href="#_SC_THREAD_PROCESS_SHARED">§</a> <a href="_SC_THREAD_PROCESS_SHARED.c">_SC_THREAD_PROCESS_SHARED</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_ROBUST_PRIO_INHERIT"><a href="#_SC_THREAD_ROBUST_PRIO_INHERIT">§</a> <a href="_SC_THREAD_ROBUST_PRIO_INHERIT.c">_SC_THREAD_ROBUST_PRIO_INHERIT</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_THREAD_ROBUST_PRIO_INHERIT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_ROBUST_PRIO_PROTECT"><a href="#_SC_THREAD_ROBUST_PRIO_PROTECT">§</a> <a href="_SC_THREAD_ROBUST_PRIO_PROTECT.c">_SC_THREAD_ROBUST_PRIO_PROTECT</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_THREAD_ROBUST_PRIO_PROTECT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_SAFE_FUNCTIONS"><a href="#_SC_THREAD_SAFE_FUNCTIONS">§</a> <a href="_SC_THREAD_SAFE_FUNCTIONS.c">_SC_THREAD_SAFE_FUNCTIONS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_SPORADIC_SERVER"><a href="#_SC_THREAD_SPORADIC_SERVER">§</a> <a href="_SC_THREAD_SPORADIC_SERVER.c">_SC_THREAD_SPORADIC_SERVER</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_THREAD_SPORADIC_SERVER.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_STACK_MIN"><a href="#_SC_THREAD_STACK_MIN">§</a> <a href="_SC_THREAD_STACK_MIN.c">_SC_THREAD_STACK_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_THREAD_THREADS_MAX"><a href="#_SC_THREAD_THREADS_MAX">§</a> <a href="_SC_THREAD_THREADS_MAX.c">_SC_THREAD_THREADS_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_TIMEOUTS"><a href="#_SC_TIMEOUTS">§</a> <a href="_SC_TIMEOUTS.c">_SC_TIMEOUTS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_TIMEOUTS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_TIMERS"><a href="#_SC_TIMERS">§</a> <a href="_SC_TIMERS.c">_SC_TIMERS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_TIMER_MAX"><a href="#_SC_TIMER_MAX">§</a> <a href="_SC_TIMER_MAX.c">_SC_TIMER_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_TTY_NAME_MAX"><a href="#_SC_TTY_NAME_MAX">§</a> <a href="_SC_TTY_NAME_MAX.c">_SC_TTY_NAME_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_TYPED_MEMORY_OBJECTS"><a href="#_SC_TYPED_MEMORY_OBJECTS">§</a> <a href="_SC_TYPED_MEMORY_OBJECTS.c">_SC_TYPED_MEMORY_OBJECTS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_TYPED_MEMORY_OBJECTS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_TZNAME_MAX"><a href="#_SC_TZNAME_MAX">§</a> <a href="_SC_TZNAME_MAX.c">_SC_TZNAME_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_V8_ILP32_OFF32"><a href="#_SC_V8_ILP32_OFF32">§</a> <a href="_SC_V8_ILP32_OFF32.c">_SC_V8_ILP32_OFF32</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V8_ILP32_OFF32.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V8_ILP32_OFFBIG"><a href="#_SC_V8_ILP32_OFFBIG">§</a> <a href="_SC_V8_ILP32_OFFBIG.c">_SC_V8_ILP32_OFFBIG</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V8_ILP32_OFFBIG.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V8_LP64_OFF64"><a href="#_SC_V8_LP64_OFF64">§</a> <a href="_SC_V8_LP64_OFF64.c">_SC_V8_LP64_OFF64</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V8_LP64_OFF64.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V8_LPBIG_OFFBIG"><a href="#_SC_V8_LPBIG_OFFBIG">§</a> <a href="_SC_V8_LPBIG_OFFBIG.c">_SC_V8_LPBIG_OFFBIG</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V8_LPBIG_OFFBIG.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_VERSION"><a href="#_SC_VERSION">§</a> <a href="_SC_VERSION.c">_SC_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_CRYPT"><a href="#_SC_XOPEN_CRYPT">§</a> <a href="_SC_XOPEN_CRYPT.c">_SC_XOPEN_CRYPT</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_ENH_I18N"><a href="#_SC_XOPEN_ENH_I18N">§</a> <a href="_SC_XOPEN_ENH_I18N.c">_SC_XOPEN_ENH_I18N</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_REALTIME"><a href="#_SC_XOPEN_REALTIME">§</a> <a href="_SC_XOPEN_REALTIME.c">_SC_XOPEN_REALTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_XOPEN_REALTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_REALTIME_THREADS"><a href="#_SC_XOPEN_REALTIME_THREADS">§</a> <a href="_SC_XOPEN_REALTIME_THREADS.c">_SC_XOPEN_REALTIME_THREADS</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_XOPEN_REALTIME_THREADS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_SHM"><a href="#_SC_XOPEN_SHM">§</a> <a href="_SC_XOPEN_SHM.c">_SC_XOPEN_SHM</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_UNIX"><a href="#_SC_XOPEN_UNIX">§</a> <a href="_SC_XOPEN_UNIX.c">_SC_XOPEN_UNIX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_UUCP"><a href="#_SC_XOPEN_UUCP">§</a> <a href="_SC_XOPEN_UUCP.c">_SC_XOPEN_UUCP</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_XOPEN_UUCP.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_XOPEN_VERSION"><a href="#_SC_XOPEN_VERSION">§</a> <a href="_SC_XOPEN_VERSION.c">_SC_XOPEN_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_exit"><a href="#_exit">§</a> <a href="_exit.c">_exit</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="access"><a href="#access">§</a> <a href="access.c">access</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="alarm"><a href="#alarm">§</a> <a href="alarm.c">alarm</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="chdir"><a href="#chdir">§</a> <a href="chdir.c">chdir</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="chown"><a href="#chown">§</a> <a href="chown.c">chown</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="close"><a href="#close">§</a> <a href="close.c">close</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="confstr"><a href="#confstr">§</a> <a href="confstr.c">confstr</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="dup"><a href="#dup">§</a> <a href="dup.c">dup</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="dup2"><a href="#dup2">§</a> <a href="dup2.c">dup2</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="dup3"><a href="#dup3">§</a> <a href="dup3.c">dup3</a></th>
+            <td class="undeclared">hp-ux: <a href="dup3.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="execl"><a href="#execl">§</a> <a href="execl.c">execl</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="execle"><a href="#execle">§</a> <a href="execle.c">execle</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="execlp"><a href="#execlp">§</a> <a href="execlp.c">execlp</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="execv"><a href="#execv">§</a> <a href="execv.c">execv</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="execve"><a href="#execve">§</a> <a href="execve.c">execve</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="execvp"><a href="#execvp">§</a> <a href="execvp.c">execvp</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="faccessat"><a href="#faccessat">§</a> <a href="faccessat.c">faccessat</a></th>
+            <td class="undeclared">hp-ux: <a href="faccessat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fchdir"><a href="#fchdir">§</a> <a href="fchdir.c">fchdir</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="fchown"><a href="#fchown">§</a> <a href="fchown.c">fchown</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="fchownat"><a href="#fchownat">§</a> <a href="fchownat.c">fchownat</a></th>
+            <td class="undeclared">hp-ux: <a href="fchownat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fexecve"><a href="#fexecve">§</a> <a href="fexecve.c">fexecve</a></th>
+            <td class="undeclared">hp-ux: <a href="fexecve.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="fork"><a href="#fork">§</a> <a href="fork.c">fork</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="fpathconf"><a href="#fpathconf">§</a> <a href="fpathconf.c">fpathconf</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="ftruncate"><a href="#ftruncate">§</a> <a href="ftruncate.c">ftruncate</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getcwd"><a href="#getcwd">§</a> <a href="getcwd.c">getcwd</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getegid"><a href="#getegid">§</a> <a href="getegid.c">getegid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getentropy"><a href="#getentropy">§</a> <a href="getentropy.c">getentropy</a></th>
+            <td class="undeclared">hp-ux: <a href="getentropy.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="geteuid"><a href="#geteuid">§</a> <a href="geteuid.c">geteuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getgid"><a href="#getgid">§</a> <a href="getgid.c">getgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getgroups"><a href="#getgroups">§</a> <a href="getgroups.c">getgroups</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="gethostname"><a href="#gethostname">§</a> <a href="gethostname.c">gethostname</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getlogin"><a href="#getlogin">§</a> <a href="getlogin.c">getlogin</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getlogin_r"><a href="#getlogin_r">§</a> <a href="getlogin_r.c">getlogin_r</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getopt"><a href="#getopt">§</a> <a href="getopt.c">getopt</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getpgid"><a href="#getpgid">§</a> <a href="getpgid.c">getpgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getpgrp"><a href="#getpgrp">§</a> <a href="getpgrp.c">getpgrp</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getpid"><a href="#getpid">§</a> <a href="getpid.c">getpid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getppid"><a href="#getppid">§</a> <a href="getppid.c">getppid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getsid"><a href="#getsid">§</a> <a href="getsid.c">getsid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getuid"><a href="#getuid">§</a> <a href="getuid.c">getuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="gid_t"><a href="#gid_t">§</a> <a href="gid_t.c">gid_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="intptr_t"><a href="#intptr_t">§</a> <a href="intptr_t.c">intptr_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="isatty"><a href="#isatty">§</a> <a href="isatty.c">isatty</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="lchown"><a href="#lchown">§</a> <a href="lchown.c">lchown</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="link"><a href="#link">§</a> <a href="link.c">link</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="linkat"><a href="#linkat">§</a> <a href="linkat.c">linkat</a></th>
+            <td class="undeclared">hp-ux: <a href="linkat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="lseek"><a href="#lseek">§</a> <a href="lseek.c">lseek</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="off_t"><a href="#off_t">§</a> <a href="off_t.c">off_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="optarg"><a href="#optarg">§</a> <a href="optarg.c">optarg</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="opterr"><a href="#opterr">§</a> <a href="opterr.c">opterr</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="optind"><a href="#optind">§</a> <a href="optind.c">optind</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="optopt"><a href="#optopt">§</a> <a href="optopt.c">optopt</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pathconf"><a href="#pathconf">§</a> <a href="pathconf.c">pathconf</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pause"><a href="#pause">§</a> <a href="pause.c">pause</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pid_t"><a href="#pid_t">§</a> <a href="pid_t.c">pid_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pipe"><a href="#pipe">§</a> <a href="pipe.c">pipe</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pipe2"><a href="#pipe2">§</a> <a href="pipe2.c">pipe2</a></th>
+            <td class="undeclared">hp-ux: <a href="pipe2.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="posix_close"><a href="#posix_close">§</a> <a href="posix_close.c">posix_close</a></th>
+            <td class="undeclared">hp-ux: <a href="posix_close.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="pread"><a href="#pread">§</a> <a href="pread.c">pread</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="pwrite"><a href="#pwrite">§</a> <a href="pwrite.c">pwrite</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="read"><a href="#read">§</a> <a href="read.c">read</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="readlink"><a href="#readlink">§</a> <a href="readlink.c">readlink</a></th>
+            <td class="compile_error">hp-ux: <a href="readlink.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="readlinkat"><a href="#readlinkat">§</a> <a href="readlinkat.c">readlinkat</a></th>
+            <td class="undeclared">hp-ux: <a href="readlinkat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="rmdir"><a href="#rmdir">§</a> <a href="rmdir.c">rmdir</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setegid"><a href="#setegid">§</a> <a href="setegid.c">setegid</a></th>
+            <td class="undeclared">hp-ux: <a href="setegid.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="seteuid"><a href="#seteuid">§</a> <a href="seteuid.c">seteuid</a></th>
+            <td class="undeclared">hp-ux: <a href="seteuid.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="setgid"><a href="#setgid">§</a> <a href="setgid.c">setgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setpgid"><a href="#setpgid">§</a> <a href="setpgid.c">setpgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setsid"><a href="#setsid">§</a> <a href="setsid.c">setsid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setuid"><a href="#setuid">§</a> <a href="setuid.c">setuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="size_t"><a href="#size_t">§</a> <a href="size_t.c">size_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="sleep"><a href="#sleep">§</a> <a href="sleep.c">sleep</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="ssize_t"><a href="#ssize_t">§</a> <a href="ssize_t.c">ssize_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="symlink"><a href="#symlink">§</a> <a href="symlink.c">symlink</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="symlinkat"><a href="#symlinkat">§</a> <a href="symlinkat.c">symlinkat</a></th>
+            <td class="undeclared">hp-ux: <a href="symlinkat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="sysconf"><a href="#sysconf">§</a> <a href="sysconf.c">sysconf</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp"><a href="#tcgetpgrp">§</a> <a href="tcgetpgrp.c">tcgetpgrp</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp"><a href="#tcsetpgrp">§</a> <a href="tcsetpgrp.c">tcsetpgrp</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="truncate"><a href="#truncate">§</a> <a href="truncate.c">truncate</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="ttyname"><a href="#ttyname">§</a> <a href="ttyname.c">ttyname</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="ttyname_r"><a href="#ttyname_r">§</a> <a href="ttyname_r.c">ttyname_r</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uid_t"><a href="#uid_t">§</a> <a href="uid_t.c">uid_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="unlink"><a href="#unlink">§</a> <a href="unlink.c">unlink</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="unlinkat"><a href="#unlinkat">§</a> <a href="unlinkat.c">unlinkat</a></th>
+            <td class="undeclared">hp-ux: <a href="unlinkat.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="write"><a href="#write">§</a> <a href="write.c">write</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="ADV"><a href="#ADV">Optional: ADV</a></span><br>
+Advisory Information            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_ADVISORY_INFO"><a href="#_POSIX_ADVISORY_INFO">§</a> <a href="_POSIX_ADVISORY_INFO.c">_POSIX_ADVISORY_INFO</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_ADVISORY_INFO.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="CD"><a href="#CD">Optional: CD</a></span><br>
+C-Language Development Utilities            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX2_C_DEV"><a href="#_POSIX2_C_DEV">§</a> <a href="_POSIX2_C_DEV.c">_POSIX2_C_DEV</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="CPT"><a href="#CPT">Optional: CPT</a></span><br>
+Process CPU-Time Clocks            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_CPUTIME"><a href="#_POSIX_CPUTIME">§</a> <a href="_POSIX_CPUTIME.c">_POSIX_CPUTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_CPUTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="DC"><a href="#DC">Optional: DC</a></span><br>
+Device Control            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_DEVICE_CONTROL"><a href="#_POSIX_DEVICE_CONTROL">§</a> <a href="_POSIX_DEVICE_CONTROL.c">_POSIX_DEVICE_CONTROL</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_DEVICE_CONTROL.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="FR"><a href="#FR">Optional: FR</a></span><br>
+FORTRAN Runtime Utilities            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX2_FORT_RUN"><a href="#_POSIX2_FORT_RUN">§</a> <a href="_POSIX2_FORT_RUN.c">_POSIX2_FORT_RUN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="FSC"><a href="#FSC">Optional: FSC</a></span><br>
+File Synchronization            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_FSYNC"><a href="#_POSIX_FSYNC">§</a> <a href="_POSIX_FSYNC.c">_POSIX_FSYNC</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="fsync"><a href="#fsync">§</a> <a href="fsync.c">fsync</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="IP6"><a href="#IP6">Optional: IP6</a></span><br>
+IPV6            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_IPV6"><a href="#_POSIX_IPV6">§</a> <a href="_POSIX_IPV6.c">_POSIX_IPV6</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_IPV6.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="ML"><a href="#ML">Optional: ML</a></span><br>
+Process Memory Locking            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_MEMLOCK"><a href="#_POSIX_MEMLOCK">§</a> <a href="_POSIX_MEMLOCK.c">_POSIX_MEMLOCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MLR"><a href="#MLR">Optional: MLR</a></span><br>
+Range Memory Locking            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_MEMLOCK_RANGE"><a href="#_POSIX_MEMLOCK_RANGE">§</a> <a href="_POSIX_MEMLOCK_RANGE.c">_POSIX_MEMLOCK_RANGE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MSG"><a href="#MSG">Optional: MSG</a></span><br>
+Message Passing            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_MESSAGE_PASSING"><a href="#_POSIX_MESSAGE_PASSING">§</a> <a href="_POSIX_MESSAGE_PASSING.c">_POSIX_MESSAGE_PASSING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB"><a href="#OB">Optional: OB</a></span><br>
+Obsolescent            </th>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFF32_CFLAGS"><a href="#_CS_POSIX_V7_ILP32_OFF32_CFLAGS">§</a> <a href="_CS_POSIX_V7_ILP32_OFF32_CFLAGS.c">_CS_POSIX_V7_ILP32_OFF32_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFF32_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFF32_LDFLAGS"><a href="#_CS_POSIX_V7_ILP32_OFF32_LDFLAGS">§</a> <a href="_CS_POSIX_V7_ILP32_OFF32_LDFLAGS.c">_CS_POSIX_V7_ILP32_OFF32_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFF32_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFF32_LIBS"><a href="#_CS_POSIX_V7_ILP32_OFF32_LIBS">§</a> <a href="_CS_POSIX_V7_ILP32_OFF32_LIBS.c">_CS_POSIX_V7_ILP32_OFF32_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFF32_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFFBIG_CFLAGS"><a href="#_CS_POSIX_V7_ILP32_OFFBIG_CFLAGS">§</a> <a href="_CS_POSIX_V7_ILP32_OFFBIG_CFLAGS.c">_CS_POSIX_V7_ILP32_OFFBIG_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFFBIG_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS"><a href="#_CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS">§</a> <a href="_CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS.c">_CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFFBIG_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_ILP32_OFFBIG_LIBS"><a href="#_CS_POSIX_V7_ILP32_OFFBIG_LIBS">§</a> <a href="_CS_POSIX_V7_ILP32_OFFBIG_LIBS.c">_CS_POSIX_V7_ILP32_OFFBIG_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_ILP32_OFFBIG_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LP64_OFF64_CFLAGS"><a href="#_CS_POSIX_V7_LP64_OFF64_CFLAGS">§</a> <a href="_CS_POSIX_V7_LP64_OFF64_CFLAGS.c">_CS_POSIX_V7_LP64_OFF64_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LP64_OFF64_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LP64_OFF64_LDFLAGS"><a href="#_CS_POSIX_V7_LP64_OFF64_LDFLAGS">§</a> <a href="_CS_POSIX_V7_LP64_OFF64_LDFLAGS.c">_CS_POSIX_V7_LP64_OFF64_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LP64_OFF64_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LP64_OFF64_LIBS"><a href="#_CS_POSIX_V7_LP64_OFF64_LIBS">§</a> <a href="_CS_POSIX_V7_LP64_OFF64_LIBS.c">_CS_POSIX_V7_LP64_OFF64_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LP64_OFF64_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS"><a href="#_CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS">§</a> <a href="_CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS.c">_CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LPBIG_OFFBIG_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS"><a href="#_CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS">§</a> <a href="_CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS.c">_CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LPBIG_OFFBIG_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_LPBIG_OFFBIG_LIBS"><a href="#_CS_POSIX_V7_LPBIG_OFFBIG_LIBS">§</a> <a href="_CS_POSIX_V7_LPBIG_OFFBIG_LIBS.c">_CS_POSIX_V7_LPBIG_OFFBIG_LIBS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_LPBIG_OFFBIG_LIBS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_THREADS_CFLAGS"><a href="#_CS_POSIX_V7_THREADS_CFLAGS">§</a> <a href="_CS_POSIX_V7_THREADS_CFLAGS.c">_CS_POSIX_V7_THREADS_CFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_THREADS_CFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_THREADS_LDFLAGS"><a href="#_CS_POSIX_V7_THREADS_LDFLAGS">§</a> <a href="_CS_POSIX_V7_THREADS_LDFLAGS.c">_CS_POSIX_V7_THREADS_LDFLAGS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_THREADS_LDFLAGS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_POSIX_V7_WIDTH_RESTRICTED_ENVS"><a href="#_CS_POSIX_V7_WIDTH_RESTRICTED_ENVS">§</a> <a href="_CS_POSIX_V7_WIDTH_RESTRICTED_ENVS.c">_CS_POSIX_V7_WIDTH_RESTRICTED_ENVS</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_POSIX_V7_WIDTH_RESTRICTED_ENVS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_CS_V7_ENV"><a href="#_CS_V7_ENV">§</a> <a href="_CS_V7_ENV.c">_CS_V7_ENV</a></th>
+            <td class="undeclared">hp-ux: <a href="_CS_V7_ENV.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V7_ILP32_OFF32"><a href="#_POSIX_V7_ILP32_OFF32">§</a> <a href="_POSIX_V7_ILP32_OFF32.c">_POSIX_V7_ILP32_OFF32</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V7_ILP32_OFF32.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V7_ILP32_OFFBIG"><a href="#_POSIX_V7_ILP32_OFFBIG">§</a> <a href="_POSIX_V7_ILP32_OFFBIG.c">_POSIX_V7_ILP32_OFFBIG</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V7_ILP32_OFFBIG.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V7_LP64_OFF64"><a href="#_POSIX_V7_LP64_OFF64">§</a> <a href="_POSIX_V7_LP64_OFF64.c">_POSIX_V7_LP64_OFF64</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V7_LP64_OFF64.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_POSIX_V7_LPBIG_OFFBIG"><a href="#_POSIX_V7_LPBIG_OFFBIG">§</a> <a href="_POSIX_V7_LPBIG_OFFBIG.c">_POSIX_V7_LPBIG_OFFBIG</a></th>
+            <td class="missing_optional">hp-ux: <a href="_POSIX_V7_LPBIG_OFFBIG.hp-ux.err">missing_optional</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V7_ILP32_OFF32"><a href="#_SC_V7_ILP32_OFF32">§</a> <a href="_SC_V7_ILP32_OFF32.c">_SC_V7_ILP32_OFF32</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V7_ILP32_OFF32.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V7_ILP32_OFFBIG"><a href="#_SC_V7_ILP32_OFFBIG">§</a> <a href="_SC_V7_ILP32_OFFBIG.c">_SC_V7_ILP32_OFFBIG</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V7_ILP32_OFFBIG.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V7_LP64_OFF64"><a href="#_SC_V7_LP64_OFF64">§</a> <a href="_SC_V7_LP64_OFF64.c">_SC_V7_LP64_OFF64</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V7_LP64_OFF64.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_SC_V7_LPBIG_OFFBIG"><a href="#_SC_V7_LPBIG_OFFBIG">§</a> <a href="_SC_V7_LPBIG_OFFBIG.c">_SC_V7_LPBIG_OFFBIG</a></th>
+            <td class="undeclared">hp-ux: <a href="_SC_V7_LPBIG_OFFBIG.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="OB_and_XSI"><a href="#OB_and_XSI">Optional: OB XSI</a></span><br>
+Obsolescent&ensp;<i>and</i>&ensp;X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="encrypt"><a href="#encrypt">§</a> <a href="encrypt.c">encrypt</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="PIO"><a href="#PIO">Optional: PIO</a></span><br>
+Prioritized Input and Output            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_PRIORITIZED_IO"><a href="#_POSIX_PRIORITIZED_IO">§</a> <a href="_POSIX_PRIORITIZED_IO.c">_POSIX_PRIORITIZED_IO</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_PRIORITIZED_IO.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="PS"><a href="#PS">Optional: PS</a></span><br>
+Process Scheduling            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_PRIORITY_SCHEDULING"><a href="#_POSIX_PRIORITY_SCHEDULING">§</a> <a href="_POSIX_PRIORITY_SCHEDULING.c">_POSIX_PRIORITY_SCHEDULING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RPI"><a href="#RPI">Optional: RPI</a></span><br>
+Robust Mutex Priority Inheritance            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_ROBUST_PRIO_INHERIT"><a href="#_POSIX_THREAD_ROBUST_PRIO_INHERIT">§</a> <a href="_POSIX_THREAD_ROBUST_PRIO_INHERIT.c">_POSIX_THREAD_ROBUST_PRIO_INHERIT</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_ROBUST_PRIO_INHERIT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RPP"><a href="#RPP">Optional: RPP</a></span><br>
+Robust Mutex Priority Protection            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_ROBUST_PRIO_PROTECT"><a href="#_POSIX_THREAD_ROBUST_PRIO_PROTECT">§</a> <a href="_POSIX_THREAD_ROBUST_PRIO_PROTECT.c">_POSIX_THREAD_ROBUST_PRIO_PROTECT</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_ROBUST_PRIO_PROTECT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="RS"><a href="#RS">Optional: RS</a></span><br>
+Raw Sockets            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_RAW_SOCKETS"><a href="#_POSIX_RAW_SOCKETS">§</a> <a href="_POSIX_RAW_SOCKETS.c">_POSIX_RAW_SOCKETS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_RAW_SOCKETS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SD"><a href="#SD">Optional: SD</a></span><br>
+Software Development Utilities            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX2_SW_DEV"><a href="#_POSIX2_SW_DEV">§</a> <a href="_POSIX2_SW_DEV.c">_POSIX2_SW_DEV</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SHM"><a href="#SHM">Optional: SHM</a></span><br>
+Shared Memory Objects            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_SHARED_MEMORY_OBJECTS"><a href="#_POSIX_SHARED_MEMORY_OBJECTS">§</a> <a href="_POSIX_SHARED_MEMORY_OBJECTS.c">_POSIX_SHARED_MEMORY_OBJECTS</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SIO"><a href="#SIO">Optional: SIO</a></span><br>
+Synchronized Input and Output            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_SYNCHRONIZED_IO"><a href="#_POSIX_SYNCHRONIZED_IO">§</a> <a href="_POSIX_SYNCHRONIZED_IO.c">_POSIX_SYNCHRONIZED_IO</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="fdatasync"><a href="#fdatasync">§</a> <a href="fdatasync.c">fdatasync</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SPN"><a href="#SPN">Optional: SPN</a></span><br>
+Spawn            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_SPAWN"><a href="#_POSIX_SPAWN">§</a> <a href="_POSIX_SPAWN.c">_POSIX_SPAWN</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_SPAWN.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SS"><a href="#SS">Optional: SS</a></span><br>
+Process Sporadic Server            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_SPORADIC_SERVER"><a href="#_POSIX_SPORADIC_SERVER">§</a> <a href="_POSIX_SPORADIC_SERVER.c">_POSIX_SPORADIC_SERVER</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_SPORADIC_SERVER.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TCT"><a href="#TCT">Optional: TCT</a></span><br>
+Thread CPU-Time Clocks            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_CPUTIME"><a href="#_POSIX_THREAD_CPUTIME">§</a> <a href="_POSIX_THREAD_CPUTIME.c">_POSIX_THREAD_CPUTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_CPUTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TPI"><a href="#TPI">Optional: TPI</a></span><br>
+Non-Robust Mutex Priority Inheritance            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_PRIO_INHERIT"><a href="#_POSIX_THREAD_PRIO_INHERIT">§</a> <a href="_POSIX_THREAD_PRIO_INHERIT.c">_POSIX_THREAD_PRIO_INHERIT</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_PRIO_INHERIT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TPP"><a href="#TPP">Optional: TPP</a></span><br>
+Non-Robust Mutex Priority Protection            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_PRIO_PROTECT"><a href="#_POSIX_THREAD_PRIO_PROTECT">§</a> <a href="_POSIX_THREAD_PRIO_PROTECT.c">_POSIX_THREAD_PRIO_PROTECT</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_PRIO_PROTECT.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TPS"><a href="#TPS">Optional: TPS</a></span><br>
+Thread Execution Scheduling            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_PRIORITY_SCHEDULING"><a href="#_POSIX_THREAD_PRIORITY_SCHEDULING">§</a> <a href="_POSIX_THREAD_PRIORITY_SCHEDULING.c">_POSIX_THREAD_PRIORITY_SCHEDULING</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSA"><a href="#TSA">Optional: TSA</a></span><br>
+Thread Stack Address Attribute            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_ATTR_STACKADDR"><a href="#_POSIX_THREAD_ATTR_STACKADDR">§</a> <a href="_POSIX_THREAD_ATTR_STACKADDR.c">_POSIX_THREAD_ATTR_STACKADDR</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSH"><a href="#TSH">Optional: TSH</a></span><br>
+Thread Process-Shared Synchronization            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_PROCESS_SHARED"><a href="#_POSIX_THREAD_PROCESS_SHARED">§</a> <a href="_POSIX_THREAD_PROCESS_SHARED.c">_POSIX_THREAD_PROCESS_SHARED</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSP"><a href="#TSP">Optional: TSP</a></span><br>
+Thread Sporadic Server            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_SPORADIC_SERVER"><a href="#_POSIX_THREAD_SPORADIC_SERVER">§</a> <a href="_POSIX_THREAD_SPORADIC_SERVER.c">_POSIX_THREAD_SPORADIC_SERVER</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_THREAD_SPORADIC_SERVER.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TSS"><a href="#TSS">Optional: TSS</a></span><br>
+Thread Stack Size Attribute            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_THREAD_ATTR_STACKSIZE"><a href="#_POSIX_THREAD_ATTR_STACKSIZE">§</a> <a href="_POSIX_THREAD_ATTR_STACKSIZE.c">_POSIX_THREAD_ATTR_STACKSIZE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="TYM"><a href="#TYM">Optional: TYM</a></span><br>
+Typed Memory Objects            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX_TYPED_MEMORY_OBJECTS"><a href="#_POSIX_TYPED_MEMORY_OBJECTS">§</a> <a href="_POSIX_TYPED_MEMORY_OBJECTS.c">_POSIX_TYPED_MEMORY_OBJECTS</a></th>
+            <td class="undeclared">hp-ux: <a href="_POSIX_TYPED_MEMORY_OBJECTS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="UP"><a href="#UP">Optional: UP</a></span><br>
+User Portability Utilities            </th>
+          </tr>
+          <tr>
+            <th id="_POSIX2_UPE"><a href="#_POSIX2_UPE">§</a> <a href="_POSIX2_UPE.c">_POSIX2_UPE</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="UU"><a href="#UU">Optional: UU</a></span><br>
+UUCP Utilities            </th>
+          </tr>
+          <tr>
+            <th id="_XOPEN_UUCP"><a href="#_XOPEN_UUCP">§</a> <a href="_XOPEN_UUCP.c">_XOPEN_UUCP</a></th>
+            <td class="undeclared">hp-ux: <a href="_XOPEN_UUCP.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="F_LOCK"><a href="#F_LOCK">§</a> <a href="F_LOCK.c">F_LOCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="F_TEST"><a href="#F_TEST">§</a> <a href="F_TEST.c">F_TEST</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="F_TLOCK"><a href="#F_TLOCK">§</a> <a href="F_TLOCK.c">F_TLOCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="F_ULOCK"><a href="#F_ULOCK">§</a> <a href="F_ULOCK.c">F_ULOCK</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_CRYPT"><a href="#_XOPEN_CRYPT">§</a> <a href="_XOPEN_CRYPT.c">_XOPEN_CRYPT</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_ENH_I18N"><a href="#_XOPEN_ENH_I18N">§</a> <a href="_XOPEN_ENH_I18N.c">_XOPEN_ENH_I18N</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_REALTIME"><a href="#_XOPEN_REALTIME">§</a> <a href="_XOPEN_REALTIME.c">_XOPEN_REALTIME</a></th>
+            <td class="undeclared">hp-ux: <a href="_XOPEN_REALTIME.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_REALTIME_THREADS"><a href="#_XOPEN_REALTIME_THREADS">§</a> <a href="_XOPEN_REALTIME_THREADS.c">_XOPEN_REALTIME_THREADS</a></th>
+            <td class="undeclared">hp-ux: <a href="_XOPEN_REALTIME_THREADS.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_SHM"><a href="#_XOPEN_SHM">§</a> <a href="_XOPEN_SHM.c">_XOPEN_SHM</a></th>
+            <td class="undeclared">hp-ux: <a href="_XOPEN_SHM.hp-ux.err">undeclared</a></td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_UNIX"><a href="#_XOPEN_UNIX">§</a> <a href="_XOPEN_UNIX.c">_XOPEN_UNIX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="_XOPEN_VERSION"><a href="#_XOPEN_VERSION">§</a> <a href="_XOPEN_VERSION.c">_XOPEN_VERSION</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="crypt"><a href="#crypt">§</a> <a href="crypt.c">crypt</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="gethostid"><a href="#gethostid">§</a> <a href="gethostid.c">gethostid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getresgid"><a href="#getresgid">§</a> <a href="getresgid.c">getresgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="getresuid"><a href="#getresuid">§</a> <a href="getresuid.c">getresuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="lockf"><a href="#lockf">§</a> <a href="lockf.c">lockf</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="nice"><a href="#nice">§</a> <a href="nice.c">nice</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setregid"><a href="#setregid">§</a> <a href="setregid.c">setregid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setresgid"><a href="#setresgid">§</a> <a href="setresgid.c">setresgid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setresuid"><a href="#setresuid">§</a> <a href="setresuid.c">setresuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="setreuid"><a href="#setreuid">§</a> <a href="setreuid.c">setreuid</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="swab"><a href="#swab">§</a> <a href="swab.c">swab</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="sync"><a href="#sync">§</a> <a href="sync.c">sync</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

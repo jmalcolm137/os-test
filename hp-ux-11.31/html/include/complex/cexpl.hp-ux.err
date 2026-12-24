@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/cexpl.c -o complex/cexpl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/cexpl.c:1:21: error: complex.h: No such file or directory
+complex/cexpl.c:5: error: syntax error before '*' token
+complex/cexpl.c:5: error: 'complex' declared as function returning a function
+complex/cexpl.c:5: error: function 'complex' is initialized like a variable
+complex/cexpl.c:5: error: 'cexpl' undeclared here (not in a function)

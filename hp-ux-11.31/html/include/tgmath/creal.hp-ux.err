@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror tgmath/creal.c -o tgmath/creal -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+tgmath/creal.c:1:20: error: tgmath.h: No such file or directory
+tgmath/creal.c:3:2: error: #error "creal is not defined"

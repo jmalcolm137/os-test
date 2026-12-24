@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_SC_RAW_SOCKETS.c -o unistd/_SC_RAW_SOCKETS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_SC_RAW_SOCKETS.c:2: error: '_SC_RAW_SOCKETS' undeclared here (not in a function)

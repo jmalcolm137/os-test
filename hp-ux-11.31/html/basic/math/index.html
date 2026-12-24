@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">basic</a> &gt; math</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="math"><a href="#math">math</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="acos"><a href="#acos">§</a> <a href="acos.c">acos</a></th>
+            <td class="compile_error">hp-ux: <a href="acos.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="acosf"><a href="#acosf">§</a> <a href="acosf.c">acosf</a></th>
+            <td class="compile_error">hp-ux: <a href="acosf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="acosh"><a href="#acosh">§</a> <a href="acosh.c">acosh</a></th>
+            <td class="compile_error">hp-ux: <a href="acosh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="acoshf"><a href="#acoshf">§</a> <a href="acoshf.c">acoshf</a></th>
+            <td class="compile_error">hp-ux: <a href="acoshf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="acoshl"><a href="#acoshl">§</a> <a href="acoshl.c">acoshl</a></th>
+            <td class="compile_error">hp-ux: <a href="acoshl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="acosl"><a href="#acosl">§</a> <a href="acosl.c">acosl</a></th>
+            <td class="compile_error">hp-ux: <a href="acosl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asin"><a href="#asin">§</a> <a href="asin.c">asin</a></th>
+            <td class="compile_error">hp-ux: <a href="asin.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asinf"><a href="#asinf">§</a> <a href="asinf.c">asinf</a></th>
+            <td class="compile_error">hp-ux: <a href="asinf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asinh"><a href="#asinh">§</a> <a href="asinh.c">asinh</a></th>
+            <td class="compile_error">hp-ux: <a href="asinh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asinhf"><a href="#asinhf">§</a> <a href="asinhf.c">asinhf</a></th>
+            <td class="compile_error">hp-ux: <a href="asinhf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asinhl"><a href="#asinhl">§</a> <a href="asinhl.c">asinhl</a></th>
+            <td class="compile_error">hp-ux: <a href="asinhl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asinl"><a href="#asinl">§</a> <a href="asinl.c">asinl</a></th>
+            <td class="compile_error">hp-ux: <a href="asinl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atan"><a href="#atan">§</a> <a href="atan.c">atan</a></th>
+            <td class="compile_error">hp-ux: <a href="atan.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atan2"><a href="#atan2">§</a> <a href="atan2.c">atan2</a></th>
+            <td class="compile_error">hp-ux: <a href="atan2.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atan2f"><a href="#atan2f">§</a> <a href="atan2f.c">atan2f</a></th>
+            <td class="compile_error">hp-ux: <a href="atan2f.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atan2l"><a href="#atan2l">§</a> <a href="atan2l.c">atan2l</a></th>
+            <td class="compile_error">hp-ux: <a href="atan2l.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atanf"><a href="#atanf">§</a> <a href="atanf.c">atanf</a></th>
+            <td class="compile_error">hp-ux: <a href="atanf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atanh"><a href="#atanh">§</a> <a href="atanh.c">atanh</a></th>
+            <td class="compile_error">hp-ux: <a href="atanh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atanhf"><a href="#atanhf">§</a> <a href="atanhf.c">atanhf</a></th>
+            <td class="compile_error">hp-ux: <a href="atanhf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atanhl"><a href="#atanhl">§</a> <a href="atanhl.c">atanhl</a></th>
+            <td class="compile_error">hp-ux: <a href="atanhl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="atanl"><a href="#atanl">§</a> <a href="atanl.c">atanl</a></th>
+            <td class="compile_error">hp-ux: <a href="atanl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cbrt"><a href="#cbrt">§</a> <a href="cbrt.c">cbrt</a></th>
+            <td class="compile_error">hp-ux: <a href="cbrt.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cbrtf"><a href="#cbrtf">§</a> <a href="cbrtf.c">cbrtf</a></th>
+            <td class="compile_error">hp-ux: <a href="cbrtf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cbrtl"><a href="#cbrtl">§</a> <a href="cbrtl.c">cbrtl</a></th>
+            <td class="compile_error">hp-ux: <a href="cbrtl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ceil"><a href="#ceil">§</a> <a href="ceil.c">ceil</a></th>
+            <td class="compile_error">hp-ux: <a href="ceil.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ceilf"><a href="#ceilf">§</a> <a href="ceilf.c">ceilf</a></th>
+            <td class="compile_error">hp-ux: <a href="ceilf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ceill"><a href="#ceill">§</a> <a href="ceill.c">ceill</a></th>
+            <td class="compile_error">hp-ux: <a href="ceill.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="copysign"><a href="#copysign">§</a> <a href="copysign.c">copysign</a></th>
+            <td class="compile_error">hp-ux: <a href="copysign.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="copysignf"><a href="#copysignf">§</a> <a href="copysignf.c">copysignf</a></th>
+            <td class="compile_error">hp-ux: <a href="copysignf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="copysignl"><a href="#copysignl">§</a> <a href="copysignl.c">copysignl</a></th>
+            <td class="compile_error">hp-ux: <a href="copysignl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cos"><a href="#cos">§</a> <a href="cos.c">cos</a></th>
+            <td class="compile_error">hp-ux: <a href="cos.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cosf"><a href="#cosf">§</a> <a href="cosf.c">cosf</a></th>
+            <td class="compile_error">hp-ux: <a href="cosf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cosh"><a href="#cosh">§</a> <a href="cosh.c">cosh</a></th>
+            <td class="compile_error">hp-ux: <a href="cosh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="coshf"><a href="#coshf">§</a> <a href="coshf.c">coshf</a></th>
+            <td class="compile_error">hp-ux: <a href="coshf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="coshl"><a href="#coshl">§</a> <a href="coshl.c">coshl</a></th>
+            <td class="compile_error">hp-ux: <a href="coshl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="cosl"><a href="#cosl">§</a> <a href="cosl.c">cosl</a></th>
+            <td class="compile_error">hp-ux: <a href="cosl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erf"><a href="#erf">§</a> <a href="erf.c">erf</a></th>
+            <td class="compile_error">hp-ux: <a href="erf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erfc"><a href="#erfc">§</a> <a href="erfc.c">erfc</a></th>
+            <td class="compile_error">hp-ux: <a href="erfc.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erfcf"><a href="#erfcf">§</a> <a href="erfcf.c">erfcf</a></th>
+            <td class="compile_error">hp-ux: <a href="erfcf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erfcl"><a href="#erfcl">§</a> <a href="erfcl.c">erfcl</a></th>
+            <td class="compile_error">hp-ux: <a href="erfcl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erff"><a href="#erff">§</a> <a href="erff.c">erff</a></th>
+            <td class="compile_error">hp-ux: <a href="erff.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="erfl"><a href="#erfl">§</a> <a href="erfl.c">erfl</a></th>
+            <td class="compile_error">hp-ux: <a href="erfl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="exp"><a href="#exp">§</a> <a href="exp.c">exp</a></th>
+            <td class="compile_error">hp-ux: <a href="exp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="exp2"><a href="#exp2">§</a> <a href="exp2.c">exp2</a></th>
+            <td class="compile_error">hp-ux: <a href="exp2.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="exp2f"><a href="#exp2f">§</a> <a href="exp2f.c">exp2f</a></th>
+            <td class="compile_error">hp-ux: <a href="exp2f.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="exp2l"><a href="#exp2l">§</a> <a href="exp2l.c">exp2l</a></th>
+            <td class="compile_error">hp-ux: <a href="exp2l.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="expf"><a href="#expf">§</a> <a href="expf.c">expf</a></th>
+            <td class="compile_error">hp-ux: <a href="expf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="expl"><a href="#expl">§</a> <a href="expl.c">expl</a></th>
+            <td class="compile_error">hp-ux: <a href="expl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="expm1"><a href="#expm1">§</a> <a href="expm1.c">expm1</a></th>
+            <td class="compile_error">hp-ux: <a href="expm1.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="expm1f"><a href="#expm1f">§</a> <a href="expm1f.c">expm1f</a></th>
+            <td class="compile_error">hp-ux: <a href="expm1f.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="expm1l"><a href="#expm1l">§</a> <a href="expm1l.c">expm1l</a></th>
+            <td class="compile_error">hp-ux: <a href="expm1l.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fabs"><a href="#fabs">§</a> <a href="fabs.c">fabs</a></th>
+            <td class="compile_error">hp-ux: <a href="fabs.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fabsf"><a href="#fabsf">§</a> <a href="fabsf.c">fabsf</a></th>
+            <td class="compile_error">hp-ux: <a href="fabsf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fabsl"><a href="#fabsl">§</a> <a href="fabsl.c">fabsl</a></th>
+            <td class="compile_error">hp-ux: <a href="fabsl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fdim"><a href="#fdim">§</a> <a href="fdim.c">fdim</a></th>
+            <td class="compile_error">hp-ux: <a href="fdim.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fdimf"><a href="#fdimf">§</a> <a href="fdimf.c">fdimf</a></th>
+            <td class="compile_error">hp-ux: <a href="fdimf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fdiml"><a href="#fdiml">§</a> <a href="fdiml.c">fdiml</a></th>
+            <td class="compile_error">hp-ux: <a href="fdiml.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="floor"><a href="#floor">§</a> <a href="floor.c">floor</a></th>
+            <td class="compile_error">hp-ux: <a href="floor.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="floorf"><a href="#floorf">§</a> <a href="floorf.c">floorf</a></th>
+            <td class="compile_error">hp-ux: <a href="floorf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="floorl"><a href="#floorl">§</a> <a href="floorl.c">floorl</a></th>
+            <td class="compile_error">hp-ux: <a href="floorl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fma"><a href="#fma">§</a> <a href="fma.c">fma</a></th>
+            <td class="compile_error">hp-ux: <a href="fma.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmaf"><a href="#fmaf">§</a> <a href="fmaf.c">fmaf</a></th>
+            <td class="compile_error">hp-ux: <a href="fmaf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmal"><a href="#fmal">§</a> <a href="fmal.c">fmal</a></th>
+            <td class="compile_error">hp-ux: <a href="fmal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmax"><a href="#fmax">§</a> <a href="fmax.c">fmax</a></th>
+            <td class="compile_error">hp-ux: <a href="fmax.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmaxf"><a href="#fmaxf">§</a> <a href="fmaxf.c">fmaxf</a></th>
+            <td class="compile_error">hp-ux: <a href="fmaxf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmaxl"><a href="#fmaxl">§</a> <a href="fmaxl.c">fmaxl</a></th>
+            <td class="compile_error">hp-ux: <a href="fmaxl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmin"><a href="#fmin">§</a> <a href="fmin.c">fmin</a></th>
+            <td class="compile_error">hp-ux: <a href="fmin.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fminf"><a href="#fminf">§</a> <a href="fminf.c">fminf</a></th>
+            <td class="compile_error">hp-ux: <a href="fminf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fminl"><a href="#fminl">§</a> <a href="fminl.c">fminl</a></th>
+            <td class="compile_error">hp-ux: <a href="fminl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmod"><a href="#fmod">§</a> <a href="fmod.c">fmod</a></th>
+            <td class="compile_error">hp-ux: <a href="fmod.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmodf"><a href="#fmodf">§</a> <a href="fmodf.c">fmodf</a></th>
+            <td class="compile_error">hp-ux: <a href="fmodf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fmodl"><a href="#fmodl">§</a> <a href="fmodl.c">fmodl</a></th>
+            <td class="compile_error">hp-ux: <a href="fmodl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="frexp"><a href="#frexp">§</a> <a href="frexp.c">frexp</a></th>
+            <td class="compile_error">hp-ux: <a href="frexp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="frexpf"><a href="#frexpf">§</a> <a href="frexpf.c">frexpf</a></th>
+            <td class="compile_error">hp-ux: <a href="frexpf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="frexpl"><a href="#frexpl">§</a> <a href="frexpl.c">frexpl</a></th>
+            <td class="compile_error">hp-ux: <a href="frexpl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="hypot"><a href="#hypot">§</a> <a href="hypot.c">hypot</a></th>
+            <td class="compile_error">hp-ux: <a href="hypot.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="hypotf"><a href="#hypotf">§</a> <a href="hypotf.c">hypotf</a></th>
+            <td class="compile_error">hp-ux: <a href="hypotf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="hypotl"><a href="#hypotl">§</a> <a href="hypotl.c">hypotl</a></th>
+            <td class="compile_error">hp-ux: <a href="hypotl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ilogb"><a href="#ilogb">§</a> <a href="ilogb.c">ilogb</a></th>
+            <td class="compile_error">hp-ux: <a href="ilogb.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ilogbf"><a href="#ilogbf">§</a> <a href="ilogbf.c">ilogbf</a></th>
+            <td class="compile_error">hp-ux: <a href="ilogbf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ilogbl"><a href="#ilogbl">§</a> <a href="ilogbl.c">ilogbl</a></th>
+            <td class="compile_error">hp-ux: <a href="ilogbl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ldexp"><a href="#ldexp">§</a> <a href="ldexp.c">ldexp</a></th>
+            <td class="compile_error">hp-ux: <a href="ldexp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ldexpf"><a href="#ldexpf">§</a> <a href="ldexpf.c">ldexpf</a></th>
+            <td class="compile_error">hp-ux: <a href="ldexpf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ldexpl"><a href="#ldexpl">§</a> <a href="ldexpl.c">ldexpl</a></th>
+            <td class="compile_error">hp-ux: <a href="ldexpl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lgamma"><a href="#lgamma">§</a> <a href="lgamma.c">lgamma</a></th>
+            <td class="compile_error">hp-ux: <a href="lgamma.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lgammaf"><a href="#lgammaf">§</a> <a href="lgammaf.c">lgammaf</a></th>
+            <td class="compile_error">hp-ux: <a href="lgammaf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lgammal"><a href="#lgammal">§</a> <a href="lgammal.c">lgammal</a></th>
+            <td class="compile_error">hp-ux: <a href="lgammal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llrint"><a href="#llrint">§</a> <a href="llrint.c">llrint</a></th>
+            <td class="compile_error">hp-ux: <a href="llrint.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llrintf"><a href="#llrintf">§</a> <a href="llrintf.c">llrintf</a></th>
+            <td class="compile_error">hp-ux: <a href="llrintf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llrintl"><a href="#llrintl">§</a> <a href="llrintl.c">llrintl</a></th>
+            <td class="compile_error">hp-ux: <a href="llrintl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llround"><a href="#llround">§</a> <a href="llround.c">llround</a></th>
+            <td class="compile_error">hp-ux: <a href="llround.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llroundf"><a href="#llroundf">§</a> <a href="llroundf.c">llroundf</a></th>
+            <td class="compile_error">hp-ux: <a href="llroundf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="llroundl"><a href="#llroundl">§</a> <a href="llroundl.c">llroundl</a></th>
+            <td class="compile_error">hp-ux: <a href="llroundl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log"><a href="#log">§</a> <a href="log.c">log</a></th>
+            <td class="compile_error">hp-ux: <a href="log.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log10"><a href="#log10">§</a> <a href="log10.c">log10</a></th>
+            <td class="compile_error">hp-ux: <a href="log10.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log10f"><a href="#log10f">§</a> <a href="log10f.c">log10f</a></th>
+            <td class="compile_error">hp-ux: <a href="log10f.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log10l"><a href="#log10l">§</a> <a href="log10l.c">log10l</a></th>
+            <td class="compile_error">hp-ux: <a href="log10l.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log1p"><a href="#log1p">§</a> <a href="log1p.c">log1p</a></th>
+            <td class="compile_error">hp-ux: <a href="log1p.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log1pf"><a href="#log1pf">§</a> <a href="log1pf.c">log1pf</a></th>
+            <td class="compile_error">hp-ux: <a href="log1pf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log1pl"><a href="#log1pl">§</a> <a href="log1pl.c">log1pl</a></th>
+            <td class="compile_error">hp-ux: <a href="log1pl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log2"><a href="#log2">§</a> <a href="log2.c">log2</a></th>
+            <td class="compile_error">hp-ux: <a href="log2.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log2f"><a href="#log2f">§</a> <a href="log2f.c">log2f</a></th>
+            <td class="compile_error">hp-ux: <a href="log2f.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="log2l"><a href="#log2l">§</a> <a href="log2l.c">log2l</a></th>
+            <td class="compile_error">hp-ux: <a href="log2l.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="logb"><a href="#logb">§</a> <a href="logb.c">logb</a></th>
+            <td class="compile_error">hp-ux: <a href="logb.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="logbf"><a href="#logbf">§</a> <a href="logbf.c">logbf</a></th>
+            <td class="compile_error">hp-ux: <a href="logbf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="logbl"><a href="#logbl">§</a> <a href="logbl.c">logbl</a></th>
+            <td class="compile_error">hp-ux: <a href="logbl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="logf"><a href="#logf">§</a> <a href="logf.c">logf</a></th>
+            <td class="compile_error">hp-ux: <a href="logf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="logl"><a href="#logl">§</a> <a href="logl.c">logl</a></th>
+            <td class="compile_error">hp-ux: <a href="logl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lrint"><a href="#lrint">§</a> <a href="lrint.c">lrint</a></th>
+            <td class="compile_error">hp-ux: <a href="lrint.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lrintf"><a href="#lrintf">§</a> <a href="lrintf.c">lrintf</a></th>
+            <td class="compile_error">hp-ux: <a href="lrintf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lrintl"><a href="#lrintl">§</a> <a href="lrintl.c">lrintl</a></th>
+            <td class="compile_error">hp-ux: <a href="lrintl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lround"><a href="#lround">§</a> <a href="lround.c">lround</a></th>
+            <td class="compile_error">hp-ux: <a href="lround.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lroundf"><a href="#lroundf">§</a> <a href="lroundf.c">lroundf</a></th>
+            <td class="compile_error">hp-ux: <a href="lroundf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="lroundl"><a href="#lroundl">§</a> <a href="lroundl.c">lroundl</a></th>
+            <td class="compile_error">hp-ux: <a href="lroundl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="modf"><a href="#modf">§</a> <a href="modf.c">modf</a></th>
+            <td class="compile_error">hp-ux: <a href="modf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="modff"><a href="#modff">§</a> <a href="modff.c">modff</a></th>
+            <td class="compile_error">hp-ux: <a href="modff.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="modfl"><a href="#modfl">§</a> <a href="modfl.c">modfl</a></th>
+            <td class="compile_error">hp-ux: <a href="modfl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nan"><a href="#nan">§</a> <a href="nan.c">nan</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="nanf"><a href="#nanf">§</a> <a href="nanf.c">nanf</a></th>
+            <td class="compile_error">hp-ux: <a href="nanf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nanl"><a href="#nanl">§</a> <a href="nanl.c">nanl</a></th>
+            <td class="compile_error">hp-ux: <a href="nanl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nearbyint"><a href="#nearbyint">§</a> <a href="nearbyint.c">nearbyint</a></th>
+            <td class="compile_error">hp-ux: <a href="nearbyint.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nearbyintf"><a href="#nearbyintf">§</a> <a href="nearbyintf.c">nearbyintf</a></th>
+            <td class="compile_error">hp-ux: <a href="nearbyintf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nearbyintl"><a href="#nearbyintl">§</a> <a href="nearbyintl.c">nearbyintl</a></th>
+            <td class="compile_error">hp-ux: <a href="nearbyintl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nextafter"><a href="#nextafter">§</a> <a href="nextafter.c">nextafter</a></th>
+            <td class="compile_error">hp-ux: <a href="nextafter.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nextafterf"><a href="#nextafterf">§</a> <a href="nextafterf.c">nextafterf</a></th>
+            <td class="compile_error">hp-ux: <a href="nextafterf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nextafterl"><a href="#nextafterl">§</a> <a href="nextafterl.c">nextafterl</a></th>
+            <td class="compile_error">hp-ux: <a href="nextafterl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nexttoward"><a href="#nexttoward">§</a> <a href="nexttoward.c">nexttoward</a></th>
+            <td class="compile_error">hp-ux: <a href="nexttoward.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nexttowardf"><a href="#nexttowardf">§</a> <a href="nexttowardf.c">nexttowardf</a></th>
+            <td class="compile_error">hp-ux: <a href="nexttowardf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="nexttowardl"><a href="#nexttowardl">§</a> <a href="nexttowardl.c">nexttowardl</a></th>
+            <td class="compile_error">hp-ux: <a href="nexttowardl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pow"><a href="#pow">§</a> <a href="pow.c">pow</a></th>
+            <td class="compile_error">hp-ux: <a href="pow.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="powf"><a href="#powf">§</a> <a href="powf.c">powf</a></th>
+            <td class="compile_error">hp-ux: <a href="powf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="powl"><a href="#powl">§</a> <a href="powl.c">powl</a></th>
+            <td class="compile_error">hp-ux: <a href="powl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remainder"><a href="#remainder">§</a> <a href="remainder.c">remainder</a></th>
+            <td class="compile_error">hp-ux: <a href="remainder.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remainderf"><a href="#remainderf">§</a> <a href="remainderf.c">remainderf</a></th>
+            <td class="compile_error">hp-ux: <a href="remainderf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remainderl"><a href="#remainderl">§</a> <a href="remainderl.c">remainderl</a></th>
+            <td class="compile_error">hp-ux: <a href="remainderl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remquo"><a href="#remquo">§</a> <a href="remquo.c">remquo</a></th>
+            <td class="compile_error">hp-ux: <a href="remquo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remquof"><a href="#remquof">§</a> <a href="remquof.c">remquof</a></th>
+            <td class="compile_error">hp-ux: <a href="remquof.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="remquol"><a href="#remquol">§</a> <a href="remquol.c">remquol</a></th>
+            <td class="compile_error">hp-ux: <a href="remquol.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="rint"><a href="#rint">§</a> <a href="rint.c">rint</a></th>
+            <td class="compile_error">hp-ux: <a href="rint.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="rintf"><a href="#rintf">§</a> <a href="rintf.c">rintf</a></th>
+            <td class="compile_error">hp-ux: <a href="rintf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="rintl"><a href="#rintl">§</a> <a href="rintl.c">rintl</a></th>
+            <td class="compile_error">hp-ux: <a href="rintl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="round"><a href="#round">§</a> <a href="round.c">round</a></th>
+            <td class="compile_error">hp-ux: <a href="round.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="roundf"><a href="#roundf">§</a> <a href="roundf.c">roundf</a></th>
+            <td class="compile_error">hp-ux: <a href="roundf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="roundl"><a href="#roundl">§</a> <a href="roundl.c">roundl</a></th>
+            <td class="compile_error">hp-ux: <a href="roundl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalbln"><a href="#scalbln">§</a> <a href="scalbln.c">scalbln</a></th>
+            <td class="compile_error">hp-ux: <a href="scalbln.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalblnf"><a href="#scalblnf">§</a> <a href="scalblnf.c">scalblnf</a></th>
+            <td class="compile_error">hp-ux: <a href="scalblnf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalblnl"><a href="#scalblnl">§</a> <a href="scalblnl.c">scalblnl</a></th>
+            <td class="compile_error">hp-ux: <a href="scalblnl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalbn"><a href="#scalbn">§</a> <a href="scalbn.c">scalbn</a></th>
+            <td class="compile_error">hp-ux: <a href="scalbn.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalbnf"><a href="#scalbnf">§</a> <a href="scalbnf.c">scalbnf</a></th>
+            <td class="compile_error">hp-ux: <a href="scalbnf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="scalbnl"><a href="#scalbnl">§</a> <a href="scalbnl.c">scalbnl</a></th>
+            <td class="compile_error">hp-ux: <a href="scalbnl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sin"><a href="#sin">§</a> <a href="sin.c">sin</a></th>
+            <td class="compile_error">hp-ux: <a href="sin.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sinf"><a href="#sinf">§</a> <a href="sinf.c">sinf</a></th>
+            <td class="compile_error">hp-ux: <a href="sinf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sinh"><a href="#sinh">§</a> <a href="sinh.c">sinh</a></th>
+            <td class="compile_error">hp-ux: <a href="sinh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sinhf"><a href="#sinhf">§</a> <a href="sinhf.c">sinhf</a></th>
+            <td class="compile_error">hp-ux: <a href="sinhf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sinhl"><a href="#sinhl">§</a> <a href="sinhl.c">sinhl</a></th>
+            <td class="compile_error">hp-ux: <a href="sinhl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sinl"><a href="#sinl">§</a> <a href="sinl.c">sinl</a></th>
+            <td class="compile_error">hp-ux: <a href="sinl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sqrt"><a href="#sqrt">§</a> <a href="sqrt.c">sqrt</a></th>
+            <td class="compile_error">hp-ux: <a href="sqrt.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sqrtf"><a href="#sqrtf">§</a> <a href="sqrtf.c">sqrtf</a></th>
+            <td class="compile_error">hp-ux: <a href="sqrtf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="sqrtl"><a href="#sqrtl">§</a> <a href="sqrtl.c">sqrtl</a></th>
+            <td class="compile_error">hp-ux: <a href="sqrtl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tan"><a href="#tan">§</a> <a href="tan.c">tan</a></th>
+            <td class="compile_error">hp-ux: <a href="tan.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tanf"><a href="#tanf">§</a> <a href="tanf.c">tanf</a></th>
+            <td class="compile_error">hp-ux: <a href="tanf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tanh"><a href="#tanh">§</a> <a href="tanh.c">tanh</a></th>
+            <td class="compile_error">hp-ux: <a href="tanh.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tanhf"><a href="#tanhf">§</a> <a href="tanhf.c">tanhf</a></th>
+            <td class="compile_error">hp-ux: <a href="tanhf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tanhl"><a href="#tanhl">§</a> <a href="tanhl.c">tanhl</a></th>
+            <td class="compile_error">hp-ux: <a href="tanhl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tanl"><a href="#tanl">§</a> <a href="tanl.c">tanl</a></th>
+            <td class="compile_error">hp-ux: <a href="tanl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tgamma"><a href="#tgamma">§</a> <a href="tgamma.c">tgamma</a></th>
+            <td class="compile_error">hp-ux: <a href="tgamma.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tgammaf"><a href="#tgammaf">§</a> <a href="tgammaf.c">tgammaf</a></th>
+            <td class="compile_error">hp-ux: <a href="tgammaf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tgammal"><a href="#tgammal">§</a> <a href="tgammal.c">tgammal</a></th>
+            <td class="compile_error">hp-ux: <a href="tgammal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="trunc"><a href="#trunc">§</a> <a href="trunc.c">trunc</a></th>
+            <td class="compile_error">hp-ux: <a href="trunc.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="truncf"><a href="#truncf">§</a> <a href="truncf.c">truncf</a></th>
+            <td class="compile_error">hp-ux: <a href="truncf.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="truncl"><a href="#truncl">§</a> <a href="truncl.c">truncl</a></th>
+            <td class="compile_error">hp-ux: <a href="truncl.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="j0"><a href="#j0">§</a> <a href="j0.c">j0</a></th>
+            <td class="compile_error">hp-ux: <a href="j0.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="j1"><a href="#j1">§</a> <a href="j1.c">j1</a></th>
+            <td class="compile_error">hp-ux: <a href="j1.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="jn"><a href="#jn">§</a> <a href="jn.c">jn</a></th>
+            <td class="compile_error">hp-ux: <a href="jn.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="y0"><a href="#y0">§</a> <a href="y0.c">y0</a></th>
+            <td class="compile_error">hp-ux: <a href="y0.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="y1"><a href="#y1">§</a> <a href="y1.c">y1</a></th>
+            <td class="compile_error">hp-ux: <a href="y1.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="yn"><a href="#yn">§</a> <a href="yn.c">yn</a></th>
+            <td class="compile_error">hp-ux: <a href="yn.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

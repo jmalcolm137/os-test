@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror threads/cnd_destroy.c -o threads/cnd_destroy -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+threads/cnd_destroy.c:1:21: error: threads.h: No such file or directory
+threads/cnd_destroy.c:5: error: syntax error before '*' token
+threads/cnd_destroy.c:5: error: 'cnd_destroy' undeclared here (not in a function)

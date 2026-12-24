@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/roundl.c -o math/roundl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/roundl.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/roundl.c: In function 'test':
+math/roundl.c:35: error: void value not ignored as it ought to be
+math/roundl.c:37: error: implicit declaration of function 'roundl'
+math/roundl.c:37: warning: incompatible implicit declaration of built-in function 'roundl'
+math/roundl.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/roundl.c:41: error: (Each undeclared identifier is reported only once
+math/roundl.c:41: error: for each function it appears in.)
+math/roundl.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/roundl.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/roundl.c: In function 'main':
+math/roundl.c:75: error: implicit declaration of function 'nanl'

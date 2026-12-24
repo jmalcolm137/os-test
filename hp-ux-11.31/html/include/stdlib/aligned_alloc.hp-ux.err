@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/aligned_alloc.c -o stdlib/aligned_alloc -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/aligned_alloc.c:5: error: 'aligned_alloc' undeclared here (not in a function)

@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror complex/casinhf.c -o complex/casinhf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+complex/casinhf.c:1:21: error: complex.h: No such file or directory
+complex/casinhf.c:5: error: syntax error before '*' token
+complex/casinhf.c:5: error: 'complex' declared as function returning a function
+complex/casinhf.c:5: error: function 'complex' is initialized like a variable
+complex/casinhf.c:5: error: 'casinhf' undeclared here (not in a function)

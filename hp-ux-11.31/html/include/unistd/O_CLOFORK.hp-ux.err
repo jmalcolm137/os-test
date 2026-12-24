@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/O_CLOFORK.c -o unistd/O_CLOFORK -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/O_CLOFORK.c:2: error: 'O_CLOFORK' undeclared here (not in a function)

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_select/FD_SETSIZE.c -o sys_select/FD_SETSIZE -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+sys_select/FD_SETSIZE.c:2: error: 'FD_SETSIZE' undeclared here (not in a function)

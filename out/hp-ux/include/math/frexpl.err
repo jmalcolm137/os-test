@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/frexpl.c -o math/frexpl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/frexpl.c:5: error: 'frexpl' undeclared here (not in a function)

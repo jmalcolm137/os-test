@@ -1,0 +1,13 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/frexpl.c -o math/frexpl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/frexpl.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/frexpl.c: In function 'test':
+math/frexpl.c:35: error: void value not ignored as it ought to be
+math/frexpl.c:38: error: implicit declaration of function 'frexpl'
+math/frexpl.c:38: warning: incompatible implicit declaration of built-in function 'frexpl'
+math/frexpl.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/frexpl.c:42: error: (Each undeclared identifier is reported only once
+math/frexpl.c:42: error: for each function it appears in.)
+math/frexpl.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/frexpl.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/frexpl.c: In function 'main':
+math/frexpl.c:82: error: implicit declaration of function 'nanl'

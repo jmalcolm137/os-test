@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/mkdtemp.c -o stdlib/mkdtemp -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/mkdtemp.c:5: error: 'mkdtemp' undeclared here (not in a function)

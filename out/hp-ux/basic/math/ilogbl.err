@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/ilogbl.c -o math/ilogbl -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/ilogbl.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+math/ilogbl.c: In function 'test':
+math/ilogbl.c:36: error: void value not ignored as it ought to be
+math/ilogbl.c:38: error: implicit declaration of function 'ilogbl'
+math/ilogbl.c:42: error: 'math_errhandling' undeclared (first use in this function)
+math/ilogbl.c:42: error: (Each undeclared identifier is reported only once
+math/ilogbl.c:42: error: for each function it appears in.)
+math/ilogbl.c:42: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/ilogbl.c:49: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
+math/ilogbl.c: In function 'main':
+math/ilogbl.c:65: error: implicit declaration of function 'nanl'

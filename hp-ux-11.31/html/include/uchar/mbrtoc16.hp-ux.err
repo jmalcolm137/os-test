@@ -1,0 +1,10 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror uchar/mbrtoc16.c -o uchar/mbrtoc16 -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+uchar/mbrtoc16.c:1:19: error: uchar.h: No such file or directory
+uchar/mbrtoc16.c:5: error: syntax error before '*' token
+uchar/mbrtoc16.c:5: error: syntax error before '*' token
+cc1: warnings being treated as errors
+uchar/mbrtoc16.c:5: warning: type defaults to 'int' in declaration of 'size_t'
+uchar/mbrtoc16.c:5: error: 'size_t' declared as function returning a function
+uchar/mbrtoc16.c:5: error: function 'size_t' is initialized like a variable
+uchar/mbrtoc16.c:5: error: 'mbrtoc16' undeclared here (not in a function)
+uchar/mbrtoc16.c:5: warning: data definition has no type or storage class

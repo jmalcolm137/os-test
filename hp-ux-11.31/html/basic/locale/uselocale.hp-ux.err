@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration locale/uselocale.c -o locale/uselocale -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+locale/uselocale.c: In function 'main':
+locale/uselocale.c:9: error: 'locale_t' undeclared (first use in this function)
+locale/uselocale.c:9: error: (Each undeclared identifier is reported only once
+locale/uselocale.c:9: error: for each function it appears in.)
+locale/uselocale.c:9: error: syntax error before 'locale'
+locale/uselocale.c:10: error: 'locale' undeclared (first use in this function)
+locale/uselocale.c:10: error: syntax error before numeric constant
+locale/uselocale.c:13: error: 'old_locale' undeclared (first use in this function)
+locale/uselocale.c:13: error: 'LC_GLOBAL_LOCALE' undeclared (first use in this function)
+locale/uselocale.c:15: error: implicit declaration of function 'uselocale'
+locale/uselocale.c:15: error: syntax error before numeric constant

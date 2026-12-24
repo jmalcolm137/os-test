@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration uchar/mbrtoc32.c -o uchar/mbrtoc32 -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+uchar/mbrtoc32.c:4:19: error: uchar.h: No such file or directory
+uchar/mbrtoc32.c: In function 'main':
+uchar/mbrtoc32.c:20: warning: missing initializer
+uchar/mbrtoc32.c:20: warning: (near initialization for 'ps.__dummy')
+uchar/mbrtoc32.c:21: error: 'char32_t' undeclared (first use in this function)
+uchar/mbrtoc32.c:21: error: (Each undeclared identifier is reported only once
+uchar/mbrtoc32.c:21: error: for each function it appears in.)
+uchar/mbrtoc32.c:21: error: syntax error before 'c32'
+uchar/mbrtoc32.c:23: error: implicit declaration of function 'mbrtoc32'
+uchar/mbrtoc32.c:23: error: 'c32' undeclared (first use in this function)
+uchar/mbrtoc32.c:34: error: 'expected' undeclared (first use in this function)

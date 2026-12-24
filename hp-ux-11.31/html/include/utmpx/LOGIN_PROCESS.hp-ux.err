@@ -1,0 +1,6 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror utmpx/LOGIN_PROCESS.c -o utmpx/LOGIN_PROCESS -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+In file included from /usr/include/utmpx.h:25,
+                 from utmpx/LOGIN_PROCESS.c:7:
+/usr/include/sys/_timeval.h:33: error: syntax error before 'suseconds_t'
+In file included from utmpx/LOGIN_PROCESS.c:7:
+/usr/include/utmpx.h:47: error: field 'ut_tv' has incomplete type

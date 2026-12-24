@@ -1,0 +1,8 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration mqueue/mq_setattr.c -o mqueue/mq_setattr -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+mqueue/mq_setattr.c: In function 'main':
+mqueue/mq_setattr.c:106: error: 'O_CLOEXEC' undeclared (first use in this function)
+mqueue/mq_setattr.c:106: error: (Each undeclared identifier is reported only once
+mqueue/mq_setattr.c:106: error: for each function it appears in.)
+mqueue/mq_setattr.c:110: warning: suggest parentheses around comparison in operand of &
+mqueue/mq_setattr.c:128: warning: suggest parentheses around comparison in operand of &
+mqueue/mq_setattr.c:139: warning: suggest parentheses around comparison in operand of &

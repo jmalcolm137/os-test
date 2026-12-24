@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdio/open_memstream.c -o stdio/open_memstream -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdio/open_memstream.c:5: error: 'open_memstream' undeclared here (not in a function)

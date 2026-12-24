@@ -1,0 +1,23 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/cnd_timedwait.c -o threads/cnd_timedwait -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/cnd_timedwait.c:3:21: error: threads.h: No such file or directory
+threads/cnd_timedwait.c: In function 'main':
+threads/cnd_timedwait.c:9: error: 'cnd_t' undeclared (first use in this function)
+threads/cnd_timedwait.c:9: error: (Each undeclared identifier is reported only once
+threads/cnd_timedwait.c:9: error: for each function it appears in.)
+threads/cnd_timedwait.c:9: error: syntax error before 'cnd'
+threads/cnd_timedwait.c:10: error: implicit declaration of function 'cnd_init'
+threads/cnd_timedwait.c:10: error: 'cnd' undeclared (first use in this function)
+threads/cnd_timedwait.c:11: error: 'thrd_success' undeclared (first use in this function)
+threads/cnd_timedwait.c:13: error: 'thrd_busy' undeclared (first use in this function)
+threads/cnd_timedwait.c:14: error: 'thrd_nomem' undeclared (first use in this function)
+threads/cnd_timedwait.c:15: error: 'thrd_timedout' undeclared (first use in this function)
+threads/cnd_timedwait.c:16: error: 'thrd_error' undeclared (first use in this function)
+threads/cnd_timedwait.c:18: error: 'mtx_t' undeclared (first use in this function)
+threads/cnd_timedwait.c:18: error: syntax error before 'mtx'
+threads/cnd_timedwait.c:19: error: implicit declaration of function 'mtx_init'
+threads/cnd_timedwait.c:19: error: 'mtx' undeclared (first use in this function)
+threads/cnd_timedwait.c:19: error: 'mtx_timed' undeclared (first use in this function)
+threads/cnd_timedwait.c:27: error: implicit declaration of function 'mtx_lock'
+threads/cnd_timedwait.c:36: error: implicit declaration of function 'timespec_get'
+threads/cnd_timedwait.c:36: error: 'TIME_UTC' undeclared (first use in this function)
+threads/cnd_timedwait.c:37: error: implicit declaration of function 'cnd_timedwait'

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror string/strlcat.c -o string/strlcat -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+string/strlcat.c:5: error: 'strlcat' undeclared here (not in a function)

@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror ctype/isdigit_l.c -o ctype/isdigit_l -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+ctype/isdigit_l.c:5: error: syntax error before 'locale_t'
+ctype/isdigit_l.c:5: error: 'isdigit_l' undeclared here (not in a function)

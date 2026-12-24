@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/ilogbf.c -o math/ilogbf -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/ilogbf.c:5: error: 'ilogbf' undeclared here (not in a function)

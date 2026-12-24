@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/O_RSYNC.c -o stdlib/O_RSYNC -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/O_RSYNC.c:3: error: 'O_RSYNC' undeclared here (not in a function)

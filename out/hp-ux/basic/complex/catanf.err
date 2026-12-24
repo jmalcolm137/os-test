@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/catanf.c -o complex/catanf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/catanf.c:4:21: error: complex.h: No such file or directory
+complex/catanf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/catanf.c:22: error: syntax error before 'input1'
+complex/catanf.c: In function 'test':
+complex/catanf.c:24: error: syntax error before 'output'
+complex/catanf.c:25: error: 'flags' undeclared (first use in this function)
+complex/catanf.c:25: error: (Each undeclared identifier is reported only once
+complex/catanf.c:25: error: for each function it appears in.)
+complex/catanf.c:27: error: implicit declaration of function 'crealf'
+complex/catanf.c:27: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/catanf.c:27: error: 'output' undeclared (first use in this function)
+complex/catanf.c:29: error: 'lower' undeclared (first use in this function)
+complex/catanf.c:30: error: 'expected' undeclared (first use in this function)
+complex/catanf.c:31: error: 'upper' undeclared (first use in this function)
+complex/catanf.c:40: error: 'variant' undeclared (first use in this function)
+complex/catanf.c:40: error: 'input1' undeclared (first use in this function)
+complex/catanf.c:40: error: implicit declaration of function 'cimagf'
+complex/catanf.c:40: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/catanf.c:46: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/catanf.c: In function 'main':
+complex/catanf.c:70: error: implicit declaration of function 'CMPLXF'
+complex/catanf.c:72: error: implicit declaration of function 'nanf'
+complex/catanf.c:73: error: implicit declaration of function 'strtof'

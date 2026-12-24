@@ -1,0 +1,19 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration semaphore/sem_clockwait.c -o semaphore/sem_clockwait -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+In file included from /usr/include/time.h:12,
+                 from semaphore/sem_clockwait.c:5:
+/usr/include/sys/_time.h:56: error: syntax error before 'extern'
+In file included from /usr/include/time.h:12,
+                 from semaphore/sem_clockwait.c:5:
+/usr/include/sys/_time.h:173: error: syntax error before 'int'
+In file included from semaphore/sem_clockwait.c:5:
+/usr/include/time.h:20: error: syntax error before '_BEGIN_EXT_CDECL'
+In file included from semaphore/sem_clockwait.c:5:
+/usr/include/time.h:59: error: syntax error before 'extern'
+In file included from semaphore/../basic.h:2,
+                 from semaphore/sem_clockwait.c:7:
+/opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/stdarg.h:43: error: syntax error before 'typedef'
+semaphore/sem_clockwait.c: In function 'main':
+semaphore/sem_clockwait.c:15: error: 'CLOCK_MONOTONIC' undeclared (first use in this function)
+semaphore/sem_clockwait.c:15: error: (Each undeclared identifier is reported only once
+semaphore/sem_clockwait.c:15: error: for each function it appears in.)
+semaphore/sem_clockwait.c:17: error: implicit declaration of function 'sem_clockwait'

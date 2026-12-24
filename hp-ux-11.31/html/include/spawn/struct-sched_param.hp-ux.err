@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror spawn/struct-sched_param.c -o spawn/struct-sched_param -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+spawn/struct-sched_param.c:2:19: error: spawn.h: No such file or directory

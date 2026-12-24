@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fenv/feclearexcept.c -o fenv/feclearexcept -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+fenv/feclearexcept.c:5: warning: initialization from incompatible pointer type

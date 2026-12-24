@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror unistd/_POSIX_V7_LPBIG_OFFBIG.c -o unistd/_POSIX_V7_LPBIG_OFFBIG -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+unistd/_POSIX_V7_LPBIG_OFFBIG.c:5:2: error: #error "_POSIX_V7_LPBIG_OFFBIG is not defined"

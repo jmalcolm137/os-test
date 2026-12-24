@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror sys_mman/posix_typed_mem_get_info.c -o sys_mman/posix_typed_mem_get_info -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+cc1: warnings being treated as errors
+sys_mman/posix_typed_mem_get_info.c:6: warning: 'struct posix_typed_mem_info' declared inside parameter list
+sys_mman/posix_typed_mem_get_info.c:6: warning: its scope is only this definition or declaration, which is probably not what you want
+sys_mman/posix_typed_mem_get_info.c:6: error: 'posix_typed_mem_get_info' undeclared here (not in a function)

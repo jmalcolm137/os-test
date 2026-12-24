@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror math/asinl.c -o math/asinl -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+math/asinl.c:5: error: 'asinl' undeclared here (not in a function)

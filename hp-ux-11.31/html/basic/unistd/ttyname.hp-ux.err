@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration unistd/ttyname.c -o unistd/ttyname -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+unistd/ttyname.c: In function 'main':
+unistd/ttyname.c:14: error: implicit declaration of function 'posix_openpt'
+unistd/ttyname.c:54: error: implicit declaration of function 'strsignal'

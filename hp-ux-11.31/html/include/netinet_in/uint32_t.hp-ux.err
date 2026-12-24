@@ -1,0 +1,12 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror netinet_in/uint32_t.c -o netinet_in/uint32_t -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+In file included from /opt/TWWfsw/gcc402/lib/gcc/hppa2.0-hp-hpux11.23/4.0.2/include/netinet/in.h:322,
+                 from netinet_in/uint32_t.c:1:
+/usr/include/netinet/in6.h:372: error: syntax error before 'inet6_rth_space'
+/usr/include/netinet/in6.h:373: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:378: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:379: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:381: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:382: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:383: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:385: error: syntax error before 'socklen_t'
+/usr/include/netinet/in6.h:387: error: syntax error before 'socklen_t'

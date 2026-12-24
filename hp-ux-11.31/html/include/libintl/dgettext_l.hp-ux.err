@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror libintl/dgettext_l.c -o libintl/dgettext_l -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+libintl/dgettext_l.c:1:21: error: libintl.h: No such file or directory
+libintl/dgettext_l.c:5: error: syntax error before 'locale_t'
+libintl/dgettext_l.c:5: error: 'dgettext_l' undeclared here (not in a function)

@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/posix_fallocate.c -o fcntl/posix_fallocate -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/posix_fallocate.c:6: error: 'posix_fallocate' undeclared here (not in a function)

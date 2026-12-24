@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration stdlib/qsort_r.c -o stdlib/qsort_r -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+stdlib/qsort_r.c: In function 'main':
+stdlib/qsort_r.c:21: error: implicit declaration of function 'qsort_r'

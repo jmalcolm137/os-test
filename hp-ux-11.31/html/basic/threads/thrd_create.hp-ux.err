@@ -1,0 +1,15 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/thrd_create.c -o threads/thrd_create -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/thrd_create.c:3:21: error: threads.h: No such file or directory
+threads/thrd_create.c: In function 'main':
+threads/thrd_create.c:20: error: 'thrd_t' undeclared (first use in this function)
+threads/thrd_create.c:20: error: (Each undeclared identifier is reported only once
+threads/thrd_create.c:20: error: for each function it appears in.)
+threads/thrd_create.c:20: error: syntax error before 'thrd'
+threads/thrd_create.c:21: error: implicit declaration of function 'thrd_create'
+threads/thrd_create.c:21: error: 'thrd' undeclared (first use in this function)
+threads/thrd_create.c:22: error: 'thrd_success' undeclared (first use in this function)
+threads/thrd_create.c:24: error: 'thrd_busy' undeclared (first use in this function)
+threads/thrd_create.c:25: error: 'thrd_nomem' undeclared (first use in this function)
+threads/thrd_create.c:26: error: 'thrd_timedout' undeclared (first use in this function)
+threads/thrd_create.c:27: error: 'thrd_error' undeclared (first use in this function)
+threads/thrd_create.c:31: error: implicit declaration of function 'thrd_sleep'

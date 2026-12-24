@@ -1,0 +1,17 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration threads/thrd_equal.c -o threads/thrd_equal -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+threads/thrd_equal.c:3:21: error: threads.h: No such file or directory
+threads/thrd_equal.c: In function 'main':
+threads/thrd_equal.c:15: error: 'thrd_t' undeclared (first use in this function)
+threads/thrd_equal.c:15: error: (Each undeclared identifier is reported only once
+threads/thrd_equal.c:15: error: for each function it appears in.)
+threads/thrd_equal.c:15: error: syntax error before 'self'
+threads/thrd_equal.c:16: error: implicit declaration of function 'thrd_equal'
+threads/thrd_equal.c:16: error: 'self' undeclared (first use in this function)
+threads/thrd_equal.c:18: error: syntax error before 'thrd'
+threads/thrd_equal.c:19: error: implicit declaration of function 'thrd_create'
+threads/thrd_equal.c:19: error: 'thrd' undeclared (first use in this function)
+threads/thrd_equal.c:20: error: 'thrd_success' undeclared (first use in this function)
+threads/thrd_equal.c:22: error: 'thrd_busy' undeclared (first use in this function)
+threads/thrd_equal.c:23: error: 'thrd_nomem' undeclared (first use in this function)
+threads/thrd_equal.c:24: error: 'thrd_timedout' undeclared (first use in this function)
+threads/thrd_equal.c:25: error: 'thrd_error' undeclared (first use in this function)

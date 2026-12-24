@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../../index.html">os-test</a> &gt; <a href="../index.html">include</a> &gt; stdint</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th colspan="6">Outcomes</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good</td>
+          <td class="missing_optional">Missing optional</td>
+          <td class="outside_libc">Outside libc</td>
+        </tr>
+        <tr>
+          <th>Partial</th>
+          <td class="extension">Extension</td>
+          <td class="previous_posix">Previous posix</td>
+        </tr>
+        <tr>
+          <th>Neutral</th>
+          <td class="none">None</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="compile_error">Compile error</td>
+          <td class="incompatible">Incompatible</td>
+          <td class="missing_header">Missing header</td>
+          <td class="undeclared">Undeclared</td>
+          <td class="undefined">Undefined reference</td>
+          <td class="unknown_type">Unknown type</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is <samp>good</samp> if the declaration is present
+         in the header and can be linked with libc. This outcome means the test
+         succeeded with the appropriate <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros and the standard
+         libraries libc, libpthread, libm, librt, and libxnet.</p>
+      <p><b>Missing optional.</b> A cell is <samp>missing_optional</samp> if the
+         test could not be compiled, but the declaration is optional in POSIX
+         and need not be provided.</p>
+      <p><b>Outside libc.</b> A cell is <samp>outside_libc</samp> if the test
+         could be compiled, but had to be linked with another standard library
+         than the ones prescribed by POSIX: libc, libpthread, libm, librt, and
+         libxnet. This may not conform to POSIX depending on the linking options
+         provided by getconf(1)/confstr(3).</p>
+      <p><b>Extension.</b> A cell is <samp>extension</samp> if the test could
+         not be compiled with the <code>_POSIX_C_SOURCE</code> and
+         <code>_XOPEN_SOURCE</code> feature macros, but it could instead be
+         compiled with other system-specific feature macros that provide the
+         entire API. This outcome means the system header feature macro logic
+         does not support the latest POSIX.1-2024 standard and only receives
+         partial credit. This outcome typically indicates a declaration new to
+         POSIX.1-2024.</p>
+      <p><b>Previous posix.</b> A cell is <samp>previous_posix</samp> if the
+         test could not be compiled with the
+         <code>-D_POSIX_C_SOURCE=202405</code> or
+         <code>-D_XOPEN_SOURCE=800</code> feature macros from the POSIX.1-2024
+         standard, but the test could instead be compiled with the older
+         <code>-D_POSIX_C_SOURCE=200809L</code> or
+         <code>-D_XOPEN_SOURCE=700</code>
+         feature macros from the older POSIX.1-2008 standard. This
+         outcome means the system header feature macro logic does not support
+         the latest POSIX.1-2024 standard and only receives partial credit. In
+         particular, the header did not check if the value was higher than the
+         supported value, but instead hard-coded the supported values, and
+         failed to be forward compatible with new standard versions.</p>
+      <p><b>None.</b> A cell is <samp>none</samp> if there is no test data
+         result for that operating system.</p>
+      <p><b>Compile error.</b> A cell is <samp>compile_error</samp> if the test
+         could not be compiled and the error message was not recognized as a
+         more precise error test outcome.</p>
+      <p><b>Incompatible.</b> A cell is <samp>incompatible</samp> if the
+          declaration existed in the header, but had a signature that is
+          incompatible with the standardized declaration. This outcome typically
+          indicates a type error in the declaration. Addressing the issue may
+          require an incompatible ABI change or special compatibility logic.</p>
+      <p><b>Missing header.</b> A cell is <samp>missing_header</samp> if the
+         header did not exist.</p>
+      <p><b>Undeclared.</b> A cell is <samp>undeclared</samp> if the header
+         did not contain the declaration.</p>
+      <p><b>Undefined reference.</b> A cell is <samp>undefined</samp> if the
+         test could be compiled, but could not be linked with the standard
+         library.</p>
+      <p><b>Unknown type.</b> A cell is <samp>unknown_type</samp> if the test
+         could not be compiled and failed because a required type was not
+         declared. In some cases, functions fail because the header omitted a
+         required type for a function and instead declared the function in an
+         alternate fashion with an incompatible alias for the type.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="stdint"><a href="#stdint">stdint</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="INT16_C"><a href="#INT16_C">§</a> <a href="INT16_C.c">INT16_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT16_MAX"><a href="#INT16_MAX">§</a> <a href="INT16_MAX.c">INT16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT16_MIN"><a href="#INT16_MIN">§</a> <a href="INT16_MIN.c">INT16_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT32_C"><a href="#INT32_C">§</a> <a href="INT32_C.c">INT32_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT32_MAX"><a href="#INT32_MAX">§</a> <a href="INT32_MAX.c">INT32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT32_MIN"><a href="#INT32_MIN">§</a> <a href="INT32_MIN.c">INT32_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT64_C"><a href="#INT64_C">§</a> <a href="INT64_C.c">INT64_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT64_MAX"><a href="#INT64_MAX">§</a> <a href="INT64_MAX.c">INT64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT64_MIN"><a href="#INT64_MIN">§</a> <a href="INT64_MIN.c">INT64_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT8_C"><a href="#INT8_C">§</a> <a href="INT8_C.c">INT8_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT8_MAX"><a href="#INT8_MAX">§</a> <a href="INT8_MAX.c">INT8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT8_MIN"><a href="#INT8_MIN">§</a> <a href="INT8_MIN.c">INT8_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INTMAX_C"><a href="#INTMAX_C">§</a> <a href="INTMAX_C.c">INTMAX_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INTMAX_MAX"><a href="#INTMAX_MAX">§</a> <a href="INTMAX_MAX.c">INTMAX_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INTMAX_MIN"><a href="#INTMAX_MIN">§</a> <a href="INTMAX_MIN.c">INTMAX_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INTPTR_MAX"><a href="#INTPTR_MAX">§</a> <a href="INTPTR_MAX.c">INTPTR_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INTPTR_MIN"><a href="#INTPTR_MIN">§</a> <a href="INTPTR_MIN.c">INTPTR_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST16_MAX"><a href="#INT_FAST16_MAX">§</a> <a href="INT_FAST16_MAX.c">INT_FAST16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST16_MIN"><a href="#INT_FAST16_MIN">§</a> <a href="INT_FAST16_MIN.c">INT_FAST16_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST32_MAX"><a href="#INT_FAST32_MAX">§</a> <a href="INT_FAST32_MAX.c">INT_FAST32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST32_MIN"><a href="#INT_FAST32_MIN">§</a> <a href="INT_FAST32_MIN.c">INT_FAST32_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST64_MAX"><a href="#INT_FAST64_MAX">§</a> <a href="INT_FAST64_MAX.c">INT_FAST64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST64_MIN"><a href="#INT_FAST64_MIN">§</a> <a href="INT_FAST64_MIN.c">INT_FAST64_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST8_MAX"><a href="#INT_FAST8_MAX">§</a> <a href="INT_FAST8_MAX.c">INT_FAST8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_FAST8_MIN"><a href="#INT_FAST8_MIN">§</a> <a href="INT_FAST8_MIN.c">INT_FAST8_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST16_MAX"><a href="#INT_LEAST16_MAX">§</a> <a href="INT_LEAST16_MAX.c">INT_LEAST16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST16_MIN"><a href="#INT_LEAST16_MIN">§</a> <a href="INT_LEAST16_MIN.c">INT_LEAST16_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST32_MAX"><a href="#INT_LEAST32_MAX">§</a> <a href="INT_LEAST32_MAX.c">INT_LEAST32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST32_MIN"><a href="#INT_LEAST32_MIN">§</a> <a href="INT_LEAST32_MIN.c">INT_LEAST32_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST64_MAX"><a href="#INT_LEAST64_MAX">§</a> <a href="INT_LEAST64_MAX.c">INT_LEAST64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST64_MIN"><a href="#INT_LEAST64_MIN">§</a> <a href="INT_LEAST64_MIN.c">INT_LEAST64_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST8_MAX"><a href="#INT_LEAST8_MAX">§</a> <a href="INT_LEAST8_MAX.c">INT_LEAST8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="INT_LEAST8_MIN"><a href="#INT_LEAST8_MIN">§</a> <a href="INT_LEAST8_MIN.c">INT_LEAST8_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="PTRDIFF_MAX"><a href="#PTRDIFF_MAX">§</a> <a href="PTRDIFF_MAX.c">PTRDIFF_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="PTRDIFF_MIN"><a href="#PTRDIFF_MIN">§</a> <a href="PTRDIFF_MIN.c">PTRDIFF_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SIG_ATOMIC_MAX"><a href="#SIG_ATOMIC_MAX">§</a> <a href="SIG_ATOMIC_MAX.c">SIG_ATOMIC_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SIG_ATOMIC_MIN"><a href="#SIG_ATOMIC_MIN">§</a> <a href="SIG_ATOMIC_MIN.c">SIG_ATOMIC_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="SIZE_MAX"><a href="#SIZE_MAX">§</a> <a href="SIZE_MAX.c">SIZE_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT16_C"><a href="#UINT16_C">§</a> <a href="UINT16_C.c">UINT16_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT16_MAX"><a href="#UINT16_MAX">§</a> <a href="UINT16_MAX.c">UINT16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT32_C"><a href="#UINT32_C">§</a> <a href="UINT32_C.c">UINT32_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT32_MAX"><a href="#UINT32_MAX">§</a> <a href="UINT32_MAX.c">UINT32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT64_C"><a href="#UINT64_C">§</a> <a href="UINT64_C.c">UINT64_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT64_MAX"><a href="#UINT64_MAX">§</a> <a href="UINT64_MAX.c">UINT64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT8_C"><a href="#UINT8_C">§</a> <a href="UINT8_C.c">UINT8_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT8_MAX"><a href="#UINT8_MAX">§</a> <a href="UINT8_MAX.c">UINT8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINTMAX_C"><a href="#UINTMAX_C">§</a> <a href="UINTMAX_C.c">UINTMAX_C</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINTMAX_MAX"><a href="#UINTMAX_MAX">§</a> <a href="UINTMAX_MAX.c">UINTMAX_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINTPTR_MAX"><a href="#UINTPTR_MAX">§</a> <a href="UINTPTR_MAX.c">UINTPTR_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_FAST16_MAX"><a href="#UINT_FAST16_MAX">§</a> <a href="UINT_FAST16_MAX.c">UINT_FAST16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_FAST32_MAX"><a href="#UINT_FAST32_MAX">§</a> <a href="UINT_FAST32_MAX.c">UINT_FAST32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_FAST64_MAX"><a href="#UINT_FAST64_MAX">§</a> <a href="UINT_FAST64_MAX.c">UINT_FAST64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_FAST8_MAX"><a href="#UINT_FAST8_MAX">§</a> <a href="UINT_FAST8_MAX.c">UINT_FAST8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_LEAST16_MAX"><a href="#UINT_LEAST16_MAX">§</a> <a href="UINT_LEAST16_MAX.c">UINT_LEAST16_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_LEAST32_MAX"><a href="#UINT_LEAST32_MAX">§</a> <a href="UINT_LEAST32_MAX.c">UINT_LEAST32_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_LEAST64_MAX"><a href="#UINT_LEAST64_MAX">§</a> <a href="UINT_LEAST64_MAX.c">UINT_LEAST64_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="UINT_LEAST8_MAX"><a href="#UINT_LEAST8_MAX">§</a> <a href="UINT_LEAST8_MAX.c">UINT_LEAST8_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="WCHAR_MAX"><a href="#WCHAR_MAX">§</a> <a href="WCHAR_MAX.c">WCHAR_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="WCHAR_MIN"><a href="#WCHAR_MIN">§</a> <a href="WCHAR_MIN.c">WCHAR_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="WINT_MAX"><a href="#WINT_MAX">§</a> <a href="WINT_MAX.c">WINT_MAX</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="WINT_MIN"><a href="#WINT_MIN">§</a> <a href="WINT_MIN.c">WINT_MIN</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int16_t"><a href="#int16_t">§</a> <a href="int16_t.c">int16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int32_t"><a href="#int32_t">§</a> <a href="int32_t.c">int32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int64_t"><a href="#int64_t">§</a> <a href="int64_t.c">int64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int8_t"><a href="#int8_t">§</a> <a href="int8_t.c">int8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_fast16_t"><a href="#int_fast16_t">§</a> <a href="int_fast16_t.c">int_fast16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_fast32_t"><a href="#int_fast32_t">§</a> <a href="int_fast32_t.c">int_fast32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_fast64_t"><a href="#int_fast64_t">§</a> <a href="int_fast64_t.c">int_fast64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_fast8_t"><a href="#int_fast8_t">§</a> <a href="int_fast8_t.c">int_fast8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_least16_t"><a href="#int_least16_t">§</a> <a href="int_least16_t.c">int_least16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_least32_t"><a href="#int_least32_t">§</a> <a href="int_least32_t.c">int_least32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_least64_t"><a href="#int_least64_t">§</a> <a href="int_least64_t.c">int_least64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="int_least8_t"><a href="#int_least8_t">§</a> <a href="int_least8_t.c">int_least8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="intmax_t"><a href="#intmax_t">§</a> <a href="intmax_t.c">intmax_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint16_t"><a href="#uint16_t">§</a> <a href="uint16_t.c">uint16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint32_t"><a href="#uint32_t">§</a> <a href="uint32_t.c">uint32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint64_t"><a href="#uint64_t">§</a> <a href="uint64_t.c">uint64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint8_t"><a href="#uint8_t">§</a> <a href="uint8_t.c">uint8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_fast16_t"><a href="#uint_fast16_t">§</a> <a href="uint_fast16_t.c">uint_fast16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_fast32_t"><a href="#uint_fast32_t">§</a> <a href="uint_fast32_t.c">uint_fast32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_fast64_t"><a href="#uint_fast64_t">§</a> <a href="uint_fast64_t.c">uint_fast64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_fast8_t"><a href="#uint_fast8_t">§</a> <a href="uint_fast8_t.c">uint_fast8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_least16_t"><a href="#uint_least16_t">§</a> <a href="uint_least16_t.c">uint_least16_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_least32_t"><a href="#uint_least32_t">§</a> <a href="uint_least32_t.c">uint_least32_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_least64_t"><a href="#uint_least64_t">§</a> <a href="uint_least64_t.c">uint_least64_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uint_least8_t"><a href="#uint_least8_t">§</a> <a href="uint_least8_t.c">uint_least8_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uintmax_t"><a href="#uintmax_t">§</a> <a href="uintmax_t.c">uintmax_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr>
+            <th id="intptr_t"><a href="#intptr_t">§</a> <a href="intptr_t.c">intptr_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+          <tr>
+            <th id="uintptr_t"><a href="#uintptr_t">§</a> <a href="uintptr_t.c">uintptr_t</a></th>
+            <td class="good">hp-ux: good</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

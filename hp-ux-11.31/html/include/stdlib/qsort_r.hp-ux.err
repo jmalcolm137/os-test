@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror stdlib/qsort_r.c -o stdlib/qsort_r -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+stdlib/qsort_r.c:5: error: 'qsort_r' undeclared here (not in a function)

@@ -1,0 +1,24 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration complex/ctanhf.c -o complex/ctanhf -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+complex/ctanhf.c:4:21: error: complex.h: No such file or directory
+complex/ctanhf.c:11: warning: ignoring #pragma STDC FENV_ACCESS
+complex/ctanhf.c:22: error: syntax error before 'input1'
+complex/ctanhf.c: In function 'test':
+complex/ctanhf.c:24: error: syntax error before 'output'
+complex/ctanhf.c:25: error: 'flags' undeclared (first use in this function)
+complex/ctanhf.c:25: error: (Each undeclared identifier is reported only once
+complex/ctanhf.c:25: error: for each function it appears in.)
+complex/ctanhf.c:27: error: implicit declaration of function 'crealf'
+complex/ctanhf.c:27: warning: incompatible implicit declaration of built-in function 'crealf'
+complex/ctanhf.c:27: error: 'output' undeclared (first use in this function)
+complex/ctanhf.c:29: error: 'lower' undeclared (first use in this function)
+complex/ctanhf.c:30: error: 'expected' undeclared (first use in this function)
+complex/ctanhf.c:31: error: 'upper' undeclared (first use in this function)
+complex/ctanhf.c:40: error: 'variant' undeclared (first use in this function)
+complex/ctanhf.c:40: error: 'input1' undeclared (first use in this function)
+complex/ctanhf.c:40: error: implicit declaration of function 'cimagf'
+complex/ctanhf.c:40: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/ctanhf.c:46: warning: incompatible implicit declaration of built-in function 'cimagf'
+complex/ctanhf.c: In function 'main':
+complex/ctanhf.c:70: error: implicit declaration of function 'CMPLXF'
+complex/ctanhf.c:72: error: implicit declaration of function 'nanf'
+complex/ctanhf.c:73: error: implicit declaration of function 'strtof'

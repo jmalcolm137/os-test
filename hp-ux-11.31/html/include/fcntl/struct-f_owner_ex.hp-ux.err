@@ -1,0 +1,2 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror fcntl/struct-f_owner_ex.c -o fcntl/struct-f_owner_ex -D_POSIX_C_SOURCE=202405L -lm -lpthread -lrt  
+fcntl/struct-f_owner_ex.c:2: error: storage size of 'foo' isn't known

@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration poll/ppoll.c -o poll/ppoll -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+poll/ppoll.c: In function 'main':
+poll/ppoll.c:50: error: implicit declaration of function 'ppoll'

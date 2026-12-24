@@ -1,0 +1,9 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE -pipe   -Wall -Wextra -Werror-implicit-function-declaration math/trunc.c -o math/trunc -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+math/trunc.c:10: warning: ignoring #pragma STDC FENV_ACCESS
+math/trunc.c: In function 'test':
+math/trunc.c:35: error: void value not ignored as it ought to be
+math/trunc.c:41: error: 'math_errhandling' undeclared (first use in this function)
+math/trunc.c:41: error: (Each undeclared identifier is reported only once
+math/trunc.c:41: error: for each function it appears in.)
+math/trunc.c:41: error: 'MATH_ERRNO' undeclared (first use in this function)
+math/trunc.c:48: error: 'MATH_ERREXCEPT' undeclared (first use in this function)
