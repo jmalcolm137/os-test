@@ -44,7 +44,9 @@ The bundled GCC 4.0.2 required two small harness fixes included in this tree:
 
 | Suite | Total | Good | Partial | Bad | Score | Top outcomes |
 |---|---:|---:|---:|---:|---:|---|
+| basic | 1187 | 346 | 0 | 841 | 29% | compile_error: 798, good: 346, undeclared: 35, bad: 8 |
 | fnmatch | 67 | 30 | 0 | 37 | 44% | good: 30, bad: 25, undeclared: 12 |
+| include | 3758 | 1921 | 0 | 1837 | 51% | good: 1880, compile_error: 1391, undeclared: 440, missing_optional: 41 |
 | io | 55 | 0 | 0 | 55 | 0% | compile_error: 55 |
 | limits | 126 | 113 | 0 | 13 | 89% | good: 96, missing_optional: 17, undeclared: 13 |
 | malloc | 3 | 3 | 0 | 0 | 100% | good: 3 |
@@ -57,7 +59,27 @@ The bundled GCC 4.0.2 required two small harness fixes included in this tree:
 | stdio | 25 | 20 | 0 | 5 | 80% | good: 20, compile_error: 3, bad: 2 |
 | udp | 207 | 0 | 0 | 207 | 0% | compile_error: 207 |
 | unix | 176 | 0 | 0 | 176 | 0% | compile_error: 176 |
-| **Total** | **1047** | **247** | **0** | **640** | **23%** | |
+| **Total** | **5992** | **2514** | **0** | **3318** | **41%** | |
+|## Summary
+
+| Suite | Total | Good | Partial | Bad | Score | Top outcomes |
+|---|---:|---:|---:|---:|---:|---|
+| basic | 1187 | 346 | 0 | 841 | 29% | compile_error: 798, good: 346, undeclared: 35, bad: 8 |
+| fnmatch | 67 | 30 | 0 | 37 | 44% | good: 30, bad: 25, undeclared: 12 |
+| include | 3758 | 1921 | 0 | 1837 | 51% | good: 1880, compile_error: 1391, undeclared: 440, missing_optional: 41 |
+| io | 55 | 0 | 0 | 55 | 0% | compile_error: 55 |
+| limits | 126 | 113 | 0 | 13 | 89% | good: 96, missing_optional: 17, undeclared: 13 |
+| malloc | 3 | 3 | 0 | 0 | 100% | good: 3 |
+| namespace | 159 | 0 | 0 | 0 | 0% | none: 159 |
+| paths | 48 | 48 | 0 | 0 | 100% | good: 48 |
+| process | 24 | 9 | 0 | 15 | 37% | compile_error: 11, good: 9, bad: 4 |
+| pty | 29 | 0 | 0 | 29 | 0% | compile_error: 29 |
+| regex | 96 | 0 | 0 | 96 | 0% | compile_error: 96 |
+| signal | 32 | 24 | 0 | 7 | 75% | good: 24, compile_error: 7, unknown: 1 |
+| stdio | 25 | 20 | 0 | 5 | 80% | good: 20, compile_error: 3, bad: 2 |
+| udp | 207 | 0 | 0 | 207 | 0% | compile_error: 207 |
+| unix | 176 | 0 | 0 | 176 | 0% | compile_error: 176 |
+| **Total** | **5992** | **2514** | **0** | **3318** | **41%** | |
 
 Some failures in `io`, `process`, `pty`, and `regex` are compile errors caused by
 the kit's stale TWW GCC 4.0.2 headers against the HP-UX 11.31 system headers
