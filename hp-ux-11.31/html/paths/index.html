@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; paths</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="paths"><a href="#paths">paths</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="bin"><a href="#bin">§</a> <a href="bin.c">bin</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="bin-sh"><a href="#bin-sh">§</a> <a href="bin-sh.c">bin-sh</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="boot"><a href="#boot">§</a> <a href="boot.c">boot</a></th>
+            <td class="good">hp-ux: good<br>/boot: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev"><a href="#dev">§</a> <a href="dev.c">dev</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-console"><a href="#dev-console">§</a> <a href="dev-console.c">dev-console</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-fd"><a href="#dev-fd">§</a> <a href="dev-fd.c">dev-fd</a></th>
+            <td class="good">hp-ux: good<br>/dev/fd: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-full"><a href="#dev-full">§</a> <a href="dev-full.c">dev-full</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-null"><a href="#dev-null">§</a> <a href="dev-null.c">dev-null</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-ptc"><a href="#dev-ptc">§</a> <a href="dev-ptc.c">dev-ptc</a></th>
+            <td class="good">hp-ux: good<br>/dev/ptc: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-ptm"><a href="#dev-ptm">§</a> <a href="dev-ptm.c">dev-ptm</a></th>
+            <td class="good">hp-ux: good<br>/dev/ptm: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-ptmx"><a href="#dev-ptmx">§</a> <a href="dev-ptmx.c">dev-ptmx</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-pts"><a href="#dev-pts">§</a> <a href="dev-pts.c">dev-pts</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-random"><a href="#dev-random">§</a> <a href="dev-random.c">dev-random</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-stderr"><a href="#dev-stderr">§</a> <a href="dev-stderr.c">dev-stderr</a></th>
+            <td class="good">hp-ux: good<br>/dev/stderr: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-stdin"><a href="#dev-stdin">§</a> <a href="dev-stdin.c">dev-stdin</a></th>
+            <td class="good">hp-ux: good<br>/dev/stdin: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-stdout"><a href="#dev-stdout">§</a> <a href="dev-stdout.c">dev-stdout</a></th>
+            <td class="good">hp-ux: good<br>/dev/stdout: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="dev-tty"><a href="#dev-tty">§</a> <a href="dev-tty.c">dev-tty</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-urandom"><a href="#dev-urandom">§</a> <a href="dev-urandom.c">dev-urandom</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="dev-zero"><a href="#dev-zero">§</a> <a href="dev-zero.c">dev-zero</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="etc"><a href="#etc">§</a> <a href="etc.c">etc</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="lib"><a href="#lib">§</a> <a href="lib.c">lib</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="proc"><a href="#proc">§</a> <a href="proc.c">proc</a></th>
+            <td class="good">hp-ux: good<br>/proc: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="root"><a href="#root">§</a> <a href="root.c">root</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="run"><a href="#run">§</a> <a href="run.c">run</a></th>
+            <td class="good">hp-ux: good<br>/run: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="sbin"><a href="#sbin">§</a> <a href="sbin.c">sbin</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="srv"><a href="#srv">§</a> <a href="srv.c">srv</a></th>
+            <td class="good">hp-ux: good<br>/srv: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="sys"><a href="#sys">§</a> <a href="sys.c">sys</a></th>
+            <td class="good">hp-ux: good<br>/sys: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="tmp"><a href="#tmp">§</a> <a href="tmp.c">tmp</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr"><a href="#usr">§</a> <a href="usr.c">usr</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-bin"><a href="#usr-bin">§</a> <a href="usr-bin.c">usr-bin</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-bin-env"><a href="#usr-bin-env">§</a> <a href="usr-bin-env.c">usr-bin-env</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-games"><a href="#usr-games">§</a> <a href="usr-games.c">usr-games</a></th>
+            <td class="good">hp-ux: good<br>/usr/games: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="usr-include"><a href="#usr-include">§</a> <a href="usr-include.c">usr-include</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-lib"><a href="#usr-lib">§</a> <a href="usr-lib.c">usr-lib</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-libexec"><a href="#usr-libexec">§</a> <a href="usr-libexec.c">usr-libexec</a></th>
+            <td class="good">hp-ux: good<br>/usr/libexec: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="usr-man"><a href="#usr-man">§</a> <a href="usr-man.c">usr-man</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-sbin"><a href="#usr-sbin">§</a> <a href="usr-sbin.c">usr-sbin</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-share"><a href="#usr-share">§</a> <a href="usr-share.c">usr-share</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="usr-share-man"><a href="#usr-share-man">§</a> <a href="usr-share-man.c">usr-share-man</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="var"><a href="#var">§</a> <a href="var.c">var</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="var-cache"><a href="#var-cache">§</a> <a href="var-cache.c">var-cache</a></th>
+            <td class="good">hp-ux: good<br>/var/cache: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="var-empty"><a href="#var-empty">§</a> <a href="var-empty.c">var-empty</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="var-lib"><a href="#var-lib">§</a> <a href="var-lib.c">var-lib</a></th>
+            <td class="good">hp-ux: good<br>/var/lib: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="var-lock"><a href="#var-lock">§</a> <a href="var-lock.c">var-lock</a></th>
+            <td class="good">hp-ux: good<br>/var/lock: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="var-log"><a href="#var-log">§</a> <a href="var-log.c">var-log</a></th>
+            <td class="good">hp-ux: good<br>/var/log: ENOENT</td>
+          </tr>
+          <tr>
+            <th id="var-run"><a href="#var-run">§</a> <a href="var-run.c">var-run</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="var-spool"><a href="#var-spool">§</a> <a href="var-spool.c">var-spool</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+          <tr>
+            <th id="var-tmp"><a href="#var-tmp">§</a> <a href="var-tmp.c">var-tmp</a></th>
+            <td class="good">hp-ux: good<br>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

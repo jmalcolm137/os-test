@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; stdio</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="stdio"><a href="#stdio">stdio</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="asprintf-failure-null-clobber-eilseq"><a href="#asprintf-failure-null-clobber-eilseq">§</a> <a href="asprintf-failure-null-clobber-eilseq.c">asprintf-failure-null-clobber-eilseq</a></th>
+            <td class="compile_error">hp-ux: <a href="asprintf-failure-null-clobber-eilseq.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asprintf-failure-null-clobber-enomem"><a href="#asprintf-failure-null-clobber-enomem">§</a> <a href="asprintf-failure-null-clobber-enomem.c">asprintf-failure-null-clobber-enomem</a></th>
+            <td class="compile_error">hp-ux: <a href="asprintf-failure-null-clobber-enomem.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="asprintf-failure-null-clobber-eoverflow"><a href="#asprintf-failure-null-clobber-eoverflow">§</a> <a href="asprintf-failure-null-clobber-eoverflow.c">asprintf-failure-null-clobber-eoverflow</a></th>
+            <td class="compile_error">hp-ux: <a href="asprintf-failure-null-clobber-eoverflow.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="printf-F-uppercase-pad-inf"><a href="#printf-F-uppercase-pad-inf">§</a> <a href="printf-F-uppercase-pad-inf.c">printf-F-uppercase-pad-inf</a></th>
+            <td class="bad">hp-ux: bad<br>'000000INF'</td>
+          </tr>
+          <tr>
+            <th id="printf-Lf-width-precision-pos-args"><a href="#printf-Lf-width-precision-pos-args">§</a> <a href="printf-Lf-width-precision-pos-args.c">printf-Lf-width-precision-pos-args</a></th>
+            <td class="good">hp-ux: good<br>'01234.568'</td>
+          </tr>
+          <tr>
+            <th id="printf-c-left-pad"><a href="#printf-c-left-pad">§</a> <a href="printf-c-left-pad.c">printf-c-left-pad</a></th>
+            <td class="good">hp-ux: good<br>'  o'</td>
+          </tr>
+          <tr>
+            <th id="printf-c-pos-args"><a href="#printf-c-pos-args">§</a> <a href="printf-c-pos-args.c">printf-c-pos-args</a></th>
+            <td class="good">hp-ux: good<br>'hello'</td>
+          </tr>
+          <tr>
+            <th id="printf-c-right-pad"><a href="#printf-c-right-pad">§</a> <a href="printf-c-right-pad.c">printf-c-right-pad</a></th>
+            <td class="good">hp-ux: good<br>'o  '</td>
+          </tr>
+          <tr>
+            <th id="printf-c-truncate"><a href="#printf-c-truncate">§</a> <a href="printf-c-truncate.c">printf-c-truncate</a></th>
+            <td class="good">hp-ux: good<br>'A'</td>
+          </tr>
+          <tr>
+            <th id="printf-d-h"><a href="#printf-d-h">§</a> <a href="printf-d-h.c">printf-d-h</a></th>
+            <td class="good">hp-ux: good<br>'-7616'</td>
+          </tr>
+          <tr>
+            <th id="printf-d-hh"><a href="#printf-d-hh">§</a> <a href="printf-d-hh.c">printf-d-hh</a></th>
+            <td class="good">hp-ux: good<br>'-31'</td>
+          </tr>
+          <tr>
+            <th id="printf-d-left-pad-precision-zero-flag"><a href="#printf-d-left-pad-precision-zero-flag">§</a> <a href="printf-d-left-pad-precision-zero-flag.c">printf-d-left-pad-precision-zero-flag</a></th>
+            <td class="good">hp-ux: good<br>'  07'</td>
+          </tr>
+          <tr>
+            <th id="printf-d-right-pad"><a href="#printf-d-right-pad">§</a> <a href="printf-d-right-pad.c">printf-d-right-pad</a></th>
+            <td class="good">hp-ux: good<br>'7  '</td>
+          </tr>
+          <tr>
+            <th id="printf-d-zero"><a href="#printf-d-zero">§</a> <a href="printf-d-zero.c">printf-d-zero</a></th>
+            <td class="good">hp-ux: good<br>''</td>
+          </tr>
+          <tr>
+            <th id="printf-e"><a href="#printf-e">§</a> <a href="printf-e.c">printf-e</a></th>
+            <td class="good">hp-ux: good<br>'-0.000000e+00'</td>
+          </tr>
+          <tr>
+            <th id="printf-e-alt"><a href="#printf-e-alt">§</a> <a href="printf-e-alt.c">printf-e-alt</a></th>
+            <td class="good">hp-ux: good<br>'-4.e+01'</td>
+          </tr>
+          <tr>
+            <th id="printf-f-pad-inf"><a href="#printf-f-pad-inf">§</a> <a href="printf-f-pad-inf.c">printf-f-pad-inf</a></th>
+            <td class="bad">hp-ux: bad<br>'000000inf'</td>
+          </tr>
+          <tr>
+            <th id="printf-g-hash"><a href="#printf-g-hash">§</a> <a href="printf-g-hash.c">printf-g-hash</a></th>
+            <td class="good">hp-ux: good<br>'42.6900'</td>
+          </tr>
+          <tr>
+            <th id="printf-g-negative-precision"><a href="#printf-g-negative-precision">§</a> <a href="printf-g-negative-precision.c">printf-g-negative-precision</a></th>
+            <td class="good">hp-ux: good<br>'15.1235'</td>
+          </tr>
+          <tr>
+            <th id="printf-g-negative-width"><a href="#printf-g-negative-width">§</a> <a href="printf-g-negative-width.c">printf-g-negative-width</a></th>
+            <td class="good">hp-ux: good<br>'15.1 '</td>
+          </tr>
+          <tr>
+            <th id="printf-g-precision-f"><a href="#printf-g-precision-f">§</a> <a href="printf-g-precision-f.c">printf-g-precision-f</a></th>
+            <td class="good">hp-ux: good<br>'42.69'</td>
+          </tr>
+          <tr>
+            <th id="printf-o-zero"><a href="#printf-o-zero">§</a> <a href="printf-o-zero.c">printf-o-zero</a></th>
+            <td class="good">hp-ux: good<br>''</td>
+          </tr>
+          <tr>
+            <th id="printf-percent"><a href="#printf-percent">§</a> <a href="printf-percent.c">printf-percent</a></th>
+            <td class="good">hp-ux: good<br>'%'</td>
+          </tr>
+          <tr>
+            <th id="printf-u-zero"><a href="#printf-u-zero">§</a> <a href="printf-u-zero.c">printf-u-zero</a></th>
+            <td class="good">hp-ux: good<br>''</td>
+          </tr>
+          <tr>
+            <th id="printf-x-zero"><a href="#printf-x-zero">§</a> <a href="printf-x-zero.c">printf-x-zero</a></th>
+            <td class="good">hp-ux: good<br>''</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

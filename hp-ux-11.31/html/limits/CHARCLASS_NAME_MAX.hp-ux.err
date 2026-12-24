@@ -1,0 +1,5 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration CHARCLASS_NAME_MAX.c -o CHARCLASS_NAME_MAX -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+CHARCLASS_NAME_MAX.c: In function 'main':
+CHARCLASS_NAME_MAX.c:8: error: '_POSIX2_CHARCLASS_NAME_MAX' undeclared (first use in this function)
+CHARCLASS_NAME_MAX.c:8: error: (Each undeclared identifier is reported only once
+CHARCLASS_NAME_MAX.c:8: error: for each function it appears in.)

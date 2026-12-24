@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration tcgetsid-wrong-controlling.c -o tcgetsid-wrong-controlling -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+tcgetsid-wrong-controlling.c: In function 'main':
+tcgetsid-wrong-controlling.c:7: error: implicit declaration of function 'posix_openpt'
+tcgetsid-wrong-controlling.c:69: error: implicit declaration of function 'strsignal'

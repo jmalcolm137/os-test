@@ -1,0 +1,3 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration ppoll-block-sleep-raise-write.c -o ppoll-block-sleep-raise-write -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+ppoll-block-sleep-raise-write.c: In function 'main':
+ppoll-block-sleep-raise-write.c:54: error: implicit declaration of function 'ppoll'

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; signal</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="signal"><a href="#signal">signal</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="block-chld-default-rehandle-unblock"><a href="#block-chld-default-rehandle-unblock">§</a> <a href="block-chld-default-rehandle-unblock.c">block-chld-default-rehandle-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-chld-default-unblock"><a href="#block-chld-default-unblock">§</a> <a href="block-chld-default-unblock.c">block-chld-default-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-chld-unblock"><a href="#block-chld-unblock">§</a> <a href="block-chld-unblock.c">block-chld-unblock</a></th>
+            <td class="good">hp-ux: good<br>SIGCHLD</td>
+          </tr>
+          <tr>
+            <th id="block-ignore-raise-ignore-unignore-unblock"><a href="#block-ignore-raise-ignore-unignore-unblock">§</a> <a href="block-ignore-raise-ignore-unignore-unblock.c">block-ignore-raise-ignore-unignore-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-ignore-raise-unblock"><a href="#block-ignore-raise-unblock">§</a> <a href="block-ignore-raise-unblock.c">block-ignore-raise-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-ignore-raise-unignore-unblock"><a href="#block-ignore-raise-unignore-unblock">§</a> <a href="block-ignore-raise-unignore-unblock.c">block-ignore-raise-unignore-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-raise"><a href="#block-raise">§</a> <a href="block-raise.c">block-raise</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-raise-handle-unblock"><a href="#block-raise-handle-unblock">§</a> <a href="block-raise-handle-unblock.c">block-raise-handle-unblock</a></th>
+            <td class="good">hp-ux: good<br>SIGUSR1</td>
+          </tr>
+          <tr>
+            <th id="block-raise-ignore-unignore-unblock"><a href="#block-raise-ignore-unignore-unblock">§</a> <a href="block-raise-ignore-unignore-unblock.c">block-raise-ignore-unignore-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="block-raise-unblock"><a href="#block-raise-unblock">§</a> <a href="block-raise-unblock.c">block-raise-unblock</a></th>
+            <td class="good">hp-ux: good<br>SIGUSR1</td>
+          </tr>
+          <tr>
+            <th id="default-chld-exec"><a href="#default-chld-exec">§</a> <a href="default-chld-exec.c">default-chld-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_DFL</td>
+          </tr>
+          <tr>
+            <th id="default-usr1-exec"><a href="#default-usr1-exec">§</a> <a href="default-usr1-exec.c">default-usr1-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_DFL</td>
+          </tr>
+          <tr>
+            <th id="handle-chld-exec"><a href="#handle-chld-exec">§</a> <a href="handle-chld-exec.c">handle-chld-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_DFL</td>
+          </tr>
+          <tr>
+            <th id="handle-usr1-exec"><a href="#handle-usr1-exec">§</a> <a href="handle-usr1-exec.c">handle-usr1-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_DFL</td>
+          </tr>
+          <tr>
+            <th id="ignore-block-raise"><a href="#ignore-block-raise">§</a> <a href="ignore-block-raise.c">ignore-block-raise</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="ignore-block-raise-unignore-unblock"><a href="#ignore-block-raise-unignore-unblock">§</a> <a href="ignore-block-raise-unignore-unblock.c">ignore-block-raise-unignore-unblock</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="ignore-chld-exec"><a href="#ignore-chld-exec">§</a> <a href="ignore-chld-exec.c">ignore-chld-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_IGN</td>
+          </tr>
+          <tr>
+            <th id="ignore-raise"><a href="#ignore-raise">§</a> <a href="ignore-raise.c">ignore-raise</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="ignore-raise-unignore"><a href="#ignore-raise-unignore">§</a> <a href="ignore-raise-unignore.c">ignore-raise-unignore</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="ignore-usr1-exec"><a href="#ignore-usr1-exec">§</a> <a href="ignore-usr1-exec.c">ignore-usr1-exec</a></th>
+            <td class="good">hp-ux: good<br>SIG_IGN</td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-close"><a href="#ppoll-block-close">§</a> <a href="ppoll-block-close.c">ppoll-block-close</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-close.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-close-raise"><a href="#ppoll-block-close-raise">§</a> <a href="ppoll-block-close-raise.c">ppoll-block-close-raise</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-close-raise.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-raise"><a href="#ppoll-block-raise">§</a> <a href="ppoll-block-raise.c">ppoll-block-raise</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-raise.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-raise-write"><a href="#ppoll-block-raise-write">§</a> <a href="ppoll-block-raise-write.c">ppoll-block-raise-write</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-raise-write.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-sleep-raise"><a href="#ppoll-block-sleep-raise">§</a> <a href="ppoll-block-sleep-raise.c">ppoll-block-sleep-raise</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-sleep-raise.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-sleep-raise-write"><a href="#ppoll-block-sleep-raise-write">§</a> <a href="ppoll-block-sleep-raise-write.c">ppoll-block-sleep-raise-write</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-sleep-raise-write.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ppoll-block-sleep-write-raise"><a href="#ppoll-block-sleep-write-raise">§</a> <a href="ppoll-block-sleep-write-raise.c">ppoll-block-sleep-write-raise</a></th>
+            <td class="compile_error">hp-ux: <a href="ppoll-block-sleep-write-raise.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="raise"><a href="#raise">§</a> <a href="raise.c">raise</a></th>
+            <td class="good">hp-ux: good<br>SIGUSR1</td>
+          </tr>
+          <tr>
+            <th id="sigaction-exec-flags"><a href="#sigaction-exec-flags">§</a> <a href="sigaction-exec-flags.c">sigaction-exec-flags</a></th>
+            <td class="unknown">hp-ux: unknown<br>0 | SA_RESETHAND | SA_RESTART | SA_NODEFER</td>
+          </tr>
+          <tr>
+            <th id="sigaltstack-exec"><a href="#sigaltstack-exec">§</a> <a href="sigaltstack-exec.c">sigaltstack-exec</a></th>
+            <td class="good">hp-ux: good<br>ss_sp==NULL SS_DISABLE</td>
+          </tr>
+          <tr>
+            <th id="sigaltstack-raise"><a href="#sigaltstack-raise">§</a> <a href="sigaltstack-raise.c">sigaltstack-raise</a></th>
+            <td class="good">hp-ux: good<br>ss_sp!=NULL SS_ONSTACK</td>
+          </tr>
+          <tr>
+            <th id="sigaltstack-raise-exec"><a href="#sigaltstack-raise-exec">§</a> <a href="sigaltstack-raise-exec.c">sigaltstack-raise-exec</a></th>
+            <td class="good">hp-ux: good<br>ss_sp==NULL SS_DISABLE</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

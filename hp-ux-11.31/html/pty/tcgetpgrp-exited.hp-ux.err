@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration tcgetpgrp-exited.c -o tcgetpgrp-exited -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+tcgetpgrp-exited.c: In function 'main':
+tcgetpgrp-exited.c:7: error: implicit declaration of function 'posix_openpt'
+tcgetpgrp-exited.c:81: error: implicit declaration of function 'strsignal'

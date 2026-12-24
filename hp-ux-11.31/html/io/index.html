@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; io</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="io"><a href="#io">io</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="dup3-clofork-fork"><a href="#dup3-clofork-fork">§</a> <a href="dup3-clofork-fork.c">dup3-clofork-fork</a></th>
+            <td class="compile_error">hp-ux: <a href="dup3-clofork-fork.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-getlk-rd"><a href="#ofd-getlk-rd">§</a> <a href="ofd-getlk-rd.c">ofd-getlk-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-getlk-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-getlk-un"><a href="#ofd-getlk-un">§</a> <a href="ofd-getlk-un.c">ofd-getlk-un</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-getlk-un.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-getlk-wr"><a href="#ofd-getlk-wr">§</a> <a href="ofd-getlk-wr.c">ofd-getlk-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-getlk-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd"><a href="#ofd-setlk-rd">§</a> <a href="ofd-setlk-rd.c">ofd-setlk-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-dup"><a href="#ofd-setlk-rd-dup">§</a> <a href="ofd-setlk-rd-dup.c">ofd-setlk-rd-dup</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-dup.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-dup-rd"><a href="#ofd-setlk-rd-dup-rd">§</a> <a href="ofd-setlk-rd-dup-rd.c">ofd-setlk-rd-dup-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-dup-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-dup-wr"><a href="#ofd-setlk-rd-dup-wr">§</a> <a href="ofd-setlk-rd-dup-wr.c">ofd-setlk-rd-dup-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-dup-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-reopen"><a href="#ofd-setlk-rd-reopen">§</a> <a href="ofd-setlk-rd-reopen.c">ofd-setlk-rd-reopen</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-reopen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-reopen-rd"><a href="#ofd-setlk-rd-reopen-rd">§</a> <a href="ofd-setlk-rd-reopen-rd.c">ofd-setlk-rd-reopen-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-reopen-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-reopen-wr"><a href="#ofd-setlk-rd-reopen-wr">§</a> <a href="ofd-setlk-rd-reopen-wr.c">ofd-setlk-rd-reopen-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-reopen-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un"><a href="#ofd-setlk-rd-un">§</a> <a href="ofd-setlk-rd-un.c">ofd-setlk-rd-un</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-dup"><a href="#ofd-setlk-rd-un-dup">§</a> <a href="ofd-setlk-rd-un-dup.c">ofd-setlk-rd-un-dup</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-dup.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-dup-rd"><a href="#ofd-setlk-rd-un-dup-rd">§</a> <a href="ofd-setlk-rd-un-dup-rd.c">ofd-setlk-rd-un-dup-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-dup-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-dup-wr"><a href="#ofd-setlk-rd-un-dup-wr">§</a> <a href="ofd-setlk-rd-un-dup-wr.c">ofd-setlk-rd-un-dup-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-dup-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-reopen"><a href="#ofd-setlk-rd-un-reopen">§</a> <a href="ofd-setlk-rd-un-reopen.c">ofd-setlk-rd-un-reopen</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-reopen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-reopen-rd"><a href="#ofd-setlk-rd-un-reopen-rd">§</a> <a href="ofd-setlk-rd-un-reopen-rd.c">ofd-setlk-rd-un-reopen-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-reopen-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-rd-un-reopen-wr"><a href="#ofd-setlk-rd-un-reopen-wr">§</a> <a href="ofd-setlk-rd-un-reopen-wr.c">ofd-setlk-rd-un-reopen-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-rd-un-reopen-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-un"><a href="#ofd-setlk-un">§</a> <a href="ofd-setlk-un.c">ofd-setlk-un</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-un.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr"><a href="#ofd-setlk-wr">§</a> <a href="ofd-setlk-wr.c">ofd-setlk-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-dup"><a href="#ofd-setlk-wr-dup">§</a> <a href="ofd-setlk-wr-dup.c">ofd-setlk-wr-dup</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-dup.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-dup-rd"><a href="#ofd-setlk-wr-dup-rd">§</a> <a href="ofd-setlk-wr-dup-rd.c">ofd-setlk-wr-dup-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-dup-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-dup-wr"><a href="#ofd-setlk-wr-dup-wr">§</a> <a href="ofd-setlk-wr-dup-wr.c">ofd-setlk-wr-dup-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-dup-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-reopen"><a href="#ofd-setlk-wr-reopen">§</a> <a href="ofd-setlk-wr-reopen.c">ofd-setlk-wr-reopen</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-reopen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-reopen-rd"><a href="#ofd-setlk-wr-reopen-rd">§</a> <a href="ofd-setlk-wr-reopen-rd.c">ofd-setlk-wr-reopen-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-reopen-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-reopen-wr"><a href="#ofd-setlk-wr-reopen-wr">§</a> <a href="ofd-setlk-wr-reopen-wr.c">ofd-setlk-wr-reopen-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-reopen-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un"><a href="#ofd-setlk-wr-un">§</a> <a href="ofd-setlk-wr-un.c">ofd-setlk-wr-un</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-dup"><a href="#ofd-setlk-wr-un-dup">§</a> <a href="ofd-setlk-wr-un-dup.c">ofd-setlk-wr-un-dup</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-dup.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-dup-rd"><a href="#ofd-setlk-wr-un-dup-rd">§</a> <a href="ofd-setlk-wr-un-dup-rd.c">ofd-setlk-wr-un-dup-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-dup-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-dup-wr"><a href="#ofd-setlk-wr-un-dup-wr">§</a> <a href="ofd-setlk-wr-un-dup-wr.c">ofd-setlk-wr-un-dup-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-dup-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-reopen"><a href="#ofd-setlk-wr-un-reopen">§</a> <a href="ofd-setlk-wr-un-reopen.c">ofd-setlk-wr-un-reopen</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-reopen.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-reopen-rd"><a href="#ofd-setlk-wr-un-reopen-rd">§</a> <a href="ofd-setlk-wr-un-reopen-rd.c">ofd-setlk-wr-un-reopen-rd</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-reopen-rd.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="ofd-setlk-wr-un-reopen-wr"><a href="#ofd-setlk-wr-un-reopen-wr">§</a> <a href="ofd-setlk-wr-un-reopen-wr.c">ofd-setlk-wr-un-reopen-wr</a></th>
+            <td class="compile_error">hp-ux: <a href="ofd-setlk-wr-un-reopen-wr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-clofork-fork"><a href="#open-clofork-fork">§</a> <a href="open-clofork-fork.c">open-clofork-fork</a></th>
+            <td class="compile_error">hp-ux: <a href="open-clofork-fork.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-rdonly"><a href="#open-mkstemp-rdonly">§</a> <a href="open-mkstemp-rdonly.c">open-mkstemp-rdonly</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-rdonly.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-rdonly-directory"><a href="#open-mkstemp-rdonly-directory">§</a> <a href="open-mkstemp-rdonly-directory.c">open-mkstemp-rdonly-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-rdonly-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-rdonly-trunc"><a href="#open-mkstemp-rdonly-trunc">§</a> <a href="open-mkstemp-rdonly-trunc.c">open-mkstemp-rdonly-trunc</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-rdonly-trunc.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-rdonly-trunc-directory"><a href="#open-mkstemp-rdonly-trunc-directory">§</a> <a href="open-mkstemp-rdonly-trunc-directory.c">open-mkstemp-rdonly-trunc-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-rdonly-trunc-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-wronly-directory"><a href="#open-mkstemp-wronly-directory">§</a> <a href="open-mkstemp-wronly-directory.c">open-mkstemp-wronly-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-wronly-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-mkstemp-wronly-trunc-directory"><a href="#open-mkstemp-wronly-trunc-directory">§</a> <a href="open-mkstemp-wronly-trunc-directory.c">open-mkstemp-wronly-trunc-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-mkstemp-wronly-trunc-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdonly"><a href="#open-tmpdir-rdonly">§</a> <a href="open-tmpdir-rdonly.c">open-tmpdir-rdonly</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdonly.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdonly-append"><a href="#open-tmpdir-rdonly-append">§</a> <a href="open-tmpdir-rdonly-append.c">open-tmpdir-rdonly-append</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdonly-append.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdonly-creat"><a href="#open-tmpdir-rdonly-creat">§</a> <a href="open-tmpdir-rdonly-creat.c">open-tmpdir-rdonly-creat</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdonly-creat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdonly-directory"><a href="#open-tmpdir-rdonly-directory">§</a> <a href="open-tmpdir-rdonly-directory.c">open-tmpdir-rdonly-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdonly-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdonly-trunc"><a href="#open-tmpdir-rdonly-trunc">§</a> <a href="open-tmpdir-rdonly-trunc.c">open-tmpdir-rdonly-trunc</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdonly-trunc.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdwr"><a href="#open-tmpdir-rdwr">§</a> <a href="open-tmpdir-rdwr.c">open-tmpdir-rdwr</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdwr.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdwr-append"><a href="#open-tmpdir-rdwr-append">§</a> <a href="open-tmpdir-rdwr-append.c">open-tmpdir-rdwr-append</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdwr-append.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdwr-creat"><a href="#open-tmpdir-rdwr-creat">§</a> <a href="open-tmpdir-rdwr-creat.c">open-tmpdir-rdwr-creat</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdwr-creat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdwr-directory"><a href="#open-tmpdir-rdwr-directory">§</a> <a href="open-tmpdir-rdwr-directory.c">open-tmpdir-rdwr-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdwr-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-rdwr-trunc"><a href="#open-tmpdir-rdwr-trunc">§</a> <a href="open-tmpdir-rdwr-trunc.c">open-tmpdir-rdwr-trunc</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-rdwr-trunc.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-wronly"><a href="#open-tmpdir-wronly">§</a> <a href="open-tmpdir-wronly.c">open-tmpdir-wronly</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-wronly.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-wronly-append"><a href="#open-tmpdir-wronly-append">§</a> <a href="open-tmpdir-wronly-append.c">open-tmpdir-wronly-append</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-wronly-append.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-wronly-creat"><a href="#open-tmpdir-wronly-creat">§</a> <a href="open-tmpdir-wronly-creat.c">open-tmpdir-wronly-creat</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-wronly-creat.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-wronly-directory"><a href="#open-tmpdir-wronly-directory">§</a> <a href="open-tmpdir-wronly-directory.c">open-tmpdir-wronly-directory</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-wronly-directory.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="open-tmpdir-wronly-trunc"><a href="#open-tmpdir-wronly-trunc">§</a> <a href="open-tmpdir-wronly-trunc.c">open-tmpdir-wronly-trunc</a></th>
+            <td class="compile_error">hp-ux: <a href="open-tmpdir-wronly-trunc.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

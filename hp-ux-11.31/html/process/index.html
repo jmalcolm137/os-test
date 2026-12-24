@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; process</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="process"><a href="#process">process</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="fork-exec-setpgid-in-child"><a href="#fork-exec-setpgid-in-child">§</a> <a href="fork-exec-setpgid-in-child.c">fork-exec-setpgid-in-child</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-exec-setpgid-in-child.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-exec-setpgid-in-parent"><a href="#fork-exec-setpgid-in-parent">§</a> <a href="fork-exec-setpgid-in-parent.c">fork-exec-setpgid-in-parent</a></th>
+            <td class="good">hp-ux: good<br>setpgid: EACCES</td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid"><a href="#fork-setpgid">§</a> <a href="fork-setpgid.c">fork-setpgid</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setpgid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-another-undo-redo"><a href="#fork-setpgid-another-undo-redo">§</a> <a href="fork-setpgid-another-undo-redo.c">fork-setpgid-another-undo-redo</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-another-undo-undo"><a href="#fork-setpgid-another-undo-undo">§</a> <a href="fork-setpgid-another-undo-undo.c">fork-setpgid-another-undo-undo</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-invalid"><a href="#fork-setpgid-invalid">§</a> <a href="fork-setpgid-invalid.c">fork-setpgid-invalid</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setpgid-invalid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-on-parent"><a href="#fork-setpgid-on-parent">§</a> <a href="fork-setpgid-on-parent.c">fork-setpgid-on-parent</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setpgid-on-parent.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-on-parent-move"><a href="#fork-setpgid-on-parent-move">§</a> <a href="fork-setpgid-on-parent-move.c">fork-setpgid-on-parent-move</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setpgid-on-parent-move.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-undo"><a href="#fork-setpgid-undo">§</a> <a href="fork-setpgid-undo.c">fork-setpgid-undo</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fork-setpgid-undo-redo"><a href="#fork-setpgid-undo-redo">§</a> <a href="fork-setpgid-undo-redo.c">fork-setpgid-undo-redo</a></th>
+            <td class="good">hp-ux: good<br>exit: 0</td>
+          </tr>
+          <tr>
+            <th id="fork-setsid-setpgid"><a href="#fork-setsid-setpgid">§</a> <a href="fork-setsid-setpgid.c">fork-setsid-setpgid</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setsid-setpgid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="fork-setsid-setpgid-in-parent"><a href="#fork-setsid-setpgid-in-parent">§</a> <a href="fork-setsid-setpgid-in-parent.c">fork-setsid-setpgid-in-parent</a></th>
+            <td class="good">hp-ux: good<br>setpgid: EPERM</td>
+          </tr>
+          <tr>
+            <th id="fork-setsid-setpgid-in-parent-move"><a href="#fork-setsid-setpgid-in-parent-move">§</a> <a href="fork-setsid-setpgid-in-parent-move.c">fork-setsid-setpgid-in-parent-move</a></th>
+            <td class="good">hp-ux: good<br>setpgid: EPERM</td>
+          </tr>
+          <tr>
+            <th id="fork-setsid-setpgid-move"><a href="#fork-setsid-setpgid-move">§</a> <a href="fork-setsid-setpgid-move.c">fork-setsid-setpgid-move</a></th>
+            <td class="compile_error">hp-ux: <a href="fork-setsid-setpgid-move.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="limbo-getpgid"><a href="#limbo-getpgid">§</a> <a href="limbo-getpgid.c">limbo-getpgid</a></th>
+            <td class="good">hp-ux: good<br>getpgid on zombie: ESRCH</td>
+          </tr>
+          <tr>
+            <th id="limbo-setpgid"><a href="#limbo-setpgid">§</a> <a href="limbo-setpgid.c">limbo-setpgid</a></th>
+            <td class="good">hp-ux: good<br>setpgid on zombie: ESRCH</td>
+          </tr>
+          <tr>
+            <th id="waitpid-pgid"><a href="#waitpid-pgid">§</a> <a href="waitpid-pgid.c">waitpid-pgid</a></th>
+            <td class="bad">hp-ux: bad<br>setpgid of child into pgid: ESRCH</td>
+          </tr>
+          <tr>
+            <th id="waitpid-pgid-empty-on-setpgid"><a href="#waitpid-pgid-empty-on-setpgid">§</a> <a href="waitpid-pgid-empty-on-setpgid.c">waitpid-pgid-empty-on-setpgid</a></th>
+            <td class="bad">hp-ux: bad<br>SIGALRM</td>
+          </tr>
+          <tr>
+            <th id="waitpid-pgid-empty-on-setpgid-rejoin"><a href="#waitpid-pgid-empty-on-setpgid-rejoin">§</a> <a href="waitpid-pgid-empty-on-setpgid-rejoin.c">waitpid-pgid-empty-on-setpgid-rejoin</a></th>
+            <td class="bad">hp-ux: bad<br>SIGALRM</td>
+          </tr>
+          <tr>
+            <th id="waitpid-pgid-empty-on-setsid"><a href="#waitpid-pgid-empty-on-setsid">§</a> <a href="waitpid-pgid-empty-on-setsid.c">waitpid-pgid-empty-on-setsid</a></th>
+            <td class="bad">hp-ux: bad<br>SIGALRM</td>
+          </tr>
+          <tr>
+            <th id="zombie-getpgid"><a href="#zombie-getpgid">§</a> <a href="zombie-getpgid.c">zombie-getpgid</a></th>
+            <td class="compile_error">hp-ux: <a href="zombie-getpgid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="zombie-setpgid"><a href="#zombie-setpgid">§</a> <a href="zombie-setpgid.c">zombie-setpgid</a></th>
+            <td class="compile_error">hp-ux: <a href="zombie-setpgid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="zombie-setpgid-leader"><a href="#zombie-setpgid-leader">§</a> <a href="zombie-setpgid-leader.c">zombie-setpgid-leader</a></th>
+            <td class="compile_error">hp-ux: <a href="zombie-setpgid-leader.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="zombie-setpgid-move"><a href="#zombie-setpgid-move">§</a> <a href="zombie-setpgid-move.c">zombie-setpgid-move</a></th>
+            <td class="compile_error">hp-ux: <a href="zombie-setpgid-move.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

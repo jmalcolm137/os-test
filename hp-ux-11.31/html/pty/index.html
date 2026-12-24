@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1><a href="../index.html">os-test</a> &gt; pty</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <table class="big-comparison">
+        <tr>
+          <th></th>
+          <th>Unanimous</th>
+          <th>Result kind 1</th>
+          <th>Result kind 2</th>
+          <th>Result kind 3</th>
+          <th>Result kind 4</th>
+          <th>Result kind 5</th>
+        </tr>
+        <tr>
+          <th>Good</th>
+          <td class="good">Good unanimous</td>
+          <td class="good-1">Good result kind 1</td>
+          <td class="good-2">Good result kind 2</td>
+          <td class="good-3">Good result kind 3</td>
+          <td class="good-4">Good result kind 4</td>
+          <td class="good-5">Good result kind 5</td>
+        </tr>
+        <tr>
+          <th>Unknown</th>
+          <td class="unknown">Unknown unanimous</td>
+          <td class="unknown-1">Unknown result kind 1</td>
+          <td class="unknown-2">Unknown result kind 2</td>
+          <td class="unknown-3">Unknown result kind 3</td>
+          <td class="unknown-4">Unknown result kind 4</td>
+          <td class="unknown-5">Unknown result kind 5</td>
+        </tr>
+        <tr>
+          <th>Bad</th>
+          <td class="bad">Bad unanimous</td>
+          <td class="bad-1">Bad result kind 1</td>
+          <td class="bad-2">Bad result kind 2</td>
+          <td class="bad-3">Bad result kind 3</td>
+          <td class="bad-4">Bad result kind 4</td>
+          <td class="bad-5">Bad result kind 5</td>
+        </tr>
+      </table>
+      <p><b>Good.</b> A cell is good if its output belongs to the set of
+         expected valid outputs for that test, as determined by the applicable
+         standards, specifications, expected behavior, or the interpretation of
+         the os-test authors. If all the good results in a row have the same
+         output, all the good result cells are colored in the unanimous color.
+         Otherwise, each different kind of good outcome is colored in an unique
+         color.</p>
+      <p><b>Unknown.</b> A cell is unknown if the output is known, but it has
+         not yet been determined if the output is a good result. If all the
+         unknown results in a row have the same output, all the unknown result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of unknown outcome is colored in an unique color.</p>
+      <p><b>Bad.</b> A cell is bad if its output is neither good nor unknown. If
+         all the bad results in a row have the same output, all the bad result
+         cells are colored in the unanimous color. Otherwise, each different
+         kind of bad outcome is colored in an unique color.</p>
+      <p><b>§.</b> The § link on the left of each row links to that row.</p>
+      <h2 id="pty"><a href="#pty">pty</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="cs5"><a href="#cs5">§</a> <a href="cs5.c">cs5</a></th>
+            <td class="compile_error">hp-ux: <a href="cs5.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pty-hup-poll"><a href="#pty-hup-poll">§</a> <a href="pty-hup-poll.c">pty-hup-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="pty-hup-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pty-hup-read"><a href="#pty-hup-read">§</a> <a href="pty-hup-read.c">pty-hup-read</a></th>
+            <td class="compile_error">hp-ux: <a href="pty-hup-read.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pty-hup-sighup"><a href="#pty-hup-sighup">§</a> <a href="pty-hup-sighup.c">pty-hup-sighup</a></th>
+            <td class="compile_error">hp-ux: <a href="pty-hup-sighup.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pty-hup-write"><a href="#pty-hup-write">§</a> <a href="pty-hup-write.c">pty-hup-write</a></th>
+            <td class="compile_error">hp-ux: <a href="pty-hup-write.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="pty-poll"><a href="#pty-poll">§</a> <a href="pty-poll.c">pty-poll</a></th>
+            <td class="compile_error">hp-ux: <a href="pty-poll.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp"><a href="#tcgetpgrp">§</a> <a href="tcgetpgrp.c">tcgetpgrp</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetpgrp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp-exited"><a href="#tcgetpgrp-exited">§</a> <a href="tcgetpgrp-exited.c">tcgetpgrp-exited</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetpgrp-exited.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp-uncontrolled"><a href="#tcgetpgrp-uncontrolled">§</a> <a href="tcgetpgrp-uncontrolled.c">tcgetpgrp-uncontrolled</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetpgrp-uncontrolled.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetpgrp-wrong-controlling"><a href="#tcgetpgrp-wrong-controlling">§</a> <a href="tcgetpgrp-wrong-controlling.c">tcgetpgrp-wrong-controlling</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetpgrp-wrong-controlling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetsid"><a href="#tcgetsid">§</a> <a href="tcgetsid.c">tcgetsid</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetsid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetsid-uncontrolled"><a href="#tcgetsid-uncontrolled">§</a> <a href="tcgetsid-uncontrolled.c">tcgetsid-uncontrolled</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetsid-uncontrolled.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcgetsid-wrong-controlling"><a href="#tcgetsid-wrong-controlling">§</a> <a href="tcgetsid-wrong-controlling.c">tcgetsid-wrong-controlling</a></th>
+            <td class="compile_error">hp-ux: <a href="tcgetsid-wrong-controlling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp"><a href="#tcsetpgrp">§</a> <a href="tcsetpgrp.c">tcsetpgrp</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-limbo"><a href="#tcsetpgrp-limbo">§</a> <a href="tcsetpgrp-limbo.c">tcsetpgrp-limbo</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-limbo.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-wrong-controlling"><a href="#tcsetpgrp-wrong-controlling">§</a> <a href="tcsetpgrp-wrong-controlling.c">tcsetpgrp-wrong-controlling</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-wrong-controlling.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-wrong-member"><a href="#tcsetpgrp-wrong-member">§</a> <a href="tcsetpgrp-wrong-member.c">tcsetpgrp-wrong-member</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-wrong-member.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-wrong-orphan"><a href="#tcsetpgrp-wrong-orphan">§</a> <a href="tcsetpgrp-wrong-orphan.c">tcsetpgrp-wrong-orphan</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-wrong-orphan.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-wrong-pid"><a href="#tcsetpgrp-wrong-pid">§</a> <a href="tcsetpgrp-wrong-pid.c">tcsetpgrp-wrong-pid</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-wrong-pid.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-wrong-session"><a href="#tcsetpgrp-wrong-session">§</a> <a href="tcsetpgrp-wrong-session.c">tcsetpgrp-wrong-session</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-wrong-session.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tcsetpgrp-zombie"><a href="#tcsetpgrp-zombie">§</a> <a href="tcsetpgrp-zombie.c">tcsetpgrp-zombie</a></th>
+            <td class="compile_error">hp-ux: <a href="tcsetpgrp-zombie.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty"><a href="#tiocsctty">§</a> <a href="tiocsctty.c">tiocsctty</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-if-needed"><a href="#tiocsctty-if-needed">§</a> <a href="tiocsctty-if-needed.c">tiocsctty-if-needed</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-if-needed.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-is-needed"><a href="#tiocsctty-is-needed">§</a> <a href="tiocsctty-is-needed.c">tiocsctty-is-needed</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-is-needed.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-o-noctty"><a href="#tiocsctty-o-noctty">§</a> <a href="tiocsctty-o-noctty.c">tiocsctty-o-noctty</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-o-noctty.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-steal"><a href="#tiocsctty-steal">§</a> <a href="tiocsctty-steal.c">tiocsctty-steal</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-steal.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-steal-tiocnotty"><a href="#tiocsctty-steal-tiocnotty">§</a> <a href="tiocsctty-steal-tiocnotty.c">tiocsctty-steal-tiocnotty</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-steal-tiocnotty.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-tiocnotty-transfer"><a href="#tiocsctty-tiocnotty-transfer">§</a> <a href="tiocsctty-tiocnotty-transfer.c">tiocsctty-tiocnotty-transfer</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-tiocnotty-transfer.hp-ux.err">compile_error</a></td>
+          </tr>
+          <tr>
+            <th id="tiocsctty-tiocnotty-transfer-dev-tty"><a href="#tiocsctty-tiocnotty-transfer-dev-tty">§</a> <a href="tiocsctty-tiocnotty-transfer-dev-tty.c">tiocsctty-tiocnotty-transfer-dev-tty</a></th>
+            <td class="compile_error">hp-ux: <a href="tiocsctty-tiocnotty-transfer-dev-tty.hp-ux.err">compile_error</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>

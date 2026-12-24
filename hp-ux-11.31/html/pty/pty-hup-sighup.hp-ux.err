@@ -1,0 +1,4 @@
+gcc -std=gnu99 -D_REENTRANT -D_THREAD_SAFE   -Wall -Wextra -Werror-implicit-function-declaration pty-hup-sighup.c -o pty-hup-sighup -D_GNU_SOURCE -D_BSD_SOURCE -D_ALL_SOURCE -D_DEFAULT_SOURCE -lm -lpthread -lrt  
+pty-hup-sighup.c: In function 'main':
+pty-hup-sighup.c:16: error: implicit declaration of function 'posix_openpt'
+pty-hup-sighup.c:60: error: implicit declaration of function 'strsignal'

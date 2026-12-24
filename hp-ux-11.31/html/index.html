@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+table.big-comparison {
+	background-color: #EEEEEE;
+	margin-left: auto;
+	margin-right: auto;
+	font-size: 90%;
+}
+
+table.big-comparison tr th {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr td {
+	padding-left: 0.1em;
+	padding-right: 0.1em;
+	padding-top: 0.5em;
+	padding-bottom: 0.5em;
+	text-align: center;
+}
+
+table.big-comparison tr.percentage td {
+	vertical-align: top;
+}
+
+table.big-comparison tr th span.option {
+	font-size: 16px;
+	font-weight: bold;
+	font-family: sans-serif;
+	color: #CF1111;
+}
+
+table.big-comparison tr th span.option > a {
+	color: #CF1111;
+    text-decoration: none;
+}
+
+.score {
+	font-size: 125%;
+}
+.score > a {
+	color: #000030;
+}
+.good {
+	background-color: #80FF80;
+}
+
+.good-1, .missing_optional {
+	background-color: #40BF80;
+}
+
+.good-2, .outside_libc {
+	background-color: #80BF80;
+}
+
+.good-3 {
+	background-color: #80BF40;
+}
+
+.good-4 {
+	background-color: #40BF40;
+}
+
+.good-5 {
+	background-color: #409F40;
+}
+
+.bad {
+	background-color: #FF8080;
+}
+
+.bad-1, .compile_error, .pollution {
+	background-color: #FF8080;
+}
+
+.bad-2, .undefined, .missing_header {
+	background-color: #FF6080;
+}
+
+.bad-3, .incompatible {
+	background-color: #FF8060;
+}
+
+.bad-4, .undeclared {
+	background-color: #FF6060;
+}
+
+.bad-5, .unknown_type {
+	background-color: #BF6060;
+}
+
+.unknown {
+	background-color: #8080FF;
+}
+
+.unknown-1 {
+	background-color: #8080BF;
+}
+
+.unknown-2 {
+	background-color: #6080BF;
+}
+
+.unknown-3 {
+	background-color: #8060BF;
+}
+
+.unknown-4 {
+	background-color: #6060BF;
+}
+
+.unknown-5 {
+	background-color: #60609F;
+}
+
+.unrated, .none {
+	background-color: #D0D0D0;
+}
+
+.unrated-1 {
+	background-color: #C0D0D0;
+}
+
+.unrated-2 {
+	background-color: #D0C0D0;
+}
+
+.unrated-3 {
+	background-color: #D0D0C0;
+}
+
+.unrated-4 {
+	background-color: #C0C0D0;
+}
+
+.unrated-5 {
+	background-color: #D0C0C0;
+}
+
+.extension {
+	background-color: #FFD070;
+}
+
+.previous_posix {
+	background-color: #F0E060;
+}
+    </style>
+    <title>os-test</title>
+  </head/>
+  <body>
+    <article>
+      <h1>os-test</h1>
+      <h2 id="legend"><a href="#legend">Legend</a></h2>
+      <p>This page is an overview of the test results from the contained
+         suites.</p>
+      <p>Each cell contains the percentage scores of the test results for a
+         operating system on a suite, along with the number of good test
+         results and the total number of non-neutral test results. Test outcomes
+         that are unknown, neutral, or otherwise non-good and non-bad are not
+         counted.</p>
+      <p>Click on the the percentages to explore the detailed suite test
+         results.</p>
+      <p>If the cell scored any partial test outcomes, then a smaller alternate
+         percentage is shown beneath, showing what the score would have been if
+         the following minor problems had not occurred:</p>
+      <ul>
+        <li><b>extension</b> - The POSIX feature macro values did not work, but
+            implementation-specific feature macros did work. This outcome
+            typically indicates a recently standardized feature.</li>
+        <li><b>previous_posix</b> - The latest POSIX feature macro values did
+            not work, but the previous values worked. This outcome indicates
+            the headers are not forward compatible with new standards.</li>
+      </ul>
+      <p>The table is sliced into the mandatory POSIX section, and a section
+         for each applicable optional part of POSIX. Each table section is
+         headed by an overall score for the option if multiple suites cover
+         that option.</p>
+      <h2 id="suites"><a href="#suites">Suites</a></h2>
+      <p>os-test contains the following suites:</p>
+      <ul>
+      <li><a href="fnmatch/index.html#fnmatch">fnmatch</a> - This suite tests fnmatch.</li>
+      <li><a href="io/index.html#io">io</a> - This suite tests input/output system calls.</li>
+      <li><a href="limits/index.html#limits">limits</a> - This suite tests whether the limits.h constants have the correct values.</li>
+      <li><a href="malloc/index.html#malloc">malloc</a> - This suite tests memory allocation.</li>
+      <li><a href="paths/index.html#paths">paths</a> - This suite tests whether common paths exist in the filesystem.</li>
+      <li><a href="process/index.html#process">process</a> - This suite tests process system calls.</li>
+      <li><a href="pty/index.html#pty">pty</a> - This suite tests pseudoterminals.</li>
+      <li><a href="regex/index.html#regex">regex</a> - This suite tests regular expressions.</li>
+      <li><a href="signal/index.html#signal">signal</a> - This suite tests signal system calls.</li>
+      <li><a href="stdio/index.html#stdio">stdio</a> - This suite tests functionality from the stdio.h header.</li>
+      </ul>
+      <h2 id="results"><a href="#results">Results</a></h2>
+      <table class="big-comparison">
+        <thead>
+          <tr>
+            <th></th>
+            <th>hp-ux<br>HP-UX B.11.31 9000/800</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="percentage">
+            <th id="overall"><a href="#overall">§</a> overall</th>
+            <td class="bad" style="background-color: rgb(255, 141, 128)">hp-ux: <br>
+              <span class="score">55%</span><br>
+              (231/416)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="fnmatch"><a href="#fnmatch">§</a> <a href="fnmatch/index.html#fnmatch">fnmatch</a></th>
+            <td class="bad" style="background-color: rgb(255, 158, 128)">hp-ux: <br>
+              <span class="score"><a href="fnmatch/index.html#fnmatch">62%</a></span><br>
+              (23/37)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="io"><a href="#io">§</a> <a href="io/index.html#io">io</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="io/index.html#io">0%</a></span><br>
+              (0/55)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="limits"><a href="#limits">§</a> <a href="limits/index.html#limits">limits</a></th>
+            <td class="bad" style="background-color: rgb(255, 236, 128)">hp-ux: <br>
+              <span class="score"><a href="limits/index.html#limits">92%</a></span><br>
+              (104/112)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="malloc"><a href="#malloc">§</a> <a href="malloc/index.html#malloc">malloc</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="malloc/index.html#malloc">100%</a></span><br>
+              (3/3)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="paths"><a href="#paths">§</a> <a href="paths/index.html#paths">paths</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="paths/index.html#paths">100%</a></span><br>
+              (48/48)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="process"><a href="#process">§</a> <a href="process/index.html#process">process</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="process/index.html#process">37%</a></span><br>
+              (9/24)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="pty"><a href="#pty">§</a> <a href="pty/index.html#pty">pty</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="pty/index.html#pty">0%</a></span><br>
+              (0/29)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="regex"><a href="#regex">§</a> <a href="regex/index.html#regex">regex</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="regex/index.html#regex">0%</a></span><br>
+              (0/52)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="signal"><a href="#signal">§</a> <a href="signal/index.html#signal">signal</a></th>
+            <td class="bad" style="background-color: rgb(255, 197, 128)">hp-ux: <br>
+              <span class="score"><a href="signal/index.html#signal">77%</a></span><br>
+              (24/31)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="stdio"><a href="#stdio">§</a> <a href="stdio/index.html#stdio">stdio</a></th>
+            <td class="bad" style="background-color: rgb(255, 204, 128)">hp-ux: <br>
+              <span class="score"><a href="stdio/index.html#stdio">80%</a></span><br>
+              (20/25)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="MSG"><a href="#MSG">Optional: MSG</a></span><br>
+Message Passing            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="MSG-limits"><a href="#MSG-limits">§</a> <a href="limits/index.html#MSG">limits</a></th>
+            <td class="good">hp-ux: <br>
+              <span class="score"><a href="limits/index.html#MSG">100%</a></span><br>
+              (4/4)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="SS_or_TSP"><a href="#SS_or_TSP">Optional: SS|TSP</a></span><br>
+Process Sporadic Server&ensp;<i>or</i>&ensp;Thread Sporadic Server            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="SS_or_TSP-limits"><a href="#SS_or_TSP-limits">§</a> <a href="limits/index.html#SS_or_TSP">limits</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="limits/index.html#SS_or_TSP">50%</a></span><br>
+              (1/2)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="XSI"><a href="#XSI">Optional: XSI</a></span><br>
+X/Open System Interfaces            </th>
+          </tr>
+          <tr class="percentage">
+            <th id="XSI-limits"><a href="#XSI-limits">§</a> <a href="limits/index.html#XSI">limits</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="limits/index.html#XSI">50%</a></span><br>
+              (4/8)
+</td>
+          </tr>
+          <tr>
+            <th colspan="2">
+              <span class="option" id="nonstandard"><a href="#nonstandard">Optional: nonstandard</a></span><br>
+Nonstandard Extensions            </th>
+          </tr>
+          <tr class="percentage">
+            <th><a href="#nonstandard">§</a> nonstandard</th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score">9%</span><br>
+              (7/74)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="nonstandard-fnmatch"><a href="#nonstandard-fnmatch">§</a> <a href="fnmatch/index.html#nonstandard">fnmatch</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="fnmatch/index.html#nonstandard">23%</a></span><br>
+              (7/30)
+</td>
+          </tr>
+          <tr class="percentage">
+            <th id="nonstandard-regex"><a href="#nonstandard-regex">§</a> <a href="regex/index.html#nonstandard">regex</a></th>
+            <td class="bad" style="background-color: rgb(255, 128, 128)">hp-ux: <br>
+              <span class="score"><a href="regex/index.html#nonstandard">0%</a></span><br>
+              (0/44)
+</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  </body>
+</html>
